@@ -98,7 +98,7 @@ a:active{opacity:.85}
 }
 .btn--primary:disabled,
 .btn--primary:disabled:hover{
-  background:var(--accent-soft);border-color:rgba(244,71,29,.45);border-style:dashed;
+  background:var(--accent-soft);border-color:rgba(244,71,29,.3);border-style:solid;
   color:var(--muted);filter:none;transform:none;cursor:not-allowed;
   box-shadow:none;
 }

@@ -6,7 +6,7 @@
   var PASS_KEY = 'cms-pass';
   var SAVED_KEY = 'cms-saved-at';
   var COMMIT_KEY = 'cms-last-commit';
-  var CONTENT_URL = '../content.json';
+  var CONTENT_URL = '/content.json';
   var SAVE_URL = '/api/save';
   var MAX_IMAGE_BYTES = 2 * 1024 * 1024;
   var IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -971,7 +971,7 @@
 
     var savedText = state.savedAt
       ? (savedClean ? timeLabel(state.savedAt) : 'Terakhir tersimpan ' + timeLabel(state.savedAt))
-      : 'Belum disimpan di tab ini';
+      : (dirty ? '' : 'Belum disimpan di tab ini');
     if (els.saved.textContent !== savedText) els.saved.textContent = savedText;
 
     renderSavedDetail(savedClean);
