@@ -17,8 +17,8 @@
       "label": "Services"
     },
     "experience": {
-      "label": "Pengalaman",
-      "kicker": "Riwayat"
+      "label": "My Experiences",
+      "kicker": "My Experiences"
     },
     "why": {
       "label": "Why choose me"
@@ -30,7 +30,7 @@
       "label": "Work Principle"
     },
     "contact": {
-      "label": "Kontak"
+      "label": "Contact"
     }
   },
   "images": {
