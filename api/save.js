@@ -115,6 +115,16 @@ async function saveImage(slot, dataUrl) {
   return { path: repoPath, commit };
 }
 
+async function readBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    return typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+  }
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const raw = Buffer.concat(chunks).toString("utf8");
+  return raw ? JSON.parse(raw) : null;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("allow", "POST");
@@ -127,13 +137,11 @@ module.exports = async function handler(req, res) {
     return json(res, 500, { ok: false, error: "missing_token", message: "GITHUB_TOKEN is not set" });
   }
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      return json(res, 400, { ok: false, error: "invalid_json" });
-    }
+  let body;
+  try {
+    body = await readBody(req);
+  } catch {
+    return json(res, 400, { ok: false, error: "invalid_json" });
   }
   if (!body || typeof body !== "object") {
     return json(res, 400, { ok: false, error: "invalid_body" });
