@@ -9,7 +9,8 @@ All copy and both photos are editable from `/admin`.
 | --- | --- |
 | `index.html` | Page markup and styles |
 | `content.json` | Source of truth for every editable string, link and photo |
-| `app.js` | Renders `content.json` into the page (`data-cms` hooks) |
+| `app.js` | Renders `content.json` into the page (`data-cms` hooks), builds every list from templates |
+| `theme.js` / `theme.css` | Visitor theme customizer: accent, paper, card/button radius, font |
 | `admin/` | Password-gated editor |
 | `api/save.js` | Commits `content.json` / photos to GitHub (Vercel function) |
 | `portrait-hero.png` | Photo used in the hero |
@@ -27,6 +28,16 @@ Photos upload separately (png/jpeg/webp, max 2 MB) and are stored as
 
 Every save is a git commit, so `git log content.json` is the version history and
 `git revert` is the rollback.
+
+## Theme customizer
+
+A floating button (bottom right, draggable) opens a panel for accent colour, paper
+tone, card/button radius and one of five fonts. The choice is stored per visitor in
+`localStorage` (`theme:v1`) and never changes the site for anyone else. Reset returns
+to the stylesheet defaults; `?accent=2f6b4f&font=inter` style URLs win for that load.
+
+Tokens: `--accent`, `--on-accent`, `--paper`, `--ink`, `--r-scale` (cards),
+`--r-btn` (buttons), `--font`. See `docs/theme-system.md`.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 

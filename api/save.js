@@ -7,7 +7,6 @@ const BRANCH = process.env.GITHUB_BRANCH || "main";
 const API = "https://api.github.com";
 const MAX_TEXT = 200 * 1024;
 const MAX_IMAGE = 2 * 1024 * 1024;
-const IMAGE_SLOTS = { hero: "portrait-hero", why: "portrait-why" };
 const IMAGE_TYPES = { png: "png", jpeg: "jpg", webp: "webp" };
 
 function json(res, status, body) {
@@ -102,16 +101,28 @@ async function saveContent(content) {
   return putFile("content.json", buffer, "Update site content via admin");
 }
 
-async function saveImage(slot, dataUrl) {
-  const name = IMAGE_SLOTS[slot];
+function imageName(body) {
+  if (body.slot === "hero") return "portrait-hero";
+  if (body.slot === "why") return "portrait-why";
+  if (body.slot === "project" || body.slot === "service") {
+    const index = Number(body.index);
+    if (!Number.isInteger(index) || index < 0 || index > 49) return null;
+    return `${body.slot}-${index}`;
+  }
+  return null;
+}
+
+async function saveImage(body) {
+  const name = imageName(body);
   if (!name) throw Object.assign(new Error("unknown image slot"), { status: 400 });
+  const dataUrl = body.dataUrl;
   const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ""));
   if (!match) throw Object.assign(new Error("image must be png, jpeg or webp"), { status: 400 });
   const buffer = Buffer.from(match[2], "base64");
   if (!buffer.length) throw Object.assign(new Error("image is empty"), { status: 400 });
   if (buffer.length > MAX_IMAGE) throw Object.assign(new Error("image is larger than 2 MB"), { status: 413 });
   const repoPath = `${name}.${IMAGE_TYPES[match[1]]}`;
-  const commit = await putFile(repoPath, buffer, `Update ${slot} portrait via admin`);
+  const commit = await putFile(repoPath, buffer, `Update ${name} image via admin`);
   return { path: repoPath, commit };
 }
 
@@ -153,7 +164,7 @@ module.exports = async function handler(req, res) {
       return json(res, 200, { ok: true, path: "content.json", commit });
     }
     if (body.type === "image") {
-      const result = await saveImage(body.slot, body.dataUrl);
+      const result = await saveImage(body);
       return json(res, 200, { ok: true, path: result.path, commit: result.commit });
     }
     return json(res, 400, { ok: false, error: "unknown_type" });

@@ -6,6 +6,17 @@
     "HTML/CSS", "Figma", "Canva", "DigitalOcean", "Google Sheets"
   ];
 
+  var PATH_ATTRS = [
+    "data-cms", "data-cms-href", "data-cms-src", "data-cms-alt",
+    "data-cms-aria", "data-cms-title", "data-cms-suffix", "data-cms-content"
+  ];
+  var PATH_SELECTOR = PATH_ATTRS.map(function (attr) {
+    return "[" + attr + "]";
+  }).join(",");
+
+  var appliedOnce = false;
+  var currentContent = {};
+
   function getPath(obj, path) {
     if (!path) return undefined;
     var parts = path.split(".");
@@ -35,6 +46,87 @@
     return value;
   }
 
+  function asArray(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  function zeroPad(value) {
+    return value < 10 ? "0" + value : String(value);
+  }
+
+  function rewritePath(path, from, to) {
+    if (path === from) return to;
+    if (path.indexOf(from + ".") === 0) return to + path.slice(from.length);
+    return path;
+  }
+
+  function stampNode(node, from, to) {
+    var nodes = [];
+    if (node.matches && node.matches(PATH_SELECTOR)) nodes.push(node);
+    var found = node.querySelectorAll(PATH_SELECTOR);
+    for (var i = 0; i < found.length; i++) nodes.push(found[i]);
+
+    for (var n = 0; n < nodes.length; n++) {
+      for (var a = 0; a < PATH_ATTRS.length; a++) {
+        var attr = PATH_ATTRS[a];
+        if (nodes[n].hasAttribute(attr)) {
+          nodes[n].setAttribute(attr, rewritePath(nodes[n].getAttribute(attr), from, to));
+        }
+      }
+    }
+  }
+
+  function stampItem(node, base, index) {
+    stampNode(node, base + ".0", base + "." + index);
+  }
+
+  function setStagger(node, index) {
+    if (node.style) node.style.setProperty("--i", String(index % 3));
+  }
+
+  function markRendered(node) {
+    /* Later applies must not replay the entrance animation. */
+    if (appliedOnce) node.classList.add("is-in");
+  }
+
+  function cloneFirst(templateId) {
+    var tpl = document.getElementById(templateId);
+    if (!tpl || !tpl.content || !tpl.content.firstElementChild) return null;
+    return tpl.content.firstElementChild.cloneNode(true);
+  }
+
+  function mountList(selector, templateId, items, build) {
+    var container = document.querySelector(selector);
+    if (!container) return;
+    container.innerHTML = "";
+
+    var list = asArray(items);
+    if (!list.length) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+
+    var tpl = document.getElementById(templateId);
+    if (!tpl) return;
+
+    for (var i = 0; i < list.length; i++) {
+      var node = tpl.content.firstElementChild.cloneNode(true);
+      if (!node) continue;
+      build(node, list[i], i);
+      setStagger(node, i);
+      markRendered(node);
+      container.appendChild(node);
+    }
+  }
+
+  function setPreservedText(el, value) {
+    var node = el.firstChild;
+    while (node && node.nodeType !== 3) node = node.nextSibling;
+    if (node) node.nodeValue = value + " ";
+    else el.insertBefore(document.createTextNode(value + " "), el.firstChild);
+  }
+
   function applyText(data) {
     each("[data-cms]", function (el) {
       var value = getPath(data, el.getAttribute("data-cms"));
@@ -46,6 +138,11 @@
         el.setAttribute("data-count", value);
         el.setAttribute("data-suffix", suffix);
         el.textContent = formatCount(value) + suffix;
+        return;
+      }
+
+      if (el.hasAttribute("data-cms-preserve")) {
+        setPreservedText(el, value);
         return;
       }
 
@@ -115,6 +212,161 @@
     });
   }
 
+  function renderStats(data) {
+    mountList(".hero-stats", "tpl-hero-stat", getPath(data, "hero.stats"), function (node, item, i) {
+      stampItem(node, "hero.stats", i);
+    });
+
+    mountList(".why-stats", "tpl-why-stat", getPath(data, "why.stats"), function (node, item, i) {
+      stampItem(node, "why.stats", i);
+    });
+  }
+
+  function renderServices(data) {
+    var items = asArray(getPath(data, "services.items"));
+    var container = document.querySelector(".services");
+    if (container) container.classList.toggle("is-slider", items.length > 3);
+
+    mountList(".services", "tpl-service", items, function (node, item, i) {
+      node.classList.toggle("svc--main", i === 0);
+      stampItem(node, "services.items", i);
+
+      var art = node.querySelector(".svc-art");
+      if (!art) return;
+      art.innerHTML = "";
+
+      var image = typeof item.image === "string" ? item.image : "";
+      if (image) {
+        var img = document.createElement("img");
+        img.setAttribute("src", image);
+        img.setAttribute("alt", "");
+        img.setAttribute("data-cms-src", "services.items." + i + ".image");
+        art.appendChild(img);
+        return;
+      }
+
+      var artType = typeof item.art === "string" && item.art ? item.art : "braces";
+      var artTpl = document.getElementById("tpl-svc-art-" + artType) ||
+        document.getElementById("tpl-svc-art-braces");
+      if (artTpl) art.appendChild(artTpl.content.cloneNode(true));
+    });
+  }
+
+  function renderExperience(data) {
+    mountList(".xp", "tpl-xp-row", getPath(data, "experience.jobs"), function (node, job, i) {
+      stampItem(node, "experience.jobs", i);
+
+      var list = node.querySelector(".xp-list");
+      if (!list) return;
+      list.innerHTML = "";
+
+      var points = asArray(job.points);
+      for (var j = 0; j < points.length; j++) {
+        var point = cloneFirst("tpl-xp-point");
+        if (!point) continue;
+        stampNode(
+          point,
+          "experience.jobs.0.points.0",
+          "experience.jobs." + i + ".points." + j
+        );
+        list.appendChild(point);
+      }
+    });
+  }
+
+  function projectIds(projects) {
+    var used = {};
+    return projects.map(function (project, i) {
+      var slug = project && typeof project.cover === "string" ? project.cover : "";
+      slug = slug.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+      var base = "project-" + (slug || String(i + 1));
+      var id = base;
+      var n = 2;
+      while (used[id]) {
+        id = base + "-" + n;
+        n++;
+      }
+      used[id] = true;
+      return id;
+    });
+  }
+
+  function renderWork(data) {
+    var projects = asArray(getPath(data, "work.projects"));
+    var ids = projectIds(projects);
+
+    var count = document.getElementById("work-count");
+    if (count) count.textContent = "(" + projects.length + ")";
+
+    mountList(".work-grid", "tpl-project", projects, function (node, project, i) {
+      node.id = ids[i];
+      stampItem(node, "work.projects", i);
+
+      var inner = node.querySelector(".cover-inner");
+      if (!inner) return;
+      inner.innerHTML = "";
+
+      var image = typeof project.image === "string" ? project.image : "";
+      if (image) {
+        var img = document.createElement("img");
+        img.setAttribute("src", image);
+        img.setAttribute("alt", "");
+        img.setAttribute("data-cms-src", "work.projects." + i + ".image");
+        inner.appendChild(img);
+        return;
+      }
+
+      var cover = typeof project.cover === "string" ? project.cover : "";
+      var coverTpl = document.getElementById("tpl-cover-" + cover) ||
+        document.getElementById("tpl-cover-jerman");
+      if (coverTpl) inner.appendChild(coverTpl.content.cloneNode(true));
+    });
+
+    mountList(".index-list", "tpl-index-row", projects, function (node, project, i) {
+      node.setAttribute("href", "#" + ids[i]);
+      var number = node.querySelector(".n");
+      if (number) number.textContent = zeroPad(i + 1);
+      stampItem(node, "work.projects", i);
+    });
+  }
+
+  function renderPrinciples(data) {
+    mountList(".principles-list", "tpl-principle", getPath(data, "principles.items"), function (node, item, i) {
+      var number = node.querySelector(".num");
+      if (number) number.textContent = zeroPad(i + 1);
+      stampItem(node, "principles.items", i);
+    });
+  }
+
+  function renderContact(data) {
+    mountList(".contact-actions", "tpl-contact-action", getPath(data, "contact.actions"), function (node, action, i) {
+      node.className = "btn " + (i === 0 ? "btn-primary" : "btn-outline");
+      stampItem(node, "contact.actions", i);
+
+      var href = typeof action.href === "string" ? action.href : "";
+      if (/^https?:/i.test(href)) {
+        node.setAttribute("target", "_blank");
+        node.setAttribute("rel", "noopener noreferrer");
+      } else {
+        node.removeAttribute("target");
+        node.removeAttribute("rel");
+      }
+    });
+
+    mountList(".contact-card", "tpl-contact-row", getPath(data, "contact.rows"), function (node, row, i) {
+      stampItem(node, "contact.rows", i);
+
+      var href = typeof row.href === "string" ? row.href : "";
+      if (/^https?:/i.test(href)) {
+        node.setAttribute("target", "_blank");
+        node.setAttribute("rel", "noopener noreferrer");
+      } else {
+        node.removeAttribute("target");
+        node.removeAttribute("rel");
+      }
+    });
+  }
+
   function renderSkills(skills) {
     var names = [];
     for (var i = 0; i < skills.length; i++) {
@@ -122,8 +374,9 @@
     }
 
     var star = '<svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>';
-    var items = names.map(function (name) {
-      return '<span class="marquee-item">' + escapeText(name) + " " + star + "</span>";
+    var items = names.map(function (name, index) {
+      return '<span class="marquee-item"><span data-cms="principles.skills.' + index + '">' +
+        escapeText(name) + "</span>" + star + "</span>";
     }).join("");
 
     var groups = "";
@@ -136,8 +389,8 @@
 
     var chips = document.querySelector(".skills-chips");
     if (chips) {
-      chips.innerHTML = names.map(function (name) {
-        return "<li>" + escapeText(name) + "</li>";
+      chips.innerHTML = names.map(function (name, index) {
+        return '<li data-cms="principles.skills.' + index + '">' + escapeText(name) + "</li>";
       }).join("");
     }
 
@@ -146,31 +399,100 @@
   }
 
   function applyContent(data) {
-    var title = getPath(data, "meta.title");
+    currentContent = data || {};
+    window.__cmsContent = currentContent;
+
+    var title = getPath(currentContent, "meta.title");
     if (typeof title === "string") document.title = title;
 
-    applyText(data);
-    applyAttributes(data);
-    var skills = getPath(data, "principles.skills");
+    renderStats(currentContent);
+    renderServices(currentContent);
+    renderExperience(currentContent);
+    renderWork(currentContent);
+    renderPrinciples(currentContent);
+    renderContact(currentContent);
+
+    var skills = getPath(currentContent, "principles.skills");
     renderSkills(Array.isArray(skills) && skills.length ? skills : FALLBACK_SKILLS);
+
+    applyText(currentContent);
+    applyAttributes(currentContent);
+
+    appliedOnce = true;
+  }
+
+  function dispatchRendered() {
+    if (!document.querySelector('script[data-cms-fastedit], link[data-cms-fastedit], script[src="/fastedit.js"], link[href="/fastedit.css"]')) {
+      return;
+    }
+    document.dispatchEvent(new CustomEvent("cms:rendered"));
   }
 
   function safeApply(data) {
     try {
       applyContent(data || {});
     } catch (err) {
-      /* keep the hardcoded fallback in place */
+      /* keep the last good render in place */
     }
+    dispatchRendered();
   }
+
+  function loadThemeLayer() {
+    if (document.querySelector('script[src="/theme.js"], script[data-cms-theme]')) return;
+
+    var script = document.createElement("script");
+    script.setAttribute("src", "/theme.js");
+    script.setAttribute("defer", "");
+    script.setAttribute("data-cms-theme", "");
+    document.body.appendChild(script);
+  }
+
+  function loadFastEditLayer() {
+    if (location.pathname.indexOf("/admin-fastedit") !== 0) return;
+
+    document.documentElement.dataset.cmsMode = "edit";
+
+    var robots = document.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.setAttribute("name", "robots");
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute("content", "noindex");
+
+    if (document.querySelector('script[data-cms-fastedit], script[src="/fastedit.js"]')) return;
+
+    var link = document.createElement("link");
+    link.setAttribute("rel", "stylesheet");
+    link.setAttribute("href", "/fastedit.css");
+    link.setAttribute("data-cms-fastedit", "");
+    document.head.appendChild(link);
+
+    var script = document.createElement("script");
+    script.setAttribute("src", "/fastedit.js");
+    script.setAttribute("defer", "");
+    script.setAttribute("data-cms-fastedit", "");
+    document.body.appendChild(script);
+  }
+
+  function cmsApply(data) {
+    safeApply(data && typeof data === "object" ? data : {});
+    return Promise.resolve(window.__cmsContent);
+  }
+
+  window.__cmsApply = cmsApply;
+  window.__cmsContent = currentContent;
 
   var ready;
   try {
-    ready = fetch("content.json", { cache: "no-store" })
+    ready = fetch("/content.json", { cache: "no-store" })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
-      .then(safeApply)
+      .then(function (data) {
+        safeApply(data);
+      })
       .catch(function () {
         safeApply({});
       });
@@ -180,5 +502,8 @@
     });
   }
 
-  window.__cmsReady = ready;
+  window.__cmsReady = ready.then(function () {
+    loadThemeLayer();
+    loadFastEditLayer();
+  });
 })();

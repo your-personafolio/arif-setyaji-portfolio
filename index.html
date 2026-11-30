@@ -27,8 +27,12 @@
   --line-strong:rgba(28,28,26,.24);
   --line-dark:rgba(242,241,236,.16);
   --on-accent:var(--ink);
-  --r-xl:32px;
-  --r-lg:24px;
+  --r-scale:1;
+  --r-xl:calc(32px * var(--r-scale));
+  --r-lg:calc(24px * var(--r-scale));
+  --r-md:calc(16px * var(--r-scale));
+  --r-sm:calc(8px * var(--r-scale));
+  --r-btn:999px;
   --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
   --shadow:0 28px 60px -34px rgba(28,28,26,.32);
@@ -86,7 +90,7 @@ p{text-wrap:pretty}
 /* ---------- buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  min-height:52px;padding:0 24px;border-radius:999px;
+  min-height:52px;padding:0 24px;border-radius:var(--r-btn);
   border:1px solid transparent;background:transparent;
   font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
   transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease);
@@ -158,7 +162,7 @@ p{text-wrap:pretty}
 }
 .nav-toggle{
   display:none;align-items:center;gap:8px;height:44px;padding:0 14px;
-  border:1px solid var(--line-dark);border-radius:999px;background:transparent;
+  border:1px solid var(--line-dark);border-radius:var(--r-btn);background:transparent;
   color:var(--paper);font-size:13px;font-weight:600;cursor:pointer;
 }
 .nav-toggle .bars{width:16px;height:12px;position:relative}
@@ -323,7 +327,7 @@ h1 .comma{color:var(--accent)}
   position:relative;display:flex;flex-direction:column;gap:16px;
   min-height:470px;padding:26px;
   background:#E7E5DD;color:var(--ink);
-  border:1px solid rgba(28,28,26,.08);border-radius:26px;
+  border:1px solid rgba(28,28,26,.08);border-radius:calc(var(--r-xl) * 0.8125);
   transition:transform .55s var(--ease),box-shadow .55s var(--ease);
   transform:rotate(var(--rot,0deg)) translateY(var(--shift,0px));
   will-change:transform;
@@ -346,11 +350,28 @@ h1 .comma{color:var(--accent)}
 }
 .svc--main .svc-tag{color:var(--ink);border-color:rgba(28,28,26,.28)}
 .svc-art{
-  position:relative;height:136px;border-radius:16px;overflow:hidden;
+  position:relative;height:136px;border-radius:var(--r-md);overflow:hidden;
   background:rgba(28,28,26,.055);
   display:grid;place-items:center;
 }
 .svc--main .svc-art{background:rgba(28,28,26,.10);height:150px}
+.svc-art img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-md);display:block}
+.services.is-slider{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  gap:24px;padding:8px 4px 28px;scrollbar-width:none;
+  max-width:none;margin-inline:0;
+}
+.services.is-slider::-webkit-scrollbar{display:none}
+.services.is-slider .svc{
+  flex:0 0 calc((100% - 48px)/3);grid-column:auto;grid-row:auto;
+  scroll-snap-align:start;
+}
+.services.is-slider .svc:nth-child(3n+1){--rot:0deg;--shift:0px;z-index:2}
+.services.is-slider .svc:nth-child(3n+2){--rot:-5deg;--shift:26px}
+.services.is-slider .svc:nth-child(3n){--rot:5deg;--shift:26px}
+@media (max-width:720px){
+  .services.is-slider .svc{flex-basis:84%}
+}
 .svc h3{margin-top:2px;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
 .svc p{font-size:13.5px;line-height:1.55;color:var(--muted)}
 .svc--main p{color:var(--ink)}
@@ -508,10 +529,11 @@ h1 .comma{color:var(--accent)}
 .project-cat::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
 .project h3{margin-top:6px;font-size:clamp(23px,2.4vw,31px)}
 .project-line{margin-top:7px;font-size:13.5px;color:var(--muted);max-width:44ch}
-.project:focus{outline:2px solid var(--ink);outline-offset:8px;border-radius:8px}
-.project:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:8px}
+.project:focus{outline:2px solid var(--ink);outline-offset:8px;border-radius:var(--r-sm)}
+.project:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:var(--r-sm)}
 /* covers, built from CSS only: abstract compositions tied to each project, never fake screenshots */
 .cover{position:absolute;inset:0}
+.cover img,.cover-inner>img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-lg);display:block}
 /* Persona Folio: an editorial document, orange field */
 .cover--persona{background:var(--accent)}
 .cover--persona .doc{
@@ -1002,7 +1024,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
   .stat:nth-child(2){border-bottom:0}
   .stat:nth-child(1){border-bottom:0}
   .stat-value{font-size:27px}
-  .panel{border-radius:24px}
+  .panel{border-radius:var(--r-lg)}
   .panel-head{margin-bottom:24px}
   .svc--main{order:-1}
   .why-stats{gap:0;margin:26px 0}
@@ -1048,15 +1070,15 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
   <nav class="nav" aria-label="Navigasi utama">
     <div class="nav-side">
       <a class="brand" href="#home" aria-label="Arif Setyaji, kembali ke beranda">arif<span class="dot">.</span></a>
-      <a class="nav-link" href="#layanan">Layanan</a>
-      <a class="nav-link" href="#pengalaman">Pengalaman</a>
-      <a class="nav-link" href="#kenapa">Kenapa saya</a>
+      <a class="nav-link" href="#layanan" data-cms="sections.services.label">Layanan</a>
+      <a class="nav-link" href="#pengalaman" data-cms="sections.experience.label">Pengalaman</a>
+      <a class="nav-link" href="#kenapa" data-cms="sections.why.label">Kenapa saya</a>
     </div>
     <span class="nav-avatar" aria-hidden="true">AS</span>
     <div class="nav-side nav-side--end">
-      <a class="nav-link" href="#karya">Karya</a>
-      <a class="nav-link" href="#cara-kerja">Prinsip kerja</a>
-      <a class="nav-link" href="#kontak">Kontak</a>
+      <a class="nav-link" href="#karya" data-cms="sections.work.label">Karya</a>
+      <a class="nav-link" href="#cara-kerja" data-cms="sections.principles.label">Prinsip kerja</a>
+      <a class="nav-link" href="#kontak" data-cms="sections.contact.label">Kontak</a>
       <button class="nav-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="menu-dialog">
         <span>Menu</span>
         <span class="bars" aria-hidden="true"></span>
@@ -1074,12 +1096,12 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
       </button>
     </div>
     <nav class="menu-links" aria-label="Navigasi seluler">
-      <a class="menu-link" href="#layanan">Layanan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="menu-link" href="#pengalaman">Pengalaman <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="menu-link" href="#kenapa">Kenapa saya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="menu-link" href="#karya">Karya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="menu-link" href="#cara-kerja">Prinsip kerja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="menu-link" href="#kontak">Kontak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#layanan" data-cms="sections.services.label">Layanan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#pengalaman" data-cms="sections.experience.label">Pengalaman <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#kenapa" data-cms="sections.why.label">Kenapa saya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#karya" data-cms="sections.work.label">Karya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#cara-kerja" data-cms="sections.principles.label">Prinsip kerja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" data-cms-preserve="" href="#kontak" data-cms="sections.contact.label">Kontak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </nav>
     <div class="menu-foot">
       <a href="https://wa.me/6281329864358">WhatsApp</a>
@@ -1137,7 +1159,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <span class="portrait-shadow" aria-hidden="true"></span>
           <div class="portrait-media">
             <!-- PORTRAIT: portrait-hero.png (370 x 460, transparent cutout). The image is outside the blob clip, so the shoulders break the orange silhouette. Rendered width is capped at 400 px. -->
-            <img id="portrait" src="portrait-hero.png" alt="Arif Setyaji" width="370" height="460" fetchpriority="high" data-cms-src="images.hero.src" data-cms-alt="images.hero.alt">
+            <img id="portrait" src="/portrait-hero.png" alt="Arif Setyaji" width="370" height="460" fetchpriority="high" data-cms-src="images.hero.src" data-cms-alt="images.hero.alt">
           </div>
           <div class="hero-cta">
             <a class="btn btn-ink magnetic" href="#karya" data-cms-href="hero.primaryCta.href" data-magnetic>
@@ -1151,24 +1173,13 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           </div>
         </div>
 
-        <div class="hero-stats" aria-label="Angka dari CV">
+        <div class="hero-stats" aria-label="Angka dari CV"></div>
+        <template id="tpl-hero-stat">
           <div class="stat">
             <span class="stat-value"><span data-count="20" data-suffix="+" data-cms="hero.stats.0.value" data-cms-suffix="hero.stats.0.suffix">20+</span></span>
             <span class="stat-label" data-cms="hero.stats.0.label">proyek selesai</span>
           </div>
-          <div class="stat">
-            <span class="stat-value"><span data-count="10" data-suffix="+" data-cms="hero.stats.1.value" data-cms-suffix="hero.stats.1.suffix">10+</span></span>
-            <span class="stat-label" data-cms="hero.stats.1.label">klien</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value"><span data-count="4" data-cms="hero.stats.2.value" data-cms-suffix="hero.stats.2.suffix">4</span></span>
-            <span class="stat-label" data-cms="hero.stats.2.label">tahun pengalaman</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value"><span data-count="2000" data-suffix="+" data-cms="hero.stats.3.value" data-cms-suffix="hero.stats.3.suffix">2.000+</span></span>
-            <span class="stat-label" data-cms="hero.stats.3.label">deployment dikelola</span>
-          </div>
-        </div>
+        </template>
       </div>
     </div>
   </section>
@@ -1181,14 +1192,15 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <div>
             <p class="kicker">
               <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-              <span data-cms="services.kicker">Layanan</span>
+              <span data-cms="sections.services.kicker">Layanan</span>
             </p>
             <h2 id="layanan-title" data-cms="services.title">Dari frontend<br> sampai server.</h2>
           </div>
           <p class="lead" data-cms="services.lead">WordPress, Laravel, dan Next.js. Saya kerjakan dari tampilan sampai server, termasuk konfigurasi dan troubleshooting.</p>
         </div>
 
-        <div class="services">
+        <div class="services"></div>
+        <template id="tpl-service">
           <article class="svc svc--main" data-reveal>
             <div class="svc-top">
               <span class="svc-tag" data-cms="services.items.0.tag">Frontend / Backend</span>
@@ -1206,49 +1218,25 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
               </a>
             </div>
           </article>
-
-          <article class="svc" data-reveal style="--i:1">
-            <div class="svc-top">
-              <span class="svc-tag" data-cms="services.items.1.tag">Tema / Konten</span>
-            </div>
-            <div class="svc-art" aria-hidden="true">
-              <div class="art-sheets">
-                <span class="art-sheet art-sheet--back">W</span>
-                <span class="art-sheet art-sheet--front">W</span>
-              </div>
-            </div>
-            <h3 data-cms="services.items.1.title">WordPress Build &amp; Care</h3>
-            <p data-cms="services.items.1.text">Customisasi tema dan fitur WordPress, pengelolaan konten, dan maintenance rutin supaya situs tetap rapi dan jalan.</p>
-            <div class="svc-foot">
-              <span class="svc-meta" data-cms="services.items.1.meta">Tema · Konten · Maintenance</span>
-              <a class="round-link" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20tanya%20soal%20WordPress%20Build%20%26%20Care." target="_blank" rel="noopener noreferrer" aria-label="Tanya soal WordPress Build and Care lewat WhatsApp" title="Tanya lewat WhatsApp" data-cms-href="services.items.1.link" data-cms-aria="services.items.1.linkLabel" data-cms-title="services.items.1.linkLabel">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="svc" data-reveal style="--i:2">
-            <div class="svc-top">
-              <span class="svc-tag" data-cms="services.items.2.tag">Server / Database</span>
-            </div>
-            <div class="svc-art" aria-hidden="true">
-              <div class="art-stack">
-                <span class="art-server"></span>
-                <span class="art-server art-server--hot"></span>
-                <span class="art-server"></span>
-              </div>
-              <svg class="art-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l7.5 17 2.2-7.3L21 11.5 4 4Z"/></svg>
-            </div>
-            <h3 data-cms="services.items.2.title">Deploy &amp; Server</h3>
-            <p data-cms="services.items.2.text">Deploy ke DigitalOcean, pengaturan subdomain, migrasi database, dan provisioning server untuk aplikasi baru.</p>
-            <div class="svc-foot">
-              <span class="svc-meta" data-cms="services.items.2.meta">DigitalOcean · Subdomain · Database</span>
-              <a class="round-link" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20tanya%20soal%20Deploy%20%26%20Server." target="_blank" rel="noopener noreferrer" aria-label="Tanya soal Deploy and Server lewat WhatsApp" title="Tanya lewat WhatsApp" data-cms-href="services.items.2.link" data-cms-aria="services.items.2.linkLabel" data-cms-title="services.items.2.linkLabel">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
+        </template>
+        <template id="tpl-svc-art-braces">
+          <div class="art-braces"><span>{</span><span>}</span></div>
+          <span class="art-chip">Next.js</span>
+        </template>
+        <template id="tpl-svc-art-sheets">
+          <div class="art-sheets">
+            <span class="art-sheet art-sheet--back">W</span>
+            <span class="art-sheet art-sheet--front">W</span>
+          </div>
+        </template>
+        <template id="tpl-svc-art-stack">
+          <div class="art-stack">
+            <span class="art-server"></span>
+            <span class="art-server art-server--hot"></span>
+            <span class="art-server"></span>
+          </div>
+          <svg class="art-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l7.5 17 2.2-7.3L21 11.5 4 4Z"/></svg>
+        </template>
       </div>
     </div>
   </section>
@@ -1260,14 +1248,15 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="h2-note">
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="experience.kicker">Riwayat</span>
+            <span data-cms="sections.experience.kicker">Riwayat</span>
           </p>
           <h2 id="pengalaman-title" data-cms="experience.title">Pengalaman kerja</h2>
         </div>
         <p class="head-note" data-cms="experience.note">Terbaru di atas</p>
       </div>
 
-      <div class="xp">
+      <div class="xp"></div>
+      <template id="tpl-xp-row">
         <article class="xp-row" data-reveal>
           <div class="xp-meta">
             <span class="xp-period" data-cms="experience.jobs.0.period">01/2024 – Sekarang</span>
@@ -1283,37 +1272,10 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
             </ul>
           </div>
         </article>
-
-        <article class="xp-row" data-reveal>
-          <div class="xp-meta">
-            <span class="xp-period" data-cms="experience.jobs.1.period">11/2021 – 08/2022</span>
-            <span class="xp-co" data-cms="experience.jobs.1.company">PT Troya Digital Mesail (TAP)</span>
-          </div>
-          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
-          <div class="xp-body">
-            <h3 data-cms="experience.jobs.1.role">Junior Developer &amp; IT Support Maintenance</h3>
-            <ul class="xp-list">
-              <li data-cms="experience.jobs.1.points.0">Dashboard Laravel, e-library, dan 2.000+ instance aplikasi sekolah.</li>
-              <li data-cms="experience.jobs.1.points.1">Subdomain, Google Play, migrasi database, dan server DigitalOcean.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="xp-row" data-reveal>
-          <div class="xp-meta">
-            <span class="xp-period" data-cms="experience.jobs.2.period">05/2021 – 10/2021</span>
-            <span class="xp-co" data-cms="experience.jobs.2.company">PT Troya Digital Mesail</span>
-          </div>
-          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
-          <div class="xp-body">
-            <h3 data-cms="experience.jobs.2.role">Junior Full Stack Developer <span>(Internship)</span></h3>
-            <ul class="xp-list">
-              <li data-cms="experience.jobs.2.points.0">Website WordPress untuk klien kosmetik, frontend dan backend.</li>
-              <li data-cms="experience.jobs.2.points.1">Terlibat di platform TAP, functional testing, dan QA tampilan terhadap desain.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
+      </template>
+      <template id="tpl-xp-point">
+        <li data-cms="experience.jobs.0.points.0">Layanan web development untuk CV, portfolio, bisnis, dan organisasi.</li>
+      </template>
 
       <div class="edu" data-reveal>
         <span class="edu-label" data-cms="experience.education.label">Pendidikan</span>
@@ -1334,27 +1296,24 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <span class="portrait-shadow" aria-hidden="true"></span>
           <div class="portrait-media">
             <!-- PORTRAIT: portrait-why.png, cropped tighter here. object-position: center top keeps the face in frame. -->
-            <img id="why-photo" src="portrait-why.png" alt="Arif Setyaji" width="370" height="460" loading="lazy" data-cms-src="images.why.src" data-cms-alt="images.why.alt">
+            <img id="why-photo" src="/portrait-why.png" alt="Arif Setyaji" width="370" height="460" loading="lazy" data-cms-src="images.why.src" data-cms-alt="images.why.alt">
           </div>
         </div>
 
         <div class="why-copy" data-reveal style="--i:1">
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="why.kicker">Kenapa saya</span>
+            <span data-cms="sections.why.kicker">Kenapa saya</span>
           </p>
           <h2 id="kenapa-title" data-cms="why.title">Dari build sampai maintenance.</h2>
           <p class="lead" data-cms="why.lead">Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional: membangun fitur, deploy, lalu merawatnya. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.</p>
-          <div class="why-stats">
+          <div class="why-stats"></div>
+          <template id="tpl-why-stat">
             <div class="why-stat">
               <span class="num"><span data-count="20" data-suffix="+" data-cms="why.stats.0.value" data-cms-suffix="why.stats.0.suffix">20+</span></span>
               <span class="lbl" data-cms="why.stats.0.label">proyek selesai</span>
             </div>
-            <div class="why-stat">
-              <span class="num"><span data-count="10" data-suffix="+" data-cms="why.stats.1.value" data-cms-suffix="why.stats.1.suffix">10+</span></span>
-              <span class="lbl" data-cms="why.stats.1.label">klien</span>
-            </div>
-          </div>
+          </template>
           <a class="btn btn-ink" href="#kontak" data-cms-href="why.cta.href">
             <span data-cms="why.cta.label">Ajak kerja sama</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -1371,17 +1330,18 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="h2-note">
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="work.kicker">Karya</span>
+            <span data-cms="sections.work.kicker">Karya</span>
           </p>
           <h2 id="karya-title" data-cms="work.title">Enam proyek,<br> satu pola kerja.</h2>
         </div>
         <button class="btn btn-outline" id="open-index" type="button" aria-haspopup="dialog" aria-controls="project-index">
           <span data-cms="work.allButtonLabel">Semua proyek</span>
-          <span aria-hidden="true">(6)</span>
+          <span id="work-count" aria-hidden="true">(6)</span>
         </button>
       </div>
 
-      <div class="work-grid">
+      <div class="work-grid"></div>
+      <template id="tpl-project">
         <article class="project" id="project-jerman" tabindex="-1" data-reveal>
           <a class="project-cover" href="https://jermanschule.co.id" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Jerman Schule (jermanschule.co.id) di tab baru" title="Buka situs Jerman Schule" data-cms-href="work.projects.0.href">
             <div class="cover-inner" aria-hidden="true">
@@ -1399,116 +1359,69 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <h3 data-cms="work.projects.0.title">Jerman Schule</h3>
           <p class="project-line" data-cms="work.projects.0.line">Website pendaftaran kursus bahasa Jerman &amp; program ke Jerman.</p>
         </article>
-
-        <article class="project" id="project-baca" tabindex="-1" data-reveal style="--i:1">
-          <a class="project-cover" data-cms-href="work.projects.1.href">
-            <div class="cover-inner" aria-hidden="true">
-              <div class="cover cover--baca">
-                <span class="book book--a"></span>
-                <span class="book book--b"></span>
-                <span class="book book--c"></span>
-                <span class="page"></span>
-                <svg class="baca-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-              </div>
-            </div>
-            <span class="project-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
-          <p class="project-cat" data-cms="work.projects.1.category">Publikasi · WordPress</p>
-          <h3 data-cms="work.projects.1.title">Baca Karya Kita</h3>
-          <p class="project-line" data-cms="work.projects.1.line">Publikasi karya sastra mahasiswa Bahasa dan Sastra Indonesia UGM.</p>
-        </article>
-
-        <article class="project" id="project-basindo" tabindex="-1" data-reveal>
-          <a class="project-cover" href="https://basindo.fib.ugm.ac.id" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Basindo UGM (basindo.fib.ugm.ac.id) di tab baru" title="Buka situs Basindo UGM" data-cms-href="work.projects.2.href">
-            <div class="cover-inner" aria-hidden="true">
-              <div class="cover cover--basindo">
-                <span class="basindo-arch"></span>
-                <span class="basindo-letter">B</span>
-                <span class="basindo-card">
-                  <span class="basindo-bar"></span>
-                  <span class="basindo-line"></span>
-                  <span class="basindo-line"></span>
-                  <span class="basindo-line"></span>
-                  <span class="basindo-dot"></span>
-                </span>
-                <span class="basindo-sun"></span>
-                <span class="basindo-chip">FIB UGM</span>
-              </div>
-            </div>
-            <span class="project-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
-          <p class="project-cat" data-cms="work.projects.2.category">Client Website · WordPress</p>
-          <h3 data-cms="work.projects.2.title">Basindo UGM</h3>
-          <p class="project-line" data-cms="work.projects.2.line">Website profil Program Studi Bahasa dan Sastra Indonesia UGM.</p>
-        </article>
-
-        <article class="project" id="project-wellnesia" tabindex="-1" data-reveal style="--i:1">
-          <a class="project-cover" href="https://studiowellnesia.com" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Studio Wellnesia (studiowellnesia.com) di tab baru" title="Buka situs Studio Wellnesia" data-cms-href="work.projects.3.href">
-            <div class="cover-inner" aria-hidden="true">
-              <div class="cover cover--wellnesia">
-                <span class="well-ring"></span>
-                <span class="well-sun"></span>
-                <span class="well-moon"></span>
-                <span class="well-line"></span>
-              </div>
-            </div>
-            <span class="project-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
-          <p class="project-cat" data-cms="work.projects.3.category">Client Website · WordPress</p>
-          <h3 data-cms="work.projects.3.title">Studio Wellnesia</h3>
-          <p class="project-line" data-cms="work.projects.3.line">Website booking dan membership yoga &amp; wellness.</p>
-        </article>
-
-        <article class="project" id="project-tap" tabindex="-1" data-reveal>
-          <a class="project-cover" data-cms-href="work.projects.4.href">
-            <div class="cover-inner" aria-hidden="true">
-              <div class="cover cover--tap">
-                <span class="tap-panel tap-panel--a">
-                  <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-                </span>
-                <span class="tap-panel tap-panel--b"></span>
-                <span class="tap-metric">2.000+<small>instance sekolah</small></span>
-              </div>
-            </div>
-            <span class="project-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
-          <p class="project-cat" data-cms="work.projects.4.category">Dashboard · Laravel</p>
-          <h3 data-cms="work.projects.4.title">TAP: Troya Academic Platform</h3>
-          <p class="project-line" data-cms="work.projects.4.line">Dashboard perpustakaan digital dan e-library untuk 2.000+ instance sekolah.</p>
-        </article>
-
-        <article class="project" id="project-persona" tabindex="-1" data-reveal style="--i:1">
-          <a class="project-cover" data-cms-href="work.projects.5.href">
-            <div class="cover-inner" aria-hidden="true">
-              <div class="cover cover--persona">
-                <span class="orbit"></span>
-                <span class="doc">
-                  <span class="doc-title"></span>
-                  <span class="doc-line"></span>
-                  <span class="doc-line"></span>
-                  <span class="doc-line"></span>
-                  <span class="doc-dot"></span>
-                  <span class="doc-mono">AS</span>
-                </span>
-                <span class="disc">PF</span>
-              </div>
-            </div>
-            <span class="project-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
-          <p class="project-cat" data-cms="work.projects.5.category">Produk · Next.js</p>
-          <h3 data-cms="work.projects.5.title">Persona Folio</h3>
-          <p class="project-line" data-cms="work.projects.5.line">Layanan web development independen untuk CV, portfolio, bisnis, dan organisasi.</p>
-        </article>
+      </template>
+      <template id="tpl-cover-jerman">
+        <div class="cover cover--jerman">
+          <span class="de">DE</span>
+          <span class="form"><span class="form-mark"></span></span>
+          <span class="orbit"></span>
+        </div>
+      </template>
+      <template id="tpl-cover-baca">
+        <div class="cover cover--baca">
+          <span class="book book--a"></span>
+          <span class="book book--b"></span>
+          <span class="book book--c"></span>
+          <span class="page"></span>
+          <svg class="baca-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+        </div>
+      </template>
+      <template id="tpl-cover-basindo">
+        <div class="cover cover--basindo">
+          <span class="basindo-arch"></span>
+          <span class="basindo-letter">B</span>
+          <span class="basindo-card">
+            <span class="basindo-bar"></span>
+            <span class="basindo-line"></span>
+            <span class="basindo-line"></span>
+            <span class="basindo-line"></span>
+            <span class="basindo-dot"></span>
+          </span>
+          <span class="basindo-sun"></span>
+          <span class="basindo-chip">FIB UGM</span>
+        </div>
+      </template>
+      <template id="tpl-cover-wellnesia">
+        <div class="cover cover--wellnesia">
+          <span class="well-ring"></span>
+          <span class="well-sun"></span>
+          <span class="well-moon"></span>
+          <span class="well-line"></span>
+        </div>
+      </template>
+      <template id="tpl-cover-tap">
+        <div class="cover cover--tap">
+          <span class="tap-panel tap-panel--a">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+          </span>
+          <span class="tap-panel tap-panel--b"></span>
+          <span class="tap-metric">2.000+<small>instance sekolah</small></span>
+        </div>
+      </template>
+      <template id="tpl-cover-persona">
+        <div class="cover cover--persona">
+          <span class="orbit"></span>
+          <span class="doc">
+            <span class="doc-title"></span>
+            <span class="doc-line"></span>
+            <span class="doc-line"></span>
+            <span class="doc-line"></span>
+            <span class="doc-dot"></span>
+            <span class="doc-mono">AS</span>
+          </span>
+          <span class="disc">PF</span>
+        </div>
+      </template>
       </div>
     </div>
   </section>
@@ -1521,30 +1434,21 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <div>
             <p class="kicker">
               <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-              <span data-cms="principles.kicker">Prinsip kerja</span>
+              <span data-cms="sections.principles.kicker">Prinsip kerja</span>
             </p>
             <h2 id="cara-kerja-title" data-cms="principles.title">Cara saya bekerja</h2>
           </div>
           <p class="lead" data-cms="principles.lead">Tiga hal yang saya pegang di setiap proyek, dari obrolan awal sampai setelah launch.</p>
         </div>
 
-        <ol class="principles-list">
+        <ol class="principles-list"></ol>
+        <template id="tpl-principle">
           <li class="principle" data-reveal>
             <span class="num">01</span>
             <h3 data-cms="principles.items.0.title">Komunikasi jelas</h3>
             <p data-cms="principles.items.0.text">Progres dan kendala saya tulis, bukan disimpan sampai akhir. Kalau ada keputusan teknis, saya jelaskan dampaknya dengan bahasa yang bisa dipakai.</p>
           </li>
-          <li class="principle" data-reveal style="--i:1">
-            <span class="num">02</span>
-            <h3 data-cms="principles.items.1.title">Dokumentasi serah-terima</h3>
-            <p data-cms="principles.items.1.text">Pekerjaan selesai dengan dokumentasi dan user manual. Tim atau pemilik berikutnya bisa lanjut tanpa menebak isi proyek.</p>
-          </li>
-          <li class="principle" data-reveal style="--i:2">
-            <span class="num">03</span>
-            <h3 data-cms="principles.items.2.title">Maintenance berkelanjutan</h3>
-            <p data-cms="principles.items.2.text">Setelah launch, saya masih bisa bantu update konten, perbaikan, dan pengelolaan server. Website tidak berhenti di hari rilis.</p>
-          </li>
-        </ol>
+        </template>
 
         <div class="skills-band">
           <div class="skills-top">
@@ -1570,45 +1474,27 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="contact-copy" data-reveal>
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="contact.kicker">Kontak</span>
+            <span data-cms="sections.contact.kicker">Kontak</span>
           </p>
           <h2 id="kontak-title" data-cms="contact.title">Punya proyek yang<br> perlu dikerjakan?</h2>
           <p class="lead" data-cms="contact.lead">Ceritakan kebutuhanmu lewat WhatsApp atau email. Saya bisa bantu dari rencana, build, sampai maintenance.</p>
-          <div class="contact-actions">
+          <div class="contact-actions"></div>
+          <template id="tpl-contact-action">
             <a class="btn btn-primary" href="https://wa.me/6281329864358" target="_blank" rel="noopener noreferrer" data-cms-href="contact.actions.0.href">
               <span data-cms="contact.actions.0.label">Chat di WhatsApp</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
             </a>
-            <a class="btn btn-outline" href="mailto:arifsetyaji101@gmail.com" data-cms-href="contact.actions.1.href">
-              <span data-cms="contact.actions.1.label">Kirim email</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-            </a>
-          </div>
+          </template>
           <p class="contact-loc" data-cms="contact.location">Sleman, Yogyakarta, Indonesia · WIB</p>
         </div>
 
-        <div class="contact-card" data-reveal style="--i:1">
+        <div class="contact-card" data-reveal style="--i:1"></div>
+        <template id="tpl-contact-row">
           <a class="contact-row" href="https://wa.me/6281329864358" target="_blank" rel="noopener noreferrer" data-cms-href="contact.rows.0.href">
             <span><span class="label" data-cms="contact.rows.0.label">WhatsApp</span><span class="value" data-cms="contact.rows.0.value">+62 813-2986-4358</span></span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
           </a>
-          <a class="contact-row" href="mailto:arifsetyaji101@gmail.com" data-cms-href="contact.rows.1.href">
-            <span><span class="label" data-cms="contact.rows.1.label">Email</span><span class="value" data-cms="contact.rows.1.value">arifsetyaji101@gmail.com</span></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-          </a>
-          <a class="contact-row" href="https://instagram.com/arifsetyaji_" target="_blank" rel="noopener noreferrer" data-cms-href="contact.rows.2.href">
-            <span><span class="label" data-cms="contact.rows.2.label">Instagram</span><span class="value" data-cms="contact.rows.2.value">@arifsetyaji_</span></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-          </a>
-          <a class="contact-row" href="https://linkedin.com/in/arifsetyaji101/" target="_blank" rel="noopener noreferrer" data-cms-href="contact.rows.3.href">
-            <span><span class="label" data-cms="contact.rows.3.label">LinkedIn</span><span class="value" data-cms="contact.rows.3.value">linkedin.com/in/arifsetyaji101/</span></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-          </a>
-          <a class="contact-row" href="https://personafolio.com" target="_blank" rel="noopener noreferrer" data-cms-href="contact.rows.4.href">
-            <span><span class="label" data-cms="contact.rows.4.label">Situs</span><span class="value" data-cms="contact.rows.4.value">personafolio.com</span></span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
-          </a>
-        </div>
+        </template>
       </div>
     </div>
   </section>
@@ -1651,42 +1537,18 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="index-list">
+    <div class="index-list"></div>
+    <template id="tpl-index-row">
       <a class="index-row" href="#project-jerman">
         <span class="n">01</span>
         <span style="flex:1"><span class="index-name" data-cms="work.projects.0.title">Jerman Schule</span><span class="index-cat" data-cms="work.projects.0.category">Client Website · WordPress</span></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
-      <a class="index-row" href="#project-baca">
-        <span class="n">02</span>
-        <span style="flex:1"><span class="index-name" data-cms="work.projects.1.title">Baca Karya Kita</span><span class="index-cat" data-cms="work.projects.1.category">Publikasi · WordPress</span></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-      <a class="index-row" href="#project-basindo">
-        <span class="n">03</span>
-        <span style="flex:1"><span class="index-name" data-cms="work.projects.2.title">Basindo UGM</span><span class="index-cat" data-cms="work.projects.2.category">Client Website · WordPress</span></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-      <a class="index-row" href="#project-wellnesia">
-        <span class="n">04</span>
-        <span style="flex:1"><span class="index-name" data-cms="work.projects.3.title">Studio Wellnesia</span><span class="index-cat" data-cms="work.projects.3.category">Client Website · WordPress</span></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-      <a class="index-row" href="#project-tap">
-        <span class="n">05</span>
-        <span style="flex:1"><span class="index-name" data-cms="work.projects.4.title">TAP: Troya Academic Platform</span><span class="index-cat" data-cms="work.projects.4.category">Dashboard · Laravel</span></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-      <a class="index-row" href="#project-persona">
-        <span class="n">06</span>
-        <span style="flex:1"><span class="index-name" data-cms="work.projects.5.title">Persona Folio</span><span class="index-cat" data-cms="work.projects.5.category">Produk · Next.js</span></span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-    </div>
+    </template>
   </div>
 </dialog>
 
-<script src="app.js"></script>
+<script src="/app.js"></script>
 <script>
 window.__cmsReady.then(function(){
 (function(){
@@ -1817,21 +1679,22 @@ window.__cmsReady.then(function(){
     });
     closeIndex.addEventListener("click", function(){ index.close(); });
     index.addEventListener("close", unlock);
-    $$("a", index).forEach(function(link){
-      link.addEventListener("click", function(e){
-        var href = link.getAttribute("href") || "";
-        if(href.charAt(0) !== "#") return;
-        e.preventDefault();
-        index.close();
-        var target = document.querySelector(href);
-        if(target){
-          window.setTimeout(function(){
-            target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
-            var linkInCard = target.querySelector("a.project-cover");
-            (linkInCard || target).focus({preventScroll:true});
-          }, 40);
-        }
-      });
+    /* Delegated so re-rendered index rows keep working after __cmsApply. */
+    index.addEventListener("click", function(e){
+      var link = e.target && e.target.closest ? e.target.closest("a") : null;
+      if(!link || !index.contains(link)) return;
+      var href = link.getAttribute("href") || "";
+      if(href.charAt(0) !== "#") return;
+      e.preventDefault();
+      index.close();
+      var target = document.querySelector(href);
+      if(target){
+        window.setTimeout(function(){
+          target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+          var linkInCard = target.querySelector("a.project-cover");
+          (linkInCard || target).focus({preventScroll:true});
+        }, 40);
+      }
     });
   }
 

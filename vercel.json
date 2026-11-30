@@ -1,3 +1,7 @@
 {
-  "redirects": [{ "source": "/admin", "destination": "/admin/", "permanent": true }]
+  "redirects": [
+    { "source": "/admin", "destination": "/admin/", "permanent": true },
+    { "source": "/admin-fastedit/", "destination": "/admin-fastedit", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/admin-fastedit", "destination": "/index.html" }]
 }
