@@ -14,20 +14,20 @@
   },
   "sections": {
     "services": {
-      "label": "Layanan"
+      "label": "Services"
     },
     "experience": {
       "label": "Pengalaman",
       "kicker": "Riwayat"
     },
     "why": {
-      "label": "Kenapa saya"
+      "label": "Why choose me"
     },
     "work": {
-      "label": "Karya"
+      "label": "My Previous Projects"
     },
     "principles": {
-      "label": "Prinsip kerja"
+      "label": "Work Principle"
     },
     "contact": {
       "label": "Kontak"
@@ -44,21 +44,21 @@
     }
   },
   "hero": {
-    "eyebrow": "Halo, saya",
-    "name": "Arif",
+    "eyebrow": "Hello, I'am",
+    "name": "Arif Setyaji",
     "role": "Web Developer",
     "stack": [
       "WordPress",
       "Laravel",
       "Next.js"
     ],
-    "note": "Web developer asal Sleman, lulusan Bahasa dan Sastra Indonesia UGM. Sejak 2021 membangun website dengan WordPress, Laravel, dan Next.js, dari tampilan sampai server. Sudah mengerjakan <strong>20+ proyek</strong> untuk <strong>10+ klien</strong>, plus 2.000+ deployment dan migrasi database.",
+    "note": "Web developer asal Sleman, lulusan Bahasa dan Sastra Indonesia UGM. Sejak 2021 membangun website dengan WordPress, Laravel, dan Next.js. Sudah mengerjakan <strong>20+ proyek</strong> untuk <strong>10+ klien.</strong>",
     "primaryCta": {
-      "label": "Lihat karya",
+      "label": "Let's Get Started",
       "href": "#karya"
     },
     "secondaryCta": {
-      "label": "Ngobrol dulu",
+      "label": "Contact Me",
       "href": "https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20ngobrol%20soal%20proyek%20web."
     },
     "stats": [
@@ -85,8 +85,8 @@
     ]
   },
   "services": {
-    "title": "Dari frontend<br> sampai server.",
-    "lead": "WordPress, Laravel, dan Next.js. Saya kerjakan dari tampilan sampai server, termasuk konfigurasi dan troubleshooting.",
+    "title": "Web Designer &amp;<br>Web Developer.",
+    "lead": "Website berbasis WordPress, Laravel, dan Next.js dengan fitur dashboard admin, analytics dan dokumentasi pengoperasian manual, termasuk konfigurasi dan troubleshooting.",
     "items": [
       {
         "art": "braces",
@@ -156,15 +156,15 @@
     "education": {
       "label": "Pendidikan",
       "school": "Universitas Gadjah Mada",
-      "detail": "Bahasa dan Sastra Indonesia · 08/2022 – 08/2026",
+      "detail": "Bahasa dan Sastra Indonesia · Agustus 2022 – Agustus 2026",
       "score": "3.72",
       "scoreNote": "/4.00",
       "scoreLabel": "IPK"
     }
   },
   "why": {
-    "title": "Dari build sampai maintenance.",
-    "lead": "Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional: membangun fitur, deploy, lalu merawatnya. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.",
+    "title": "From brainstorming until build and maintenance.",
+    "lead": "Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional, membangun fitur hingga maintenance setelah website selesai. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.",
     "stats": [
       {
         "value": "20",
@@ -183,8 +183,8 @@
     }
   },
   "work": {
-    "title": "Enam proyek,<br> satu pola kerja.",
-    "allButtonLabel": "Semua proyek",
+    "title": "My Previous<br>Projects.",
+    "allButtonLabel": "All",
     "indexTitle": "Semua proyek",
     "indexText": "Pekerjaan yang ada di halaman ini. Pilih satu untuk kembali ke kartunya.",
     "projects": [
@@ -244,7 +244,7 @@
     "items": [
       {
         "title": "Komunikasi jelas",
-        "text": "Progres dan kendala saya tulis, bukan disimpan sampai akhir. Kalau ada keputusan teknis, saya jelaskan dampaknya dengan bahasa yang bisa dipakai."
+        "text": "Progres dan kendala saya tulis, bukan disimpan sampai akhir. Kalau ada keputusan teknis, saya jelaskan dampaknya dengan bahasa yang mudah dipahami."
       },
       {
         "title": "Dokumentasi serah-terima",
@@ -307,15 +307,15 @@
       {
         "label": "Situs",
         "value": "personafolio.com",
-        "href": "https://personafolio.com"
+        "href": "https://arif-setyaji-portfolio.vercel.app/"
       }
     ]
   },
   "footer": {
     "name": "Arif Setyaji",
     "role": "Web Developer",
-    "siteLabel": "personafolio.com",
-    "siteHref": "https://personafolio.com",
+    "siteLabel": "Personal &amp; Portfolio Website",
+    "siteHref": "https://arif-setyaji-portfolio.vercel.app/",
     "location": "Sleman, Yogyakarta<br>Indonesia",
     "copyright": "© 2026 Arif Setyaji",
     "note": "Tanpa framework, tanpa build."
