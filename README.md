@@ -11,7 +11,8 @@ All copy and both photos are editable from `/admin`.
 | `content.json` | Source of truth for every editable string, link and photo |
 | `app.js` | Renders `content.json` into the page (`data-cms` hooks), builds every list from templates |
 | `theme.js` / `theme.css` | Visitor theme customizer: accent, paper, card/button radius, font |
-| `admin/` | Password-gated editor |
+| `admin/` | Password-gated field editor |
+| `fastedit.js` / `fastedit.css` | In-place editor on the real page (`/admin-fastedit`, desktop only) |
 | `api/save.js` | Commits `content.json` / photos to GitHub (Vercel function) |
 | `portrait-hero.png` | Photo used in the hero |
 | `portrait-why.png` | Photo used in the "Kenapa saya" section |
@@ -28,6 +29,20 @@ Photos upload separately (png/jpeg/webp, max 2 MB) and are stored as
 
 Every save is a git commit, so `git log content.json` is the version history and
 `git revert` is the rollback.
+
+## Inline editor (desktop)
+
+`/admin-fastedit` renders the real page with a password gate. Text is edited in
+place, links and images get a small popover, and lists accept new items:
+
+- navbar labels and their section kicker share one value, so editing "Layanan"
+  changes both;
+- `+ Tambah` on services, jobs (with points), projects, principles, contact rows and
+  stats; per-card image upload and illustration variants for services and projects;
+- `Simpan` commits `content.json`; the public site follows in about 15 seconds.
+
+Mobile shows a notice instead of the editor. The field editor at `/admin` stays the
+faster place for editing a lot of text at once.
 
 ## Theme customizer
 
@@ -60,8 +75,8 @@ vercel dev          # site + /api/save on http://localhost:3000
 
 ## Notes
 
-- Fixed counts come from the page markup, not the data: 4 hero stats, 3 services,
-  3 jobs, 6 projects, 3 principles, 5 contact rows. Edit values; adding or removing
-  a block would need markup changes.
+- Lists are data-driven now: items are added and removed from either editor, and
+  services switch to a tilted slider above three items.
+- The inline editor is desktop-only; the site itself is responsive everywhere.
 - Values allow simple inline HTML (`<strong>`, `<br>`). `<script>`, inline event
   handlers and `javascript:` URLs are rejected by the save function.

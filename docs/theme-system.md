@@ -1,6 +1,6 @@
 # Design-system customizer
 
-Status: spec, not implemented. Last updated 2026-11-30.
+Status: implemented (phases 1-3). Per-visitor only; no site-wide default. Last updated 2026-11-30.
 
 ## Goal
 
@@ -105,7 +105,7 @@ labelled Kotak / Sedikit / Bulat / Pil.
    `--r-btn`, replace usages. Verify pixel-identical screenshots at 360/768/1440.
 2. **Theme engine** — `theme.js` applies tokens and font; presets, contrast guard,
    reset. Verify by scripted token changes and screenshots.
-3. **Panel + floating button** — controls, drag, persistence, URL params, keyboard.
+3. **Panel + floating button** — done: drag, pause-on-open launcher animation, persistence, URL params, keyboard.
 ## Verification
 
 - Pixel diff before/after phase 1 must be zero (or list every intentional delta).
