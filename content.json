@@ -190,7 +190,7 @@
     "projects": [
       {
         "cover": "jerman",
-        "image": "",
+        "image": "project-0.png?v=1796054359476",
         "category": "Client Website · WordPress",
         "title": "Jerman Schule",
         "line": "Website pendaftaran kursus bahasa Jerman & program ke Jerman.",
@@ -198,7 +198,7 @@
       },
       {
         "cover": "baca",
-        "image": "",
+        "image": "project-1.png?v=1796054369901",
         "category": "Publikasi · WordPress",
         "title": "Baca Karya Kita",
         "line": "Publikasi karya sastra mahasiswa Bahasa dan Sastra Indonesia UGM.",
@@ -206,7 +206,7 @@
       },
       {
         "cover": "basindo",
-        "image": "",
+        "image": "project-2.png?v=1796054383111",
         "category": "Client Website · WordPress",
         "title": "Basindo UGM",
         "line": "Website profil Program Studi Bahasa dan Sastra Indonesia UGM.",
@@ -214,7 +214,7 @@
       },
       {
         "cover": "wellnesia",
-        "image": "",
+        "image": "project-3.png?v=1796054394478",
         "category": "Client Website · WordPress",
         "title": "Studio Wellnesia",
         "line": "Website booking dan membership yoga & wellness.",
@@ -222,7 +222,7 @@
       },
       {
         "cover": "tap",
-        "image": "",
+        "image": "project-4.png?v=1796054529990",
         "category": "Dashboard · Laravel",
         "title": "TAP: Troya Academic Platform",
         "line": "Dashboard perpustakaan digital dan e-library untuk 2.000+ instance sekolah.",
@@ -230,7 +230,7 @@
       },
       {
         "cover": "persona",
-        "image": "",
+        "image": "project-5.png?v=1796054411675",
         "category": "Produk · Next.js",
         "title": "Persona Folio",
         "line": "Layanan web development independen untuk CV, portfolio, bisnis, dan organisasi.",
