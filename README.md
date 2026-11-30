@@ -8,7 +8,7 @@ All copy and both photos are editable from `/admin`.
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Page markup and styles |
-| `content.json` | Source of truth for every editable string, link and photo |
+| `content.json` | Source of truth for every editable string, link, photo and the grouped type scale |
 | `app.js` | Renders `content.json` into the page (`data-cms` hooks), builds every list from templates |
 | `theme.js` / `theme.css` | Visitor theme customizer: accent, paper, card/button radius, font |
 | `admin/` | Password-gated field editor |
@@ -39,6 +39,10 @@ place, links and images get a small popover, and lists accept new items:
   changes both;
 - `+ Tambah` on services, jobs (with points), projects, principles, contact rows and
   stats; per-card image upload and illustration variants for services and projects;
+- **Tipografi** in the toolbar opens six grouped size controls — Judul utama, Judul
+  bagian, Judul kartu, Teks isi, Label & navigasi, Angka. Values are percentages of
+  the stylesheet size (80–130%, 100% = unchanged), saved as `typography` in
+  `content.json` and applied to every visitor. Decorative cover art stays fixed;
 - `Simpan` commits `content.json`; the public site follows in about 15 seconds.
 
 Mobile shows a notice instead of the editor. The field editor at `/admin` stays the
@@ -53,6 +57,11 @@ to the stylesheet defaults; `?accent=2f6b4f&font=inter` style URLs win for that 
 
 Tokens: `--accent`, `--on-accent`, `--paper`, `--ink`, `--r-scale` (cards),
 `--r-btn` (buttons), `--font`. See `docs/theme-system.md`.
+
+Type sizes are not part of the visitor theme. They are site-wide content: six
+multipliers (`--fs-display`, `--fs-h2`, `--fs-h3`, `--fs-body`, `--fs-ui`,
+`--fs-num`) stored under `typography` in `content.json` and edited from the
+fast-edit **Tipografi** panel.
 
 ## Environment variables (Vercel → Project → Settings → Environment Variables)
 

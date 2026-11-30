@@ -4,6 +4,14 @@
     "description": "Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server.",
     "location": "Sleman, Yogyakarta"
   },
+  "typography": {
+    "display": 1,
+    "h2": 1,
+    "h3": 1,
+    "body": 1,
+    "ui": 1,
+    "num": 1
+  },
   "sections": {
     "services": {
       "label": "Layanan"

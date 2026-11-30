@@ -14,6 +14,8 @@
     return "[" + attr + "]";
   }).join(",");
 
+  var TYPE_TOKENS = ["display", "h2", "h3", "body", "ui", "num"];
+
   var appliedOnce = false;
   var currentContent = {};
   var sliderBound = false;
@@ -560,9 +562,21 @@
     if (marquee) marquee.setAttribute("aria-label", "Keahlian: " + names.join(", "));
   }
 
+  function applyTypography(data) {
+    var source = data && data.typography;
+    TYPE_TOKENS.forEach(function (key) {
+      var value = source && Number(source[key]);
+      if (!isFinite(value) || value <= 0) value = 1;
+      value = Math.max(0.8, Math.min(1.3, value));
+      document.documentElement.style.setProperty("--fs-" + key, String(Math.round(value * 1000) / 1000));
+    });
+  }
+
   function applyContent(data) {
     currentContent = data || {};
     window.__cmsContent = currentContent;
+
+    applyTypography(currentContent);
 
     var title = getPath(currentContent, "meta.title");
     if (typeof title === "string") document.title = title;

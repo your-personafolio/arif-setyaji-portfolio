@@ -13,6 +13,8 @@ whole page immediately and survives reloads.
 - No free-form CSS editor.
 - No per-section overrides (one theme for the whole page).
 - No arbitrary colours without a contrast check.
+- No font-size controls: the type scale is site-wide content (`content.json` →
+  `typography`, edited from the fast-edit **Tipografi** panel), not a visitor theme.
 - No new framework or build step.
 
 ## Token model

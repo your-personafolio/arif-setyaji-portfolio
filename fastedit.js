@@ -25,6 +25,18 @@
     tap: "TAP",
     persona: "Persona Folio"
   };
+  var TYPE_MIN = 0.8;
+  var TYPE_MAX = 1.3;
+  var TYPE_MIN_PCT = 80;
+  var TYPE_MAX_PCT = 130;
+  var TYPE_GROUPS = [
+    { key: "display", label: "Judul utama", hint: "Nama di hero, menu besar, marquee keahlian." },
+    { key: "h2", label: "Judul bagian", hint: "Judul tiap bagian halaman." },
+    { key: "h3", label: "Judul kartu", hint: "Judul di dalam kartu layanan, karya, prinsip." },
+    { key: "body", label: "Teks isi", hint: "Paragraf, ringkasan, keterangan." },
+    { key: "ui", label: "Label & navigasi", hint: "Menu, tombol, label kecil, footer." },
+    { key: "num", label: "Angka", hint: "Statistik, IPK, angka besar." }
+  ];
 
   var state = {
     status: "idle", // idle | locked | editing | saving | mobile
@@ -46,6 +58,8 @@
   var rebuildTimer = 0;
   var toastTimer = 0;
   var popLastFocus = null;
+  var popSettleTimers = [];
+  var popResizeObserver = null;
   var fieldSeq = 0;
   var listenersInstalled = false;
   var viewportToken = 0;
@@ -332,6 +346,32 @@
 
   /* --------------------------------------------------------------- content */
 
+  function normalizeTypography(content) {
+    if (!content || typeof content !== "object") return content;
+    var source = content.typography && typeof content.typography === "object" ? content.typography : {};
+    var next = {};
+    TYPE_GROUPS.forEach(function (group) {
+      var value = Number(source[group.key]);
+      if (!isFinite(value) || value <= 0) value = 1;
+      next[group.key] = Math.round(clamp(value, TYPE_MIN, TYPE_MAX) * 100) / 100;
+    });
+    content.typography = next;
+    return content;
+  }
+
+  function typeValue(key) {
+    var source = state.draft && state.draft.typography;
+    var value = source && Number(source[key]);
+    if (!isFinite(value) || value <= 0) return 1;
+    return Math.round(clamp(value, TYPE_MIN, TYPE_MAX) * 100) / 100;
+  }
+
+  function draftTypography() {
+    if (!state.draft) return null;
+    if (!state.draft.typography || typeof state.draft.typography !== "object") state.draft.typography = {};
+    return state.draft.typography;
+  }
+
   function ensureContent() {
     if (state.draft) return Promise.resolve();
     if (contentPromise) return contentPromise;
@@ -357,8 +397,8 @@
       })
       .then(function (content) {
         if (!content || typeof content !== "object") throw new Error("Konten belum siap. Muat ulang halaman.");
-        state.baseline = clone(content);
-        state.draft = clone(content);
+        state.baseline = normalizeTypography(clone(content));
+        state.draft = normalizeTypography(clone(content));
         if (!window.__cmsContent) window.__cmsContent = clone(content);
       })
       .catch(function (err) {
@@ -1048,29 +1088,93 @@
     else status.removeAttribute("data-tone");
   }
 
+  function popoverSafeBottom() {
+    var bottom = window.innerHeight - 12;
+    var bar = ui.bar;
+    if (bar && bar.isConnected) {
+      var barRect = bar.getBoundingClientRect();
+      if (barRect.height > 0) bottom = Math.min(bottom, barRect.top - 12);
+    }
+    return bottom;
+  }
+
   function positionPopover(pop, anchor) {
     if (!pop || !anchor || !anchor.isConnected) {
       closePopover();
       return;
     }
     var rect = anchor.getBoundingClientRect();
-    var width = pop.offsetWidth || 330;
-    var height = pop.offsetHeight || 220;
     var gap = 10;
     var pad = 12;
     if (rect.bottom < -scrollY || rect.top > window.innerHeight + 200) return;
 
-    var left = clamp(rect.left + rect.width / 2 - width / 2, pad, window.innerWidth - width - pad);
+    var bottomLimit = popoverSafeBottom();
+    var width = pop.offsetWidth || 330;
+    var height = pop.offsetHeight || 220;
+    var room = bottomLimit - pad;
+    if (height > room) {
+      // Taller than the usable area: cap it once so it scrolls instead of
+      // sliding under the toolbar.
+      pop.style.maxHeight = Math.max(180, Math.floor(room)) + "px";
+      height = pop.offsetHeight;
+    }
+
+    var left = clamp(rect.left + rect.width / 2 - width / 2, pad, Math.max(pad, window.innerWidth - width - pad));
     var top = rect.top - height - gap;
     if (top < pad) top = rect.bottom + gap;
-    top = clamp(top, pad, Math.max(pad, window.innerHeight - height - pad));
+    top = clamp(top, pad, Math.max(pad, bottomLimit - height));
     pop.style.left = Math.round(left) + "px";
     pop.style.top = Math.round(top) + "px";
+  }
+
+  function popoverOutside(pop) {
+    var rect = pop.getBoundingClientRect();
+    return rect.top < 11 ||
+      rect.left < 11 ||
+      rect.bottom > popoverSafeBottom() + 1 ||
+      rect.right > window.innerWidth - 11;
+  }
+
+  function reclampPopover() {
+    if (!ui.pop || !ui.popAnchor) return;
+    if (!popoverOutside(ui.pop)) return;
+    positionPopover(ui.pop, ui.popAnchor);
+  }
+
+  // Late layout (webfonts, a reflowing footer) can change the panel height
+  // after it was placed, so re-check once the geometry settles.
+  function watchPopover(pop) {
+    if (!ui.pop || ui.pop !== pop) return;
+    function check() {
+      if (ui.pop === pop) reclampPopover();
+    }
+    if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(check);
+    [140, 600].forEach(function (delay) {
+      popSettleTimers.push(window.setTimeout(check, delay));
+    });
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(check).catch(function () {});
+    }
+    if (typeof window.ResizeObserver === "function") {
+      if (popResizeObserver) popResizeObserver.disconnect();
+      popResizeObserver = new window.ResizeObserver(function () {
+        reclampPopover();
+      });
+      popResizeObserver.observe(pop);
+    }
   }
 
   function closePopover(restoreFocus) {
     if (!ui.pop) return;
     var pop = ui.pop;
+    popSettleTimers.forEach(function (id) {
+      window.clearTimeout(id);
+    });
+    popSettleTimers = [];
+    if (popResizeObserver) {
+      popResizeObserver.disconnect();
+      popResizeObserver = null;
+    }
     ui.pop = null;
     ui.popAnchor = null;
     if (pop.parentNode) pop.parentNode.removeChild(pop);
@@ -1088,7 +1192,7 @@
     closePopover(false);
     popLastFocus = document.activeElement;
     var pop = h("div", {
-      class: "fe-pop",
+      class: "fe-pop" + (options.variant ? " fe-pop--" + options.variant : ""),
       "data-fe-ui": "",
       role: "dialog",
       "aria-label": options.title,
@@ -1111,6 +1215,7 @@
     ui.pop = pop;
     ui.popAnchor = anchor;
     positionPopover(pop, anchor);
+    watchPopover(pop);
 
     var first = pop.querySelector("input:not([type='hidden']), select, textarea");
     if (!first) first = pop.querySelector(".fe-pop-actions .fe-btn--accent, .fe-pop-actions .fe-btn--ink");
@@ -1518,6 +1623,108 @@
     });
   }
 
+  /* ----------------------------------------------------------- typography */
+
+  function typeRangeFill(pct) {
+    var span = TYPE_MAX_PCT - TYPE_MIN_PCT;
+    var pos = Math.round(((pct - TYPE_MIN_PCT) / span) * 1000) / 10;
+    var mid = Math.round(((100 - TYPE_MIN_PCT) / span) * 1000) / 10;
+    var from = Math.min(mid, pos);
+    var to = Math.max(mid, pos);
+    return "linear-gradient(90deg, transparent 0 " + from + "%, var(--fe-ink) " + from + "% " + to +
+      "%, transparent " + to + "% 100%)";
+  }
+
+  function paintTypeRow(item, value) {
+    var pct = Math.round(value * 100);
+    item.range.value = String(pct);
+    item.range.setAttribute("aria-valuetext", pct + " persen");
+    item.range.style.setProperty("--fe-type-fill", typeRangeFill(pct));
+    item.out.textContent = pct + "%";
+    if (pct === 100) item.row.removeAttribute("data-changed");
+    else item.row.setAttribute("data-changed", "");
+  }
+
+  function setTypeValue(key, value) {
+    var map = draftTypography();
+    if (!map) return;
+    map[key] = value;
+    document.documentElement.style.setProperty("--fs-" + key, String(value));
+  }
+
+  function resetTypeRows(items) {
+    items.forEach(function (item) {
+      setTypeValue(item.key, 1);
+      paintTypeRow(item, 1);
+    });
+    updateStatus();
+  }
+
+  function openTypePopover(anchor) {
+    if (!state.draft) return;
+    draftTypography();
+    openPopover(anchor, {
+      title: "Tipografi",
+      subtitle: "Ukuran teks per kelompok. 100% berarti ukuran asli.",
+      variant: "type",
+      build: function (pop) {
+        var list = h("div", { class: "fe-type-list" });
+        pop.appendChild(list);
+        var items = [];
+
+        TYPE_GROUPS.forEach(function (group) {
+          fieldSeq += 1;
+          var id = "fe-type-" + group.key + "-" + fieldSeq;
+          var value = typeValue(group.key);
+          var row = h("div", { class: "fe-type-row" });
+          var head = h("div", { class: "fe-type-head" });
+          var out = h("output", { class: "fe-type-value", for: id });
+          head.appendChild(h("label", { class: "fe-type-label", for: id }, group.label));
+          head.appendChild(out);
+          row.appendChild(head);
+
+          var slider = h("div", { class: "fe-type-slider" });
+          var range = h("input", {
+            class: "fe-type-range",
+            type: "range",
+            id: id,
+            "data-type": group.key,
+            min: String(TYPE_MIN_PCT),
+            max: String(TYPE_MAX_PCT),
+            step: "1",
+            "aria-label": group.label
+          });
+          var item = { key: group.key, row: row, range: range, out: out };
+          on(range, "input", function () {
+            var pct = clamp(Math.round(Number(range.value) || 100), TYPE_MIN_PCT, TYPE_MAX_PCT);
+            var next = Math.round((pct / 100) * 100) / 100;
+            setTypeValue(group.key, next);
+            paintTypeRow(item, next);
+            updateStatus();
+          });
+          slider.appendChild(range);
+          slider.appendChild(h("span", { class: "fe-type-mid", "aria-hidden": "true" }));
+          row.appendChild(slider);
+          row.appendChild(h("p", { class: "fe-type-hint" }, group.hint));
+          list.appendChild(row);
+          items.push(item);
+          paintTypeRow(item, value);
+        });
+
+        var foot = h("div", { class: "fe-type-foot" });
+        var reset = makeButton("Atur ulang semua", "quiet", function (event) {
+          event.preventDefault();
+          resetTypeRows(items);
+        });
+        reset.classList.add("fe-type-reset");
+        foot.appendChild(reset);
+        foot.appendChild(h("p", { class: "fe-type-note" },
+          "Ikut tersimpan saat menekan Simpan; untuk semua pengunjung."));
+        pop.appendChild(foot);
+      }
+    });
+  }
+
   /* --------------------------------------------------------------- images */
 
   function validateImage(file) {
@@ -1812,6 +2019,17 @@
       rel: "noopener noreferrer"
     }, "Lihat publik");
     group.appendChild(publicLink);
+
+    var typeButton = h("button", {
+      class: "fe-btn fe-btn--quiet fe-type-trigger",
+      type: "button",
+      title: "Atur ukuran teks per kelompok"
+    }, "Tipografi");
+    on(typeButton, "click", function (event) {
+      event.preventDefault();
+      openTypePopover(typeButton);
+    });
+    group.appendChild(typeButton);
 
     var discard = h("button", { class: "fe-btn fe-btn--quiet", type: "button" }, "Batalkan");
     on(discard, "click", function (event) {

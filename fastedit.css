@@ -919,6 +919,199 @@ body.fe-editing :is(.on-dark, .panel-dark) img.fe-media-focus:focus {
   font-weight: 600;
 }
 
+/* ---------- typography popover ---------- */
+
+.fe-pop--type {
+  width: min(360px, calc(100vw - 24px));
+  padding: 14px 16px 10px;
+}
+
+.fe-type-list {
+  display: grid;
+  margin-top: 8px;
+}
+
+.fe-type-row {
+  padding: 6px 0 7px;
+  border-top: 1px solid var(--fe-line);
+}
+
+.fe-type-row:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.fe-type-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fe-type-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fe-ink);
+  cursor: pointer;
+}
+
+.fe-type-value {
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  color: var(--fe-muted);
+  transition: color 0.12s ease;
+}
+
+/* Small text needs a text-safe colour; the accent sits in the dot and fill. */
+.fe-type-row[data-changed] .fe-type-value {
+  color: var(--fe-ink);
+  font-weight: 700;
+}
+
+.fe-type-label::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 5px;
+  border-radius: 50%;
+  vertical-align: 2px;
+  background: var(--fe-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.fe-type-row[data-changed] .fe-type-label::after {
+  opacity: 1;
+  transform: none;
+}
+
+.fe-type-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 5px 0 7px;
+}
+
+/* 100% reference: a quiet 4px dot under the track at the 40% mark, well clear
+   of the thumb at rest and of the deviation fill at any other value. */
+.fe-type-mid {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  z-index: 0;
+  width: 4px;
+  height: 4px;
+  margin: 9px 0 0 -2px;
+  border-radius: 50%;
+  background: rgba(28, 28, 26, 0.5);
+  pointer-events: none;
+}
+
+.fe-type-range {
+  position: relative;
+  z-index: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fe-type-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--fe-line);
+  background-image: var(--fe-type-fill, none);
+}
+
+.fe-type-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border: 1.5px solid var(--fe-ink);
+  border-radius: 50%;
+  background: var(--fe-paper-raised);
+  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.18);
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+
+.fe-type-range:hover::-webkit-slider-thumb,
+.fe-type-range:active::-webkit-slider-thumb {
+  background: var(--fe-ink);
+}
+
+.fe-type-range:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.fe-type-range::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--fe-line);
+  background-image: var(--fe-type-fill, none);
+}
+
+.fe-type-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--fe-ink);
+  border-radius: 50%;
+  background: var(--fe-paper-raised);
+  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.18);
+  transition: background-color 0.12s ease;
+}
+
+.fe-type-range:hover::-moz-range-thumb {
+  background: var(--fe-ink);
+}
+
+.fe-type-hint {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--fe-muted);
+}
+
+.fe-type-foot {
+  margin-top: 2px;
+  padding-top: 9px;
+  border-top: 1px solid var(--fe-line-strong);
+}
+
+.fe-type-reset {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--fe-line-strong);
+}
+
+.fe-type-reset:hover {
+  text-decoration-color: currentColor;
+}
+
+.fe-type-note {
+  margin: 5px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--fe-muted);
+}
+
 .fe-thumb {
   display: flex;
   align-items: center;
