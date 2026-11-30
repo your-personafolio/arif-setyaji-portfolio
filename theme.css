@@ -405,6 +405,15 @@ html.tc-dragging *{user-select:none!important;-webkit-user-select:none!important
   .tc-actions{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
 
+/* -------------------------------------------------------- inline edit mode */
+/* /admin-fastedit owns the bottom-right area; the launcher must not exist. */
+html[data-cms-mode="edit"] .tc-btn,
+html[data-cms-mode="edit"] .tc-panel,
+html[data-cms-mode="edit"] .tc-scrim,
+html[data-cms-mode="edit"] .tc-restore{display:none!important}
+html[data-cms-mode="edit"] .tc-btn svg,
+html[data-cms-mode="edit"] .tc-btn::after{animation-play-state:paused!important}
+
 /* ---------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce){
   .tc-btn,.tc-btn svg,.tc-panel,.tc-scrim,.tc-sw,.tc-paper,.tc-chip,.tc-font,.tc-apply,.tc-check{

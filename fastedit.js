@@ -37,6 +37,7 @@
 
   var ui = { bar: null, gate: null, pop: null, toast: null, mobile: null, stateText: null };
   var injected = [];
+  var mediaBits = [];
   var markedItems = [];
   var positionFixes = new Map();
   var observer = null;
@@ -483,6 +484,27 @@
     qsa("[data-cms-src]").forEach(function (el) {
       if (el.closest("[data-fe-ui]")) return;
       el.classList.add("fe-media");
+      if (!el.hasAttribute("tabindex")) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("data-fe-tabindex", "");
+      }
+      el.classList.add("fe-media-focus");
+      var host = el.parentElement;
+      if (!host) return;
+      host.classList.add("fe-media-host");
+      ensurePosition(host);
+      var hasPill = Array.prototype.some.call(host.children, function (child) {
+        return child.classList && child.classList.contains("fe-imgpill");
+      });
+      if (!hasPill) {
+        var pill = h("span", {
+          class: "fe-imgpill",
+          "data-fe-ui": "",
+          "aria-hidden": "true"
+        }, "Ganti gambar");
+        host.appendChild(pill);
+        mediaBits.push(pill);
+      }
     });
     qsa("[data-cms-href]").forEach(function (el) {
       if (el.closest("[data-fe-ui]")) return;
@@ -635,13 +657,14 @@
 
   /* ------------------------------------------------------------- list data */
 
-  function defaultService() {
+  function defaultService(last) {
+    var previousArt = last && typeof last.art === "string" && ARTS.indexOf(last.art) !== -1 ? last.art : "braces";
     return {
-      art: "braces",
+      art: previousArt,
       image: "",
-      tag: "Layanan baru",
+      tag: "",
       title: "Layanan baru",
-      text: "Tulis ringkasan singkat layanan ini.",
+      text: "Deskripsi singkat layanan ini.",
       meta: "",
       link: "",
       linkLabel: ""
@@ -650,20 +673,21 @@
 
   function defaultJob() {
     return {
-      period: "Periode",
-      company: "Nama perusahaan",
-      role: "Peran baru",
-      points: ["Tulis satu pencapaian atau tugas."]
+      period: "",
+      company: "",
+      role: "Posisi baru",
+      points: ["Poin pekerjaan."]
     };
   }
 
-  function defaultProject() {
+  function defaultProject(last) {
+    var previousCover = last && typeof last.cover === "string" && last.cover ? last.cover : "jerman";
     return {
-      cover: "jerman",
+      cover: previousCover,
       image: "",
-      category: "Kategori",
+      category: "Kategori · Teknologi",
       title: "Proyek baru",
-      line: "Tulis satu kalimat tentang proyek ini.",
+      line: "Deskripsi singkat proyek ini.",
       href: ""
     };
   }
@@ -691,7 +715,7 @@
       defaults: defaultService,
       containers: [".services"],
       placement: "below-center",
-      corner: "tr",
+      corner: "in-tr",
       card: "service"
     },
     {
@@ -701,7 +725,7 @@
       defaults: defaultJob,
       containers: [".xp"],
       placement: "below",
-      corner: "out-tr"
+      corner: "in-tr"
     },
     {
       path: "work.projects",
@@ -710,7 +734,7 @@
       defaults: defaultProject,
       containers: [".work-grid"],
       placement: "below-center",
-      corner: "tl",
+      corner: "in-tr",
       card: "project"
     },
     {
@@ -720,7 +744,7 @@
       defaults: defaultPrinciple,
       containers: [".principles-list"],
       placement: "below",
-      corner: "out-tr"
+      corner: "in-tr"
     },
     {
       path: "contact.rows",
@@ -729,7 +753,7 @@
       defaults: defaultContactRow,
       containers: [".contact-card"],
       placement: "below",
-      corner: "out-tr"
+      corner: "in-tr"
     },
     {
       path: "hero.stats",
@@ -738,7 +762,7 @@
       defaults: defaultStat,
       containers: [".hero-stats"],
       placement: "below",
-      corner: "out-tl"
+      corner: "in-tr"
     },
     {
       path: "why.stats",
@@ -747,7 +771,7 @@
       defaults: defaultStat,
       containers: [".why-stats"],
       placement: "below",
-      corner: "out-tr"
+      corner: "in-tr"
     },
     {
       path: "principles.skills",
@@ -823,7 +847,8 @@
       list = [];
       setPath(state.draft, spec.path, list);
     }
-    list.push(spec.defaults());
+    var last = list.length ? list[list.length - 1] : null;
+    list.push(spec.defaults(last));
     var container = resolveContainer(spec);
     var index = list.length - 1;
     applyDraft(function () {
@@ -836,6 +861,7 @@
   function removeItem(spec, index) {
     var list = getPath(state.draft, spec.path);
     if (!Array.isArray(list) || index < 0 || index >= list.length) return;
+    if (!window.confirm("Hapus item ini?")) return;
     list.splice(index, 1);
     applyDraft();
     updateStatus();
@@ -850,7 +876,10 @@
     window.setTimeout(function () {
       item.removeAttribute("data-fe-flash");
     }, 1000);
-    var edit = item.querySelector("[data-cms][contenteditable='true']");
+    var edit = Array.prototype.find.call(
+      item.querySelectorAll("[data-cms][contenteditable='true']"),
+      function (node) { return (node.textContent || "").trim() !== ""; }
+    ) || item.querySelector("[data-cms][contenteditable='true']");
     if (edit) {
       caretToEnd(edit);
     } else {
@@ -865,7 +894,6 @@
   function buildListControls() {
     if (state.status !== "editing") return;
     removeTracked();
-    restorePositions();
     if (!state.draft) return;
 
     LISTS.forEach(function (spec) {
@@ -890,7 +918,7 @@
           defaults: function () { return "Poin baru"; },
           containerEl: list,
           placement: "below",
-          corner: "out-tr"
+          corner: "in-tr"
         };
         renderList(pointsSpec, list);
       });
@@ -912,7 +940,7 @@
         markedItems.push(item);
 
         var corner = track(h("div", {
-          class: "fe-corner fe-corner--" + (spec.corner || "out-tr"),
+          class: "fe-corner fe-corner--" + (spec.corner || "in-tr") + (spec.card ? " fe-corner--card" : ""),
           "data-fe-ui": ""
         }));
 
@@ -952,7 +980,7 @@
              container at the row's top edge instead. */
           ensurePosition(container);
           corner.style.top = Math.max(0, item.offsetTop + 4) + "px";
-          corner.style.right = "0px";
+          corner.style.right = "4px";
           host = container;
         }
         host.appendChild(corner);
@@ -972,10 +1000,16 @@
     }
     if (anchor === container) {
       var css = window.getComputedStyle(container);
-      var overflowX = css.overflowX;
-      var scrolls = (overflowX === "auto" || overflowX === "scroll") &&
-        (container.classList.contains("is-slider") || container.scrollWidth > container.clientWidth + 1);
-      if (container.hidden || css.display === "none" || scrolls) {
+      if (container.classList.contains("is-slider")) {
+        var sliderUi = container.nextElementSibling;
+        if (sliderUi && sliderUi.classList.contains("slider-ui")) {
+          anchor = sliderUi;
+          placement = "slider";
+        } else {
+          anchor = container.parentElement || container;
+          placement = "inside";
+        }
+      } else if (container.hidden || css.display === "none") {
         anchor = container.parentElement || container;
         placement = "inside";
       }
@@ -995,6 +1029,11 @@
       if (spec.manager) openSkillsManager(add.parentElement || add);
       else addItem(spec);
     });
+    if (placement === "inside") {
+      var padLeft = parseFloat(window.getComputedStyle(anchor).paddingLeft);
+      add.style.left = (isFinite(padLeft) ? padLeft : 0) + "px";
+      add.style.right = "auto";
+    }
     anchor.appendChild(add);
   }
 
@@ -1313,6 +1352,7 @@
     if (!item || typeof item !== "object") return;
     var imagePath = listPath + "." + index + ".image";
     var variantPath = isService ? listPath + "." + index + ".art" : listPath + "." + index + ".cover";
+    var hrefPath = isService ? "" : listPath + "." + index + ".href";
     var currentImage = getPath(state.draft, imagePath) || "";
     var title = item.title || (isService ? "Kartu layanan" : "Kartu proyek");
 
@@ -1335,6 +1375,20 @@
           isService
             ? "Dipakai saat kartu tidak punya gambar."
             : "Dipakai saat kartu tidak punya gambar sendiri."));
+
+        var linkInput = null;
+        if (hrefPath) {
+          linkInput = h("input", {
+            class: "fe-input",
+            type: "url",
+            inputmode: "url",
+            autocomplete: "off",
+            placeholder: "https://"
+          });
+          linkInput.value = typeof getPath(state.draft, hrefPath) === "string" ? getPath(state.draft, hrefPath) : "";
+          field(form, "Tautan kartu", linkInput);
+          form.appendChild(h("p", { class: "fe-hint" }, "Kosongkan untuk kartu tanpa tautan."));
+        }
 
         var thumb = h("div", { class: "fe-thumb" });
         var preview = h("img", { alt: "", decoding: "async" });
@@ -1386,6 +1440,7 @@
         form.addEventListener("submit", function (event) {
           event.preventDefault();
           setPath(state.draft, variantPath, select.value);
+          if (linkInput && hrefPath) setPath(state.draft, hrefPath, linkInput.value.trim());
           applyDraft();
           updateStatus();
           closePopover();
@@ -1419,6 +1474,7 @@
               "aria-label": "Hapus keahlian " + String(skill)
             }, "Hapus");
             on(remove, "click", function () {
+              if (!window.confirm("Hapus item ini?")) return;
               skills.splice(index, 1);
               applyDraft();
               updateStatus();
@@ -1603,6 +1659,16 @@
       "aria-modal": "true",
       "aria-labelledby": "fe-gate-title"
     });
+    var close = h("button", {
+      type: "button",
+      class: "fe-gate-close",
+      "aria-label": "Tutup mode edit dan kembali ke situs"
+    }, "\u00d7");
+    on(close, "click", function (event) {
+      event.preventDefault();
+      leaveToPublic();
+    });
+    card.appendChild(close);
     var eyebrow = h("p", { class: "fe-eyebrow" });
     eyebrow.appendChild(document.createTextNode("Arif Setyaji"));
     eyebrow.appendChild(h("span", { "aria-hidden": "true" }, "/"));
@@ -1705,6 +1771,10 @@
     if (!ui.gate) return;
     if (ui.gate.parentNode) ui.gate.parentNode.removeChild(ui.gate);
     ui.gate = null;
+  }
+
+  function leaveToPublic() {
+    window.location.assign("/");
   }
 
   function lockWithError(message) {
@@ -1846,6 +1916,20 @@
     qsa(".fe-media, .fe-link").forEach(function (el) {
       el.classList.remove("fe-media", "fe-link");
     });
+    qsa(".fe-media-focus").forEach(function (el) {
+      el.classList.remove("fe-media-focus");
+    });
+    qsa("[data-fe-tabindex]").forEach(function (el) {
+      el.removeAttribute("tabindex");
+      el.removeAttribute("data-fe-tabindex");
+    });
+    qsa(".fe-media-host").forEach(function (el) {
+      el.classList.remove("fe-media-host");
+    });
+    mediaBits.forEach(function (node) {
+      if (node && node.parentNode) node.parentNode.removeChild(node);
+    });
+    mediaBits = [];
     if (ui.bar && ui.bar.parentNode) ui.bar.parentNode.removeChild(ui.bar);
     ui.bar = null;
     ui.save = null;
@@ -1976,7 +2060,22 @@
   }
 
   function onDocumentKeydown(event) {
+    if ((event.key === "Enter" || event.key === " ") && state.status === "editing") {
+      var active = document.activeElement;
+      var media = active && active.closest ? active.closest("[data-cms-src]") : null;
+      if (media) {
+        event.preventDefault();
+        openImagePopover(media);
+        return;
+      }
+    }
     if (event.key === "Escape") {
+      if (ui.gate) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        leaveToPublic();
+        return;
+      }
       if (ui.pop) {
         event.preventDefault();
         event.stopImmediatePropagation();

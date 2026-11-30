@@ -16,6 +16,7 @@
 
   var appliedOnce = false;
   var currentContent = {};
+  var sliderBound = false;
 
   function getPath(obj, path) {
     if (!path) return undefined;
@@ -222,10 +223,154 @@
     });
   }
 
+  function sliderItems(track) {
+    return track ? track.querySelectorAll(".svc") : [];
+  }
+
+  function sliderStep(track) {
+    var items = sliderItems(track);
+    if (items.length < 2) return 0;
+    var first = items[0].getBoundingClientRect();
+    var second = items[1].getBoundingClientRect();
+    return second.left - first.left;
+  }
+
+  function sliderScrollTo(track, index) {
+    var items = sliderItems(track);
+    var item = items[index];
+    if (!item) return;
+    var trackRect = track.getBoundingClientRect();
+    var target = track.scrollLeft + (item.getBoundingClientRect().left - trackRect.left);
+    var max = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (target < 0) target = 0;
+    if (target > max) target = max;
+    track.scrollTo({ left: target, behavior: "smooth" });
+  }
+
+  function fitSliderDots() {
+    var dots = document.getElementById("svc-dots");
+    if (!dots) return;
+    var wrap = dots.parentNode;
+    dots.classList.remove("is-clipped");
+    if (wrap && wrap.clientWidth > 0 && dots.scrollWidth > wrap.clientWidth + 1) {
+      dots.classList.add("is-clipped");
+    }
+  }
+
+  function updateSliderState() {
+    var track = document.getElementById("services-track");
+    var prev = document.getElementById("svc-prev");
+    var next = document.getElementById("svc-next");
+    var dots = document.getElementById("svc-dots");
+    if (!track || !prev || !next || !dots) return;
+    if (!track.classList.contains("is-slider")) return;
+
+    var items = sliderItems(track);
+    var max = Math.max(0, track.scrollWidth - track.clientWidth);
+    var atStart = track.scrollLeft <= 8;
+    var atEnd = max <= 1 || track.scrollLeft >= max - 12;
+
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+
+    var active = 0;
+    if (items.length > 1 && max > 1) {
+      active = Math.round((track.scrollLeft / max) * (items.length - 1));
+      if (active < 0) active = 0;
+      if (active > items.length - 1) active = items.length - 1;
+    }
+
+    var dotNodes = dots.querySelectorAll(".slider-dot");
+    for (var j = 0; j < dotNodes.length; j++) {
+      if (j === active) dotNodes[j].setAttribute("aria-current", "true");
+      else dotNodes[j].removeAttribute("aria-current");
+    }
+  }
+
+  function renderSliderDots(items) {
+    var dots = document.getElementById("svc-dots");
+    if (!dots) return;
+    dots.innerHTML = "";
+    dots.classList.remove("is-clipped");
+    for (var i = 0; i < items.length; i++) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "slider-dot";
+      dot.setAttribute("data-index", String(i));
+      dot.setAttribute("aria-label", "Ke layanan " + (i + 1));
+      dots.appendChild(dot);
+    }
+  }
+
+  function bindSlider() {
+    var track = document.getElementById("services-track");
+    var prev = document.getElementById("svc-prev");
+    var next = document.getElementById("svc-next");
+    var dots = document.getElementById("svc-dots");
+    if (!track || !prev || !next || !dots || sliderBound) return;
+    sliderBound = true;
+
+    function step(direction) {
+      var distance = sliderStep(track);
+      if (!distance) return;
+      track.scrollBy({ left: direction * distance, behavior: "smooth" });
+    }
+
+    prev.addEventListener("click", function () { step(-1); });
+    next.addEventListener("click", function () { step(1); });
+
+    dots.addEventListener("click", function (event) {
+      var dot = event.target && event.target.closest ? event.target.closest(".slider-dot") : null;
+      if (!dot || !dots.contains(dot)) return;
+      sliderScrollTo(track, Number(dot.getAttribute("data-index")));
+    });
+
+    track.addEventListener("keydown", function (event) {
+      if (!track.classList.contains("is-slider")) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        step(1);
+      }
+    });
+
+    var ticking = false;
+    track.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        updateSliderState();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", function () {
+      if (!track.classList.contains("is-slider")) return;
+      fitSliderDots();
+      updateSliderState();
+    });
+  }
+
   function renderServices(data) {
     var items = asArray(getPath(data, "services.items"));
     var container = document.querySelector(".services");
-    if (container) container.classList.toggle("is-slider", items.length > 3);
+    var isSlider = items.length > 3;
+
+    bindSlider();
+
+    if (container) {
+      container.classList.toggle("is-slider", isSlider);
+      if (isSlider) {
+        container.setAttribute("tabindex", "0");
+        container.setAttribute("aria-label", "Daftar layanan");
+      } else {
+        container.removeAttribute("tabindex");
+        container.removeAttribute("aria-label");
+        container.scrollLeft = 0;
+      }
+    }
 
     mountList(".services", "tpl-service", items, function (node, item, i) {
       node.classList.toggle("svc--main", i === 0);
@@ -250,6 +395,23 @@
         document.getElementById("tpl-svc-art-braces");
       if (artTpl) art.appendChild(artTpl.content.cloneNode(true));
     });
+
+    if (isSlider) {
+      if (container) container.scrollLeft = 0;
+      renderSliderDots(items);
+      updateSliderState();
+      fitSliderDots();
+      requestAnimationFrame(function () {
+        updateSliderState();
+        fitSliderDots();
+      });
+    } else {
+      var dots = document.getElementById("svc-dots");
+      if (dots) {
+        dots.innerHTML = "";
+        dots.classList.remove("is-clipped");
+      }
+    }
   }
 
   function renderExperience(data) {

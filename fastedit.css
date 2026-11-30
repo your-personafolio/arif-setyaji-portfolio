@@ -26,20 +26,35 @@ body.fe-editing [data-cms][contenteditable="true"] {
   border-radius: 2px;
   cursor: text;
   caret-color: var(--fe-ink);
-  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 25%, transparent);
+  transition: text-decoration-color 0.15s ease, outline-color 0.15s ease;
 }
 
 body.fe-editing [data-cms][contenteditable="true"]:hover {
-  outline-color: rgba(28, 28, 26, 0.55);
-  background-color: rgba(28, 28, 26, 0.045);
-  box-shadow: 0 0 0 6px rgba(28, 28, 26, 0.03);
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  text-decoration-thickness: 2px;
+  background-color: transparent;
+  box-shadow: none;
 }
 
 body.fe-editing [data-cms][contenteditable="true"]:focus {
   outline: 2px solid var(--fe-ink);
   outline-offset: 3px;
-  background-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 0 7px rgba(28, 28, 26, 0.045);
+  text-decoration-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* The hero headline spans are blocks, so a background would paint the whole
+   column. Shrink each headline leaf to its text box; the line wrapper keeps
+   the page layout exactly where it was. */
+body.fe-editing h1 .line > [data-cms][contenteditable="true"] {
+  width: max-content;
+  max-width: 100%;
 }
 
 body.fe-editing [data-cms][contenteditable="true"]:empty {
@@ -58,15 +73,14 @@ body.fe-editing
 body.fe-editing
   :is(.on-dark, .panel-dark, .hero-portrait, .quote-dark)
   [data-cms][contenteditable="true"]:hover {
-  outline-color: rgba(242, 241, 236, 0.68);
-  background-color: rgba(242, 241, 236, 0.07);
+  text-decoration-color: color-mix(in srgb, var(--fe-paper) 65%, transparent);
 }
 
 body.fe-editing
   :is(.on-dark, .panel-dark, .hero-portrait, .quote-dark)
   [data-cms][contenteditable="true"]:focus {
   outline-color: var(--fe-paper);
-  background-color: rgba(242, 241, 236, 0.1);
+  text-decoration-color: transparent;
 }
 
 /* ---------- attribute affordances ---------- */
@@ -159,11 +173,6 @@ body.fe-editing [data-fe-flash] {
   background: rgba(28, 28, 26, 0.12);
 }
 
-.fe-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
 .fe-btn--ink {
   background: var(--fe-ink);
   border-color: var(--fe-ink);
@@ -194,6 +203,43 @@ body.fe-editing [data-fe-flash] {
   background: rgba(28, 28, 26, 0.06);
 }
 
+.fe-btn:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+  background: rgba(28, 28, 26, 0.035);
+  border-color: var(--fe-line);
+  color: var(--fe-muted);
+  box-shadow: none;
+}
+
+.fe-btn:disabled:hover {
+  background: rgba(28, 28, 26, 0.035);
+  border-color: var(--fe-line);
+  color: var(--fe-muted);
+}
+
+.fe-btn--ink:disabled,
+.fe-btn--accent:disabled {
+  background: rgba(28, 28, 26, 0.045);
+  border-color: var(--fe-line-strong);
+  color: var(--fe-muted);
+}
+
+.fe-btn--quiet:disabled,
+.fe-btn--quiet:disabled:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fe-muted);
+}
+
+.fe-btn--accent:disabled:hover,
+.fe-btn--ink:disabled:hover {
+  background: rgba(28, 28, 26, 0.045);
+  border-color: var(--fe-line-strong);
+  color: var(--fe-muted);
+}
+
+
 /* ---------- gate ---------- */
 
 .fe-gate {
@@ -207,6 +253,7 @@ body.fe-editing [data-fe-flash] {
 }
 
 .fe-gate-card {
+  position: relative;
   width: min(430px, 100%);
   background: var(--fe-paper-raised);
   border: 1px solid var(--fe-line-strong);
@@ -214,6 +261,35 @@ body.fe-editing [data-fe-flash] {
   padding: 28px;
   box-shadow: 0 34px 80px -34px rgba(28, 28, 26, 0.55);
   animation: fe-rise 0.24s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.fe-gate-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fe-muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.fe-gate-close:hover {
+  background: rgba(28, 28, 26, 0.07);
+  color: var(--fe-ink);
+}
+
+.fe-gate .fe-input:focus {
+  outline: 1px solid color-mix(in srgb, var(--fe-ink) 30%, transparent);
+  outline-offset: 2px;
+  border-color: color-mix(in srgb, var(--fe-ink) 38%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--fe-ink) 5%, transparent);
 }
 
 @keyframes fe-rise {
@@ -354,15 +430,16 @@ body.fe-editing [data-fe-flash] {
 
 .fe-bar {
   position: fixed;
-  left: 50%;
+  left: 16px;
   bottom: 16px;
-  transform: translateX(-50%);
   z-index: 2147483003;
   display: flex;
   align-items: center;
   gap: 14px;
   width: max-content;
-  max-width: calc(100vw - 32px);
+  /* Keep the bottom-right theme launcher slot clear even when the commit
+     status string grows. */
+  max-width: calc(100vw - 176px);
   padding: 9px 10px 9px 14px;
   background: var(--fe-paper-raised);
   color: var(--fe-ink);
@@ -375,11 +452,11 @@ body.fe-editing [data-fe-flash] {
 @keyframes fe-bar-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 10px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translateY(0);
   }
 }
 
@@ -474,15 +551,22 @@ body.fe-editing [data-fe-flash] {
 .fe-add {
   position: absolute;
   z-index: 2147482000;
-  min-height: 24px;
-  padding: 3px 9px;
-  border: 1px dashed rgba(28, 28, 26, 0.42);
-  border-radius: 7px;
-  background: var(--fe-paper-raised);
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px dashed color-mix(in srgb, var(--fe-ink) 38%, transparent);
+  border-radius: 8px;
+  background: var(--fe-paper);
   color: var(--fe-ink);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--fe-ink) 28%, transparent);
   box-shadow: var(--fe-shadow-soft);
   white-space: nowrap;
 }
@@ -492,27 +576,68 @@ body.fe-editing [data-fe-flash] {
   border-style: solid;
   border-color: var(--fe-ink);
   color: var(--fe-paper);
+  text-decoration-color: transparent;
 }
 
 .fe-add--below {
-  top: calc(100% + 10px);
-  right: 0;
+  top: calc(100% + 12px);
+  left: 0;
+  right: auto;
 }
 
 .fe-add--below-center {
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(100% + 12px);
+  left: 0;
+  right: auto;
+  transform: none;
 }
 
 .fe-add--inside {
-  right: 68px;
+  left: 14px;
+  right: auto;
   bottom: 12px;
 }
 
+.fe-add--slider {
+  left: 0;
+  right: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .fe-add--above {
-  right: 0;
-  top: -32px;
+  left: 0;
+  right: auto;
+  top: -48px;
+}
+
+/* The slider arrows do not work in edit mode (clicks are routed to the
+   editor), so its row lends the left slot to the add control. */
+body.fe-editing .services.is-slider + .slider-ui #svc-prev {
+  visibility: hidden;
+}
+
+/* Empty card fields keep a quiet placeholder in edit mode instead of an
+   empty bordered chip. The underlying data stays empty. */
+body.fe-editing .svc-tag[contenteditable="true"]:empty,
+body.fe-editing .svc-meta[contenteditable="true"]:empty {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+  min-height: 1.2em;
+}
+
+body.fe-editing .svc-tag[contenteditable="true"]:empty::before {
+  content: "Label";
+  color: var(--fe-muted);
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+body.fe-editing .svc-meta[contenteditable="true"]:empty::before {
+  content: "Keterangan";
+  color: var(--fe-muted);
+  opacity: 0.7;
 }
 
 /* ---------- item controls ---------- */
@@ -523,14 +648,17 @@ body.fe-editing [data-fe-flash] {
   display: flex;
   align-items: center;
   gap: 4px;
-  opacity: 0.55;
-  transition: opacity 0.15s ease;
+  opacity: 1;
 }
 
-.fe-corner:is(:hover, :focus-within),
-[data-fe-item]:hover > .fe-corner,
-[data-fe-item]:focus-within > .fe-corner {
-  opacity: 1;
+.fe-corner--in-tr {
+  top: 4px;
+  right: 4px;
+}
+
+.fe-corner--in-tl {
+  top: 4px;
+  left: 4px;
 }
 
 .fe-corner--tr {
@@ -556,22 +684,35 @@ body.fe-editing [data-fe-flash] {
 .fe-ctl {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: 1px solid rgba(28, 28, 26, 0.3);
+  border: 1px solid var(--fe-ink);
   border-radius: 50%;
-  background: var(--fe-paper-raised);
+  background: var(--fe-paper);
   color: var(--fe-ink);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1;
-  box-shadow: 0 2px 5px -2px rgba(28, 28, 26, 0.35);
+  box-shadow: 0 2px 6px -1px rgba(28, 28, 26, 0.32);
 }
 
 .fe-ctl:hover {
   background: var(--fe-ink);
   color: var(--fe-paper);
+}
+
+/* Card controls ride inside the card's own transformed box, so they tilt
+   with the card and never detach from it. */
+.fe-corner--card {
+  gap: 6px;
+}
+
+.fe-corner--card .fe-ctl {
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  box-shadow: 0 3px 9px -2px rgba(28, 28, 26, 0.38);
 }
 
 .fe-ctl--label {
@@ -580,6 +721,65 @@ body.fe-editing [data-fe-flash] {
   border-radius: 7px;
   font-size: 11px;
   font-weight: 600;
+}
+
+/* The stat rules are page hairlines, not editor connectors. In edit mode the
+   controls sit inside each row, so the rules would look like stray wiring. */
+body.fe-editing .hero-stats .stat {
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+body.fe-editing .hero-stats [data-fe-item] > .fe-corner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.fe-editing .hero-stats [data-fe-item]:hover > .fe-corner,
+body.fe-editing .hero-stats [data-fe-item]:focus-within > .fe-corner {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Image affordance: a labelled pill, shown on hover or keyboard focus over
+   the media, never part of the flow. */
+.fe-imgpill {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 2147482500;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--fe-ink);
+  border-radius: 8px;
+  background: var(--fe-paper);
+  color: var(--fe-ink);
+  font-family: var(--fe-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px -3px rgba(28, 28, 26, 0.45);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+body.fe-editing .fe-media-host:hover > .fe-imgpill,
+body.fe-editing .fe-media-host:focus-within > .fe-imgpill {
+  opacity: 1;
+}
+
+body.fe-editing img.fe-media-focus:focus {
+  outline: 2px solid var(--fe-ink);
+  outline-offset: 2px;
+}
+
+body.fe-editing :is(.on-dark, .panel-dark) img.fe-media-focus:focus {
+  outline-color: var(--fe-paper);
 }
 
 /* ---------- popover ---------- */
@@ -888,7 +1088,8 @@ body.fe-editing [data-fe-flash] {
   .fe-pop,
   .fe-toast,
   .fe-add,
-  .fe-corner {
+  .fe-corner,
+  .fe-imgpill {
     display: none !important;
   }
 
@@ -896,6 +1097,7 @@ body.fe-editing [data-fe-flash] {
     outline: none;
     background: transparent;
     box-shadow: none;
+    text-decoration-line: none;
   }
 }
 

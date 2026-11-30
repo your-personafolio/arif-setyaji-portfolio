@@ -124,7 +124,8 @@ p{text-wrap:pretty}
 .nav{
   pointer-events:auto;
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;
-  width:min(900px,calc(100% - 32px));height:60px;padding:0 10px 0 16px;
+  width:fit-content;min-width:min(900px,calc(100% - 32px));max-width:calc(100% - 32px);
+  height:60px;padding:0 10px 0 16px;
   background:var(--ink);color:var(--paper);
   border:1px solid rgba(242,241,236,.14);border-radius:999px;
   box-shadow:0 18px 44px -24px rgba(28,28,26,.65);
@@ -141,7 +142,7 @@ p{text-wrap:pretty}
 .brand .dot{color:var(--accent)}
 .nav-link{
   position:relative;display:inline-flex;align-items:center;
-  height:44px;padding:0 14px;border-radius:999px;
+  height:44px;padding:0 14px;border-radius:999px;white-space:nowrap;
   font-size:14px;font-weight:500;color:rgba(242,241,236,.76);
   transition:color .2s var(--ease),background .2s var(--ease);
 }
@@ -357,20 +358,47 @@ h1 .comma{color:var(--accent)}
 .svc--main .svc-art{background:rgba(28,28,26,.10);height:150px}
 .svc-art img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-md);display:block}
 .services.is-slider{
-  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
-  gap:24px;padding:8px 4px 28px;scrollbar-width:none;
+  --svc-gap:24px;
+  display:flex;overflow-x:auto;scroll-behavior:smooth;
+  gap:var(--svc-gap);padding:8px 4px 28px;scrollbar-width:none;
   max-width:none;margin-inline:0;
 }
 .services.is-slider::-webkit-scrollbar{display:none}
 .services.is-slider .svc{
-  flex:0 0 calc((100% - 48px)/3);grid-column:auto;grid-row:auto;
-  scroll-snap-align:start;
+  flex:0 0 calc((100% - 2 * var(--svc-gap)) / 3.18);grid-column:auto;grid-row:auto;
 }
 .services.is-slider .svc:nth-child(3n+1){--rot:0deg;--shift:0px;z-index:2}
 .services.is-slider .svc:nth-child(3n+2){--rot:-5deg;--shift:26px}
 .services.is-slider .svc:nth-child(3n){--rot:5deg;--shift:26px}
+.slider-ui{display:none;align-items:center;gap:14px;margin-top:2px}
+.services.is-slider + .slider-ui{display:flex}
+.slider-dots-wrap{flex:1;min-width:0;display:flex;justify-content:center;overflow:hidden}
+.slider-dots{display:flex;align-items:center;justify-content:center;gap:2px}
+.slider-dots.is-clipped{display:none}
+.slider-dot{
+  width:24px;height:24px;padding:0;border:0;background:none;
+  display:grid;place-items:center;cursor:pointer;
+}
+.slider-dot::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:rgba(242,241,236,.28);
+  transition:background .2s var(--ease),transform .2s var(--ease);
+}
+.slider-dot:hover::before{background:rgba(242,241,236,.6)}
+.slider-dot[aria-current="true"]::before{background:var(--accent);transform:scale(1.35)}
+.slider-arrow{
+  width:44px;height:44px;min-width:44px;
+  background:var(--paper);color:var(--ink);
+  border:1px solid rgba(242,241,236,.24);
+}
+.slider-arrow:hover,.slider-arrow:focus-visible{background:var(--accent);color:var(--ink)}
+.slider-arrow:disabled{opacity:.35;cursor:not-allowed}
+.slider-arrow:disabled:hover{background:var(--paper);color:var(--ink)}
+.slider-arrow svg{width:17px;height:17px;transform:none}
+.slider-arrow:hover svg,.slider-arrow:focus-visible svg,.slider-arrow:disabled svg{transform:none}
 @media (max-width:720px){
   .services.is-slider .svc{flex-basis:84%}
+  .slider-ui{gap:10px}
 }
 .svc h3{margin-top:2px;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
 .svc p{font-size:13.5px;line-height:1.55;color:var(--muted)}
@@ -862,6 +890,7 @@ dialog::backdrop{background:rgba(20,20,18,.62)}
   display:flex;align-items:center;justify-content:space-between;gap:18px;
   padding:18px 0;min-height:64px;border-bottom:1px solid var(--line-dark);
   font-size:clamp(34px,8vw,58px);font-weight:600;line-height:1;letter-spacing:-.045em;
+  white-space:nowrap;
 }
 .menu-link svg{width:24px;height:24px;color:var(--accent);flex:none;transition:transform .3s var(--ease)}
 .menu-link:hover svg{transform:translateY(3px)}
@@ -1199,7 +1228,18 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <p class="lead" data-cms="services.lead">WordPress, Laravel, dan Next.js. Saya kerjakan dari tampilan sampai server, termasuk konfigurasi dan troubleshooting.</p>
         </div>
 
-        <div class="services"></div>
+        <div class="services" id="services-track"></div>
+        <div class="slider-ui" id="services-slider-ui" role="group" aria-label="Kontrol slider layanan">
+          <button class="round-link slider-arrow" id="svc-prev" type="button" aria-label="Layanan sebelumnya" aria-controls="services-track">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </button>
+          <div class="slider-dots-wrap">
+            <div class="slider-dots" id="svc-dots" role="group" aria-label="Pilih layanan"></div>
+          </div>
+          <button class="round-link slider-arrow" id="svc-next" type="button" aria-label="Layanan berikutnya" aria-controls="services-track">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
         <template id="tpl-service">
           <article class="svc svc--main" data-reveal>
             <div class="svc-top">

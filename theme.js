@@ -563,7 +563,7 @@
   }
 
   function openPanel() {
-    if (!panel) return;
+    if (!panel || inlineEditMode()) return;
     ensureFontCatalog();
     placePanel();
     panel.classList.add("is-open");
@@ -1277,11 +1277,23 @@
   }
 
   /* ------------------------------------------------------------------ boot */
+  /* Inline edit (/admin-fastedit) owns the bottom-right corner: no launcher,
+     no dialog, no listeners, no timers. Path check keeps it deterministic even
+     when the dataset is set after this script is fetched. */
+  function inlineEditMode() {
+    return /^\/admin-fastedit(\/|$)/.test(window.location.pathname) ||
+      root.getAttribute("data-cms-mode") === "edit";
+  }
+
   function boot() {
     if (booted) return;
     booted = true;
 
     injectCSS();
+    /* Inline edit: tokens may still apply (the editor sees the page as the
+       visitor does) but no button, panel, listeners, timers or animations. */
+    var editMode = inlineEditMode();
+    if (editMode) root.setAttribute("data-theme-skipped", "edit");
     captureOriginal();
 
     var stored = readJSON(STORE_KEY);
@@ -1296,6 +1308,8 @@
     if (hasTheme) {
       applyState(state);
     }
+
+    if (editMode) return;
 
     build();
 
