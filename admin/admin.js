@@ -79,6 +79,10 @@
       blurb: 'Judul dan deskripsi dipakai di tab browser dan hasil pencarian.'
     },
     {
+      key: 'sections', label: 'Navigasi & label',
+      blurb: 'Satu label dipakai di navbar, menu, dan judul kecil section. Ubah sekali, semuanya ikut.'
+    },
+    {
       key: 'images', label: 'Foto',
       count: function () { return '2 slot'; },
       blurb: 'PNG, JPEG, atau WebP. Maksimal 2 MB per gambar.'

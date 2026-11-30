@@ -5,33 +5,75 @@
     "location": "Sleman, Yogyakarta"
   },
   "sections": {
-    "services": { "label": "Layanan", "kicker": "Layanan" },
-    "experience": { "label": "Pengalaman", "kicker": "Riwayat" },
-    "why": { "label": "Kenapa saya", "kicker": "Kenapa saya" },
-    "work": { "label": "Karya", "kicker": "Karya" },
-    "principles": { "label": "Prinsip kerja", "kicker": "Prinsip kerja" },
-    "contact": { "label": "Kontak", "kicker": "Kontak" }
+    "services": {
+      "label": "Layanan"
+    },
+    "experience": {
+      "label": "Pengalaman",
+      "kicker": "Riwayat"
+    },
+    "why": {
+      "label": "Kenapa saya"
+    },
+    "work": {
+      "label": "Karya"
+    },
+    "principles": {
+      "label": "Prinsip kerja"
+    },
+    "contact": {
+      "label": "Kontak"
+    }
   },
   "images": {
-    "hero": { "src": "portrait-hero.png", "alt": "Arif Setyaji" },
-    "why": { "src": "portrait-why.png", "alt": "Arif Setyaji" }
+    "hero": {
+      "src": "portrait-hero.png",
+      "alt": "Arif Setyaji"
+    },
+    "why": {
+      "src": "portrait-why.png",
+      "alt": "Arif Setyaji"
+    }
   },
   "hero": {
     "eyebrow": "Halo, saya",
     "name": "Arif Setyaji",
     "role": "Web Developer",
-    "stack": ["WordPress", "Laravel", "Next.js"],
+    "stack": [
+      "WordPress",
+      "Laravel",
+      "Next.js"
+    ],
     "note": "Web developer asal Sleman, lulusan Bahasa dan Sastra Indonesia UGM. Sejak 2021 membangun website dengan WordPress, Laravel, dan Next.js, dari tampilan sampai server. Sudah mengerjakan <strong>20+ proyek</strong> untuk <strong>10+ klien</strong>, plus 2.000+ deployment dan migrasi database.",
-    "primaryCta": { "label": "Lihat karya", "href": "#karya" },
+    "primaryCta": {
+      "label": "Lihat karya",
+      "href": "#karya"
+    },
     "secondaryCta": {
       "label": "Ngobrol dulu",
       "href": "https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20ngobrol%20soal%20proyek%20web."
     },
     "stats": [
-      { "value": "20", "suffix": "+", "label": "proyek selesai" },
-      { "value": "10", "suffix": "+", "label": "klien" },
-      { "value": "4", "suffix": "", "label": "tahun pengalaman" },
-      { "value": "2000", "suffix": "+", "label": "deployment dikelola" }
+      {
+        "value": "20",
+        "suffix": "+",
+        "label": "proyek selesai"
+      },
+      {
+        "value": "10",
+        "suffix": "+",
+        "label": "klien"
+      },
+      {
+        "value": "4",
+        "suffix": "",
+        "label": "tahun pengalaman"
+      },
+      {
+        "value": "2000",
+        "suffix": "+",
+        "label": "deployment dikelola"
+      }
     ]
   },
   "services": {
@@ -116,10 +158,21 @@
     "title": "Dari build sampai maintenance.",
     "lead": "Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional: membangun fitur, deploy, lalu merawatnya. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.",
     "stats": [
-      { "value": "20", "suffix": "+", "label": "proyek selesai" },
-      { "value": "10", "suffix": "+", "label": "klien" }
+      {
+        "value": "20",
+        "suffix": "+",
+        "label": "proyek selesai"
+      },
+      {
+        "value": "10",
+        "suffix": "+",
+        "label": "klien"
+      }
     ],
-    "cta": { "label": "Ajak kerja sama", "href": "#kontak" }
+    "cta": {
+      "label": "Ajak kerja sama",
+      "href": "#kontak"
+    }
   },
   "work": {
     "title": "Enam proyek,<br> satu pola kerja.",
@@ -223,11 +276,31 @@
       }
     ],
     "rows": [
-      { "label": "WhatsApp", "value": "+62 813-2986-4358", "href": "https://wa.me/6281329864358" },
-      { "label": "Email", "value": "arifsetyaji101@gmail.com", "href": "mailto:arifsetyaji101@gmail.com" },
-      { "label": "Instagram", "value": "@arifsetyaji_", "href": "https://instagram.com/arifsetyaji_" },
-      { "label": "LinkedIn", "value": "linkedin.com/in/arifsetyaji101/", "href": "https://linkedin.com/in/arifsetyaji101/" },
-      { "label": "Situs", "value": "personafolio.com", "href": "https://personafolio.com" }
+      {
+        "label": "WhatsApp",
+        "value": "+62 813-2986-4358",
+        "href": "https://wa.me/6281329864358"
+      },
+      {
+        "label": "Email",
+        "value": "arifsetyaji101@gmail.com",
+        "href": "mailto:arifsetyaji101@gmail.com"
+      },
+      {
+        "label": "Instagram",
+        "value": "@arifsetyaji_",
+        "href": "https://instagram.com/arifsetyaji_"
+      },
+      {
+        "label": "LinkedIn",
+        "value": "linkedin.com/in/arifsetyaji101/",
+        "href": "https://linkedin.com/in/arifsetyaji101/"
+      },
+      {
+        "label": "Situs",
+        "value": "personafolio.com",
+        "href": "https://personafolio.com"
+      }
     ]
   },
   "footer": {

@@ -92,7 +92,7 @@ async function saveContent(content) {
   if (!content || typeof content !== "object" || Array.isArray(content)) {
     throw Object.assign(new Error("content must be an object"), { status: 400 });
   }
-  for (const key of ["meta", "images", "hero", "services", "experience", "why", "work", "principles", "contact", "footer"]) {
+  for (const key of ["meta", "sections", "images", "hero", "services", "experience", "why", "work", "principles", "contact", "footer"]) {
     if (!(key in content)) throw Object.assign(new Error(`content.${key} is missing`), { status: 400 });
   }
   assertSafeContent(content, "content");

@@ -53,6 +53,12 @@
 
   /* Card/panel corner radius is a multiplier on the sheet's own scale:
      --r-xl = 32px * var(--r-scale). Scales map to 0 / 8 / 16 / 24 / 32 px. */
+  /* One request for every family, added only while the panel is open and
+     removed on close; the chosen family keeps its own link. */
+  var FONT_CATALOG = "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600" +
+    "&family=Inter:wght@400;600&family=Space+Grotesk:wght@400;600&family=DM+Sans:wght@400;600" +
+    "&family=IBM+Plex+Sans:wght@400;600&display=swap";
+
   var CARD_STEPS = [
     { scale: 0, label: "Kotak", px: 0 },
     { scale: 0.25, label: "Sedikit", px: 8 },
@@ -85,6 +91,10 @@
     }
     if (text != null) node.textContent = text;
     return node;
+  }
+
+  function checkMark() {
+    return el("span", { class: "tc-check", "aria-hidden": "true" });
   }
 
   function normHex(value) {
@@ -303,6 +313,7 @@
 
   var btn = null;
   var panel = null;
+  var scrim = null;
   var panelOpen = false;
   var pos = null;
   var drag = null;
@@ -398,6 +409,20 @@
     });
   }
 
+  function ensureFontCatalog() {
+    if (document.querySelector("link[data-theme-font-catalog]")) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = FONT_CATALOG;
+    link.setAttribute("data-theme-font-catalog", "");
+    document.head.appendChild(link);
+  }
+
+  function removeFontCatalog() {
+    var link = document.querySelector("link[data-theme-font-catalog]");
+    if (link) link.remove();
+  }
+
   function loadFont(font) {
     var token = ++fontToken;
     if (!font.google) {
@@ -481,6 +506,14 @@
     catch (e) { /* ignore */ }
   }
 
+  function updateScrollCue() {
+    if (!ui.cue || !ui.scroll) return;
+    var sc = ui.scroll;
+    var more = sc.scrollHeight - sc.clientHeight > 4 &&
+      sc.scrollTop + sc.clientHeight < sc.scrollHeight - 4;
+    ui.cue.hidden = !more;
+  }
+
   function isSheet() {
     return window.matchMedia("(max-width: 719.98px)").matches;
   }
@@ -531,19 +564,32 @@
 
   function openPanel() {
     if (!panel) return;
+    ensureFontCatalog();
     placePanel();
     panel.classList.add("is-open");
     panelOpen = true;
-    if (btn) btn.setAttribute("aria-expanded", "true");
-    if (isSheet()) panel.scrollTop = 0;
+    if (btn) {
+      btn.setAttribute("aria-expanded", "true");
+      btn.setAttribute("data-state", "open");
+    }
+    if (scrim) scrim.classList.add("is-open");
+    if (ui.scroll) ui.scroll.scrollTop = 0;
     try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+    updateScrollCue();
   }
 
   function closePanel(opts) {
     if (!panel || !panelOpen) return;
     panel.classList.remove("is-open");
     panelOpen = false;
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    panel.style.transform = "";
+    if (btn) {
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("data-state", "closed");
+    }
+    if (scrim) scrim.classList.remove("is-open");
+    if (ui.cue) ui.cue.hidden = true;
+    removeFontCatalog();
     if (!opts || !opts.noFocus) {
       try { btn.focus({ preventScroll: true }); } catch (e) { return; }
     }
@@ -565,12 +611,14 @@
       "aria-haspopup": "dialog",
       "aria-expanded": "false",
       "aria-controls": "tc-panel",
+      "data-state": "closed",
       title: "Atur tampilan"
     });
     btn.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
       'stroke-linecap="round" aria-hidden="true" focusable="false">' +
-      '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>';
+      '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>' +
+      '<circle cx="19.4" cy="4.6" r="1.4" fill="currentColor" stroke="none"/></svg>';
 
     panel = el("div", {
       class: "tc-panel",
@@ -582,6 +630,7 @@
     });
 
     panel.innerHTML = [
+      '<div class="tc-grab" id="tc-grab" aria-hidden="true"><span></span></div>',
       '<div class="tc-head">',
       '  <div>',
       '    <p class="tc-eyebrow">Tema halaman</p>',
@@ -598,7 +647,12 @@
       '    <p class="tc-label" id="tc-l-accent">Warna aksen <span class="tc-value" id="tc-v-accent">#F4471D</span></p>',
       '    <div class="tc-sw-grid" role="group" aria-labelledby="tc-l-accent" id="tc-sw"></div>',
       '    <div class="tc-hex">',
-      '      <div class="tc-hex-field">',
+      '      <button type="button" class="tc-kustom" id="tc-kustom" aria-pressed="false" aria-label="Aksen kustom">',
+      '        <span class="tc-kdot" id="tc-kdot" aria-hidden="true"></span>',
+      '        <span aria-hidden="true">Kustom</span>',
+      '        <span class="tc-check" aria-hidden="true"></span>',
+      '      </button>',
+      '      <div class="tc-hex-field" id="tc-hex-field">',
       '        <span class="tc-hash" aria-hidden="true">#</span>',
       '        <input class="tc-hex-input" id="tc-hex" type="text" autocomplete="off" spellcheck="false"',
       '          maxlength="7" placeholder="F4471D" aria-label="Kode warna heksadesimal" aria-describedby="tc-msg">',
@@ -626,10 +680,14 @@
       '      <small id="tc-fontstate">Instrument Sans · siap</small>',
       '    </div>',
       '  </section>',
+      '  <div class="tc-cue" id="tc-cue" hidden><span>Gulir ke bawah</span></div>',
       '</div>',
       '<div class="tc-actions">',
-      '  <button type="button" class="tc-reset" id="tc-reset">Reset</button>',
-      '  <button type="button" class="tc-hide" id="tc-hide">Sembunyikan tombol</button>',
+      '  <div class="tc-actions-row">',
+      '    <button type="button" class="tc-reset" id="tc-reset">Reset</button>',
+      '    <button type="button" class="tc-hide" id="tc-hide" aria-describedby="tc-hide-note">Sembunyikan tombol</button>',
+      '  </div>',
+      '  <p class="tc-note" id="tc-hide-note">Bisa dimunculkan lagi lewat tautan di footer.</p>',
       '</div>'
     ].join("");
 
@@ -652,11 +710,20 @@
     ui.fontState = $("#tc-fontstate", panel);
     ui.reset = $("#tc-reset", panel);
     ui.hide = $("#tc-hide", panel);
+    ui.kustom = $("#tc-kustom", panel);
+    ui.kustomDot = $("#tc-kdot", panel);
+    ui.hexField = $("#tc-hex-field", panel);
+    ui.cue = $("#tc-cue", panel);
+    ui.scroll = $("#tc-scroll", panel);
+    ui.grab = $("#tc-grab", panel);
 
     buildSwatches();
     buildPapers();
     buildSteps();
 
+    scrim = el("div", { class: "tc-scrim", id: "tc-scrim", "aria-hidden": "true" });
+
+    document.body.appendChild(scrim);
     document.body.appendChild(btn);
     document.body.appendChild(panel);
 
@@ -703,6 +770,7 @@
       b.style.setProperty("--pi", p.ink);
       b.appendChild(el("span", { class: "tc-aa", "aria-hidden": "true" }, "Aa"));
       b.appendChild(el("span", { class: "tc-pname", "aria-hidden": "true" }, p.name));
+      b.appendChild(checkMark());
       b.addEventListener("click", function () {
         state.paper = p.id;
         applyState(state);
@@ -730,6 +798,7 @@
       shape.style.setProperty("--chip-r", (step.scale * 11).toFixed(1) + "px");
       b.appendChild(shape);
       b.appendChild(el("span", { class: "tc-chip-txt", "aria-hidden": "true" }, step.label));
+      b.appendChild(checkMark());
       b.addEventListener("click", function () {
         state.card = step.scale;
         applyState(state);
@@ -755,6 +824,7 @@
       shape.style.setProperty("--chip-r", Math.min(v * 0.55, 12).toFixed(1) + "px");
       b.appendChild(shape);
       b.appendChild(el("span", { class: "tc-chip-txt", "aria-hidden": "true" }, name));
+      b.appendChild(checkMark());
       b.addEventListener("click", function () {
         state.btn = v;
         applyState(state);
@@ -772,8 +842,9 @@
         "aria-label": "Huruf " + f.name,
         "data-font": f.id
       });
+      b.style.fontFamily = f.stack;
       b.appendChild(el("span", null, f.name));
-      b.appendChild(el("span", { class: "tc-dot", "aria-hidden": "true" }));
+      b.appendChild(checkMark());
       b.addEventListener("click", function () {
         state.font = f.id;
         applyState(state);
@@ -825,6 +896,12 @@
       fonts[n].setAttribute("aria-pressed", fonts[n].getAttribute("data-font") === state.font ? "true" : "false");
     }
 
+    var customAccent = !isPreset(state.accent);
+    if (ui.kustom) {
+      ui.kustom.setAttribute("aria-pressed", customAccent ? "true" : "false");
+      if (ui.kustomDot) ui.kustomDot.style.background = customAccent ? state.accent : "";
+    }
+
     var font = fontById(state.font) || FONTS[0];
     ui.accentValue.textContent = state.accent;
     ui.paperValue.textContent = paper.name;
@@ -834,12 +911,14 @@
     ui.hex.placeholder = state.accent.slice(1);
     ui.preview.style.fontFamily = font.stack;
     if (ui.fontState && !font.google) ui.fontState.textContent = font.name + " · siap";
+    updateScrollCue();
   }
 
   /* --------------------------------------------------------------- message */
   function closeMessage() {
     ui.msg.hidden = true;
     ui.msg.textContent = "";
+    updateScrollCue();
   }
 
   function showMessage(parts) {
@@ -906,6 +985,7 @@
       parts.push(" Terdekat yang lolos: ", near, ".");
     }
     showMessage(parts);
+    updateScrollCue();
     return hex;
   }
 
@@ -947,6 +1027,17 @@
         if (!ui.apply.disabled) applyHex();
       }
     });
+    ui.kustom.addEventListener("click", function () {
+      ui.hex.focus();
+      ui.hex.select();
+    });
+    ui.hexField.addEventListener("click", function (e) {
+      if (e.target !== ui.hex) ui.hex.focus();
+    });
+    if (scrim) scrim.addEventListener("click", function () { closePanel({ noFocus: true }); });
+    ui.scroll.addEventListener("scroll", updateScrollCue, { passive: true });
+    bindGrab();
+
     ui.reset.addEventListener("click", resetTheme);
     ui.hide.addEventListener("click", function () { setHidden(true); });
 
@@ -955,6 +1046,41 @@
     window.addEventListener("resize", onViewportChange);
     window.addEventListener("scroll", onViewportChange, { passive: true });
     window.addEventListener("pagehide", flushSave);
+  }
+
+  function bindGrab() {
+    var grab = ui.grab;
+    if (!grab || !panel) return;
+    var sheetDrag = null;
+
+    grab.addEventListener("pointerdown", function (e) {
+      if (window.innerWidth >= 720) return;
+      sheetDrag = { id: e.pointerId, y: e.clientY, dy: 0 };
+      panel.style.transition = "none";
+      try { grab.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+
+    grab.addEventListener("pointermove", function (e) {
+      if (!sheetDrag || e.pointerId !== sheetDrag.id) return;
+      sheetDrag.dy = Math.max(0, e.clientY - sheetDrag.y);
+      panel.style.transform = "translateY(" + sheetDrag.dy + "px)";
+      e.preventDefault();
+    });
+
+    function end(e) {
+      if (!sheetDrag || e.pointerId !== sheetDrag.id) return;
+      var dy = sheetDrag.dy;
+      sheetDrag = null;
+      panel.style.transition = "";
+      if (dy > 90) {
+        closePanel();
+      } else {
+        panel.style.transform = "";
+      }
+    }
+
+    grab.addEventListener("pointerup", end);
+    grab.addEventListener("pointercancel", end);
   }
 
   function onPointerDown(e) {
@@ -1068,6 +1194,7 @@
     pos = clampPos(pos || loadPos());
     setPos(pos);
     if (panelOpen) placePanel();
+    updateScrollCue();
   }
 
   /* ------------------------------------------------------------ reset/hide */

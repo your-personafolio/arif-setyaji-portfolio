@@ -59,7 +59,7 @@ button:disabled,a[aria-disabled="true"]{cursor:not-allowed}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 svg{display:block}
-::selection{background:var(--accent);color:var(--ink)}
+::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .nav :focus-visible,.menu-sheet :focus-visible{outline-color:var(--paper)}
 .on-dark :focus-visible{outline-color:var(--paper)}
@@ -112,9 +112,9 @@ p{text-wrap:pretty}
   transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
 }
 .round-link svg{width:18px;height:18px;transition:transform .35s var(--ease)}
-.round-link:hover{background:var(--accent);color:var(--ink)}
+.round-link:hover{background:var(--accent);color:var(--on-accent)}
 .round-link:hover svg{transform:translate(2px,-2px)}
-.round-link:focus-visible{background:var(--accent);color:var(--ink)}
+.round-link:focus-visible{background:var(--accent);color:var(--on-accent)}
 .round-link:focus-visible svg{transform:translate(2px,-2px)}
 /* ---------- nav ---------- */
 .site-header{
@@ -155,7 +155,7 @@ p{text-wrap:pretty}
 .nav-avatar{
   width:32px;height:32px;border-radius:50%;flex:none;
   display:grid;place-items:center;
-  background:var(--accent);color:var(--ink);
+  background:var(--accent);color:var(--on-accent);
   font-size:11px;font-weight:700;letter-spacing:-.02em;
   border:1px solid rgba(242,241,236,.35);
   margin:0 8px;
@@ -340,7 +340,7 @@ h1 .comma{color:var(--accent)}
   min-height:510px;padding:30px;border-color:transparent;
   box-shadow:0 34px 60px -40px rgba(0,0,0,.85);
 }
-.svc--main :focus-visible{outline-color:var(--ink)}
+.svc--main :focus-visible{outline-color:var(--on-accent)}
 .svc:hover,.svc:focus-within{transform:rotate(0deg) translateY(-6px);z-index:4}
 .svc--main:hover,.svc--main:focus-within{transform:translateY(-6px)}
 .svc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -348,7 +348,7 @@ h1 .comma{color:var(--accent)}
   font-size:10.5px;font-weight:600;color:var(--muted);
   border:1px solid rgba(28,28,26,.16);border-radius:999px;padding:4px 9px;
 }
-.svc--main .svc-tag{color:var(--ink);border-color:rgba(28,28,26,.28)}
+.svc--main .svc-tag{color:var(--on-accent);border-color:color-mix(in srgb,var(--on-accent) 32%,transparent)}
 .svc-art{
   position:relative;height:136px;border-radius:var(--r-md);overflow:hidden;
   background:rgba(28,28,26,.055);
@@ -374,10 +374,10 @@ h1 .comma{color:var(--accent)}
 }
 .svc h3{margin-top:2px;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
 .svc p{font-size:13.5px;line-height:1.55;color:var(--muted)}
-.svc--main p{color:var(--ink)}
+.svc--main p{color:var(--on-accent)}
 .svc-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
 .svc-meta{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;max-width:15ch}
-.svc--main .svc-meta{color:var(--ink)}
+.svc--main .svc-meta{color:var(--on-accent)}
 .svc--main .round-link{background:var(--paper);color:var(--ink)}
 .svc--main .round-link:hover,.svc--main .round-link:focus-visible{background:var(--ink);color:var(--paper)}
 /* service art: CSS diagrams, no fake screenshots */
@@ -517,10 +517,10 @@ h1 .comma{color:var(--accent)}
   transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
 }
 .project-arrow svg{width:18px;height:18px;transition:transform .35s var(--ease)}
-.project:hover .project-arrow{background:var(--accent);color:var(--ink)}
+.project:hover .project-arrow{background:var(--accent);color:var(--on-accent)}
 .project:hover .project-arrow svg{transform:translateX(2px)}
 .project:hover a.project-cover .project-arrow svg{transform:rotate(-45deg)}
-.project-cover:focus-visible .project-arrow{background:var(--accent);color:var(--ink)}
+.project-cover:focus-visible .project-arrow{background:var(--accent);color:var(--on-accent)}
 .project-cover:focus-visible .project-arrow svg{transform:rotate(-45deg)}
 .project-cat{
   margin-top:16px;font-size:11px;font-weight:600;color:var(--muted);
@@ -1192,7 +1192,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <div>
             <p class="kicker">
               <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-              <span data-cms="sections.services.kicker">Layanan</span>
+              <span data-cms="sections.services.label">Layanan</span>
             </p>
             <h2 id="layanan-title" data-cms="services.title">Dari frontend<br> sampai server.</h2>
           </div>
@@ -1303,7 +1303,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="why-copy" data-reveal style="--i:1">
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="sections.why.kicker">Kenapa saya</span>
+            <span data-cms="sections.why.label">Kenapa saya</span>
           </p>
           <h2 id="kenapa-title" data-cms="why.title">Dari build sampai maintenance.</h2>
           <p class="lead" data-cms="why.lead">Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional: membangun fitur, deploy, lalu merawatnya. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.</p>
@@ -1330,7 +1330,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="h2-note">
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="sections.work.kicker">Karya</span>
+            <span data-cms="sections.work.label">Karya</span>
           </p>
           <h2 id="karya-title" data-cms="work.title">Enam proyek,<br> satu pola kerja.</h2>
         </div>
@@ -1434,7 +1434,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
           <div>
             <p class="kicker">
               <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-              <span data-cms="sections.principles.kicker">Prinsip kerja</span>
+              <span data-cms="sections.principles.label">Prinsip kerja</span>
             </p>
             <h2 id="cara-kerja-title" data-cms="principles.title">Cara saya bekerja</h2>
           </div>
@@ -1474,7 +1474,7 @@ body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{
         <div class="contact-copy" data-reveal>
           <p class="kicker">
             <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
-            <span data-cms="sections.contact.kicker">Kontak</span>
+            <span data-cms="sections.contact.label">Kontak</span>
           </p>
           <h2 id="kontak-title" data-cms="contact.title">Punya proyek yang<br> perlu dikerjakan?</h2>
           <p class="lead" data-cms="contact.lead">Ceritakan kebutuhanmu lewat WhatsApp atau email. Saya bisa bantu dari rencana, build, sampai maintenance.</p>
