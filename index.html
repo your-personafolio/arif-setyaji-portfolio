@@ -1,0 +1,1931 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arif Setyaji · Web Developer</title>
+<meta name="description" content="Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server.">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ---------- base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#F2F1EC;
+  --paper-2:#EEEEED;
+  --paper-3:#E8E6DE;
+  --ink:#1C1C1A;
+  --surface:#242422;
+  /* Palette switch: change this one line to --accent:#58A8B8 for the teal deck. Every accent mark, fill, and focus ring reads this variable. */
+  --accent:#F4471D;
+  --muted:#5F5E58;
+  --muted-dark:#B9B7AE;
+  --line:rgba(28,28,26,.14);
+  --line-strong:rgba(28,28,26,.24);
+  --line-dark:rgba(242,241,236,.16);
+  --on-accent:var(--ink);
+  --r-xl:32px;
+  --r-lg:24px;
+  --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 28px 60px -34px rgba(28,28,26,.32);
+}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity:.045;mix-blend-mode:multiply;
+}
+body.is-locked{overflow:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+a[href],button{cursor:pointer}
+a:active,button:active{opacity:.82}
+button:disabled,a[aria-disabled="true"]{cursor:not-allowed}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+svg{display:block}
+::selection{background:var(--accent);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.nav :focus-visible,.menu-sheet :focus-visible{outline-color:var(--paper)}
+.on-dark :focus-visible{outline-color:var(--paper)}
+.skip{
+  position:fixed;top:8px;left:8px;z-index:400;transform:translateY(-140%);
+  background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;transition:transform .2s var(--ease);
+}
+.skip:focus{transform:none}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+.section{padding:clamp(56px,7vw,96px) 0}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--muted);
+  text-transform:none;
+}
+.kicker .star{width:12px;height:12px;color:var(--accent);flex:none}
+.on-dark .kicker{color:var(--muted-dark)}
+h2{font-size:clamp(34px,4.6vw,62px);font-weight:600;line-height:.98;letter-spacing:-.035em}
+h3{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.12;letter-spacing:-.025em}
+p{text-wrap:pretty}
+.lead{font-size:16px;line-height:1.65;color:var(--muted);max-width:56ch}
+.on-dark .lead{color:var(--muted-dark)}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 24px;border-radius:999px;
+  border:1px solid transparent;background:transparent;
+  font-size:15px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease);
+}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);filter:brightness(1.06)}
+.btn-ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-ink:hover{background:var(--surface);border-color:var(--surface)}
+.btn-outline{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-paper{background:var(--paper);color:var(--ink);border-color:rgba(28,28,26,.32);box-shadow:0 12px 26px -18px rgba(28,28,26,.55)}
+.btn-paper:hover{background:#fff;border-color:rgba(28,28,26,.45)}
+.round-link{
+  width:48px;height:48px;min-width:48px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:var(--ink);color:var(--paper);border:1px solid transparent;
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.round-link svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.round-link:hover{background:var(--accent);color:var(--ink)}
+.round-link:hover svg{transform:translate(2px,-2px)}
+.round-link:focus-visible{background:var(--accent);color:var(--ink)}
+.round-link:focus-visible svg{transform:translate(2px,-2px)}
+/* ---------- nav ---------- */
+.site-header{
+  position:fixed;top:16px;left:0;right:0;z-index:120;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.nav{
+  pointer-events:auto;
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;
+  width:min(900px,calc(100% - 32px));height:60px;padding:0 10px 0 16px;
+  background:var(--ink);color:var(--paper);
+  border:1px solid rgba(242,241,236,.14);border-radius:999px;
+  box-shadow:0 18px 44px -24px rgba(28,28,26,.65);
+  transition:height .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);
+}
+.nav-side{display:flex;align-items:center;gap:2px;min-width:0}
+.nav-side--end{justify-content:flex-end}
+.js .nav{animation:navIn .7s var(--ease) both}
+.nav.is-scrolled{height:54px;background:#151513;box-shadow:0 20px 50px -22px rgba(28,28,26,.8)}
+.brand{
+  display:flex;align-items:center;height:44px;padding:0 10px;
+  font-size:19px;font-weight:700;letter-spacing:-.05em;
+}
+.brand .dot{color:var(--accent)}
+.nav-link{
+  position:relative;display:inline-flex;align-items:center;
+  height:44px;padding:0 14px;border-radius:999px;
+  font-size:14px;font-weight:500;color:rgba(242,241,236,.76);
+  transition:color .2s var(--ease),background .2s var(--ease);
+}
+.nav-link::before{
+  content:"";width:5px;height:5px;border-radius:50%;
+  background:transparent;margin-right:7px;transition:background .2s var(--ease);
+}
+.nav-link:hover{color:var(--paper);background:rgba(242,241,236,.07)}
+.nav-link[aria-current="location"]{color:var(--paper);font-weight:600}
+.nav-link[aria-current="location"]::before{background:var(--accent)}
+.nav-avatar{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:var(--accent);color:var(--ink);
+  font-size:11px;font-weight:700;letter-spacing:-.02em;
+  border:1px solid rgba(242,241,236,.35);
+  margin:0 8px;
+}
+.nav-toggle{
+  display:none;align-items:center;gap:8px;height:44px;padding:0 14px;
+  border:1px solid var(--line-dark);border-radius:999px;background:transparent;
+  color:var(--paper);font-size:13px;font-weight:600;cursor:pointer;
+}
+.nav-toggle .bars{width:16px;height:12px;position:relative}
+.nav-toggle .bars::before,.nav-toggle .bars::after{
+  content:"";position:absolute;left:0;width:16px;height:1.5px;background:currentColor;
+  transition:transform .25s var(--ease),top .25s var(--ease);
+}
+.nav-toggle .bars::before{top:2px}
+.nav-toggle .bars::after{top:8px}
+.nav-toggle:hover .bars::before{transform:translateY(-1px)}
+.nav-toggle:hover .bars::after{transform:translateY(1px)}
+/* ---------- hero ---------- */
+.hero{
+  padding:clamp(120px,12vw,164px) 0 clamp(64px,8vw,104px);
+  position:relative;
+}
+.hero-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding-bottom:22px;border-bottom:1px solid var(--line);
+  font-size:12px;font-weight:500;color:var(--muted);
+}
+.hero-meta .meta-right{display:flex;align-items:center;gap:8px}
+.hero-meta .meta-right::before{
+  content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);
+}
+.hero-meta .meta-tools{display:flex;align-items:center;gap:14px}
+.motion-toggle{
+  width:44px;height:44px;min-width:44px;border-radius:50%;
+  border:1px solid var(--ink);background:transparent;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  transition:color .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+}
+.motion-toggle:hover{color:var(--ink);border-color:var(--ink);background:rgba(28,28,26,.06)}
+.motion-toggle svg{width:13px;height:13px}
+.motion-toggle [data-icon="play"]{display:none}
+.motion-toggle[data-paused="true"] [data-icon="pause"]{display:none}
+.motion-toggle[data-paused="true"] [data-icon="play"]{display:block}
+.hero-head{text-align:center;position:relative;z-index:3;padding-top:clamp(24px,4vw,46px)}
+.hero-hi{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:clamp(14px,1.4vw,18px);font-style:italic;color:var(--muted);
+  letter-spacing:-.01em;margin-bottom:14px;
+}
+.hero-hi .star{width:13px;height:13px;color:var(--accent)}
+h1{
+  font-size:clamp(38px,11.8vw,150px);
+  font-weight:600;line-height:.9;letter-spacing:-.048em;
+  margin:0;text-wrap:balance;
+}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .line > span{display:block}
+h1 .comma{color:var(--accent)}
+.hero-sub{
+  margin-top:18px;display:flex;justify-content:center;align-items:center;gap:10px;
+  font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.01em;
+}
+.hero-sub .sep{width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.9}
+.hero-stage{
+  position:relative;z-index:2;
+  width:min(1160px,100%);margin:clamp(38px,3.5vw,48px) auto 34px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(340px,34vw,500px) minmax(0,1fr);
+  gap:24px;align-items:end;
+}
+.hero-note{max-width:300px;padding-bottom:52px}
+.hero-note .quote{
+  display:block;font-size:64px;line-height:.6;font-weight:600;
+  color:var(--accent);height:34px;letter-spacing:-.04em;
+}
+.hero-note p{font-size:14.5px;line-height:1.65;color:var(--muted);margin-top:10px}
+.hero-note p strong{color:var(--ink);font-weight:600}
+.hero-portrait{
+  position:relative;width:100%;max-width:460px;aspect-ratio:1/1;
+  margin-inline:auto;z-index:1;
+}
+.portrait-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid rgba(28,28,26,.24);z-index:0;pointer-events:none;
+}
+.portrait-ring::after{
+  content:"";position:absolute;top:6.5%;right:4.5%;
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+}
+.hero-star{
+  position:absolute;top:-1%;right:-1%;width:30px;height:30px;color:var(--accent);
+  z-index:4;transform:rotate(12deg);
+}
+.hero-blob{
+  position:absolute;inset:0 10%;background:var(--accent);z-index:1;
+  border-radius:56% 44% 52% 48% / 48% 55% 45% 52%;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(28,28,26,.06);
+}
+.hero-blob::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 42%);
+  pointer-events:none;
+}
+.portrait-media{position:absolute;inset:0;z-index:2}
+.portrait-media img{
+  width:100%;height:100%;object-fit:contain;object-position:center bottom;
+}
+.hero-portrait .portrait-media{
+  inset:auto 0 auto 50%;top:5%;width:min(400px,104%);height:auto;
+  transform:translateX(-50%);z-index:3;
+  animation:floatPortrait 7s ease-in-out infinite alternate;
+}
+.hero-portrait .portrait-media img{
+  width:100%;height:auto;object-fit:initial;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);
+}
+.portrait-shadow{
+  position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
+  width:70%;height:31%;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(28,28,26,.30) 0%,rgba(28,28,26,.14) 44%,rgba(28,28,26,0) 72%);
+  filter:blur(9px);
+}
+.hero-cta{
+  position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);
+  z-index:6;display:flex;gap:8px;width:min(340px,94%);
+}
+.hero-cta .btn{flex:1;padding:0 18px;min-height:52px;white-space:nowrap}
+.hero-cta .btn-ink{border-color:rgba(242,241,236,.45)}
+.hero-cta .btn svg{width:16px;height:16px}
+.hero-stats{
+  padding-bottom:46px;display:flex;flex-direction:column;align-items:flex-end;
+  text-align:right;
+}
+.stat{
+  width:100%;padding:12px 0;border-top:1px solid var(--line);
+}
+.stat:last-child{border-bottom:1px solid var(--line)}
+.stat-value{
+  display:block;font-size:clamp(26px,2.6vw,34px);font-weight:600;
+  letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums;
+}
+.stat-value .den{font-size:.62em;color:var(--muted);font-weight:500;letter-spacing:-.02em;margin-left:2px}
+.stat-label{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.35}
+/* ---------- panels ---------- */
+.panel{
+  border-radius:var(--r-xl);
+  padding:clamp(24px,4.6vw,56px);
+}
+.panel-dark{
+  background:var(--surface);color:var(--paper);position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.panel-head{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+  gap:32px;align-items:end;margin-bottom:clamp(28px,4vw,46px);
+}
+.panel-head h2{color:var(--paper)}
+.panel-head .lead{max-width:42ch;color:var(--muted-dark);justify-self:end;font-size:14.5px}
+/* ---------- services ---------- */
+.services{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.4vw,18px);align-items:center;
+  padding:clamp(6px,1.4vw,12px) 0 clamp(4px,1vw,10px);
+}
+.svc{
+  position:relative;display:flex;flex-direction:column;gap:16px;
+  min-height:470px;padding:26px;
+  background:#E7E5DD;color:var(--ink);
+  border:1px solid rgba(28,28,26,.08);border-radius:26px;
+  transition:transform .55s var(--ease),box-shadow .55s var(--ease);
+  transform:rotate(var(--rot,0deg)) translateY(var(--shift,0px));
+  will-change:transform;
+}
+.svc :focus-visible{outline-color:var(--ink)}
+.svc:nth-child(1){grid-column:2;--rot:0deg;--shift:0px;z-index:2}
+.svc:nth-child(2){grid-column:1;grid-row:1;--rot:-5deg;--shift:26px}
+.svc:nth-child(3){grid-column:3;grid-row:1;--rot:5deg;--shift:26px}
+.svc--main{background:var(--accent);color:var(--on-accent);
+  min-height:510px;padding:30px;border-color:transparent;
+  box-shadow:0 34px 60px -40px rgba(0,0,0,.85);
+}
+.svc--main :focus-visible{outline-color:var(--ink)}
+.svc:hover,.svc:focus-within{transform:rotate(0deg) translateY(-6px);z-index:4}
+.svc--main:hover,.svc--main:focus-within{transform:translateY(-6px)}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.svc-tag{
+  font-size:10.5px;font-weight:600;color:var(--muted);
+  border:1px solid rgba(28,28,26,.16);border-radius:999px;padding:4px 9px;
+}
+.svc--main .svc-tag{color:var(--ink);border-color:rgba(28,28,26,.28)}
+.svc-art{
+  position:relative;height:136px;border-radius:16px;overflow:hidden;
+  background:rgba(28,28,26,.055);
+  display:grid;place-items:center;
+}
+.svc--main .svc-art{background:rgba(28,28,26,.10);height:150px}
+.svc h3{margin-top:2px;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
+.svc p{font-size:13.5px;line-height:1.55;color:var(--muted)}
+.svc--main p{color:var(--ink)}
+.svc-foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.svc-meta{font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45;max-width:15ch}
+.svc--main .svc-meta{color:var(--ink)}
+.svc--main .round-link{background:var(--paper);color:var(--ink)}
+.svc--main .round-link:hover,.svc--main .round-link:focus-visible{background:var(--ink);color:var(--paper)}
+/* service art: CSS diagrams, no fake screenshots */
+.art-braces{display:flex;align-items:center;gap:0;margin-top:-10px}
+.art-braces span{
+  font-size:94px;line-height:1;font-weight:500;letter-spacing:-.08em;
+  color:transparent;-webkit-text-stroke:1.2px var(--ink);
+}
+.art-chip{
+  position:absolute;right:12px;bottom:12px;background:var(--paper);color:var(--ink);
+  border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:600;
+  letter-spacing:.01em;
+}
+.art-sheets{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.art-sheet{
+  position:absolute;width:43%;height:76%;
+  background:var(--paper);border:1px solid rgba(28,28,26,.18);border-radius:7px;
+  display:grid;place-items:center;
+  font-size:50px;font-weight:600;letter-spacing:-.06em;color:var(--ink);
+  box-shadow:0 12px 20px -18px rgba(28,28,26,.5);
+}
+.art-sheet--back{transform:rotate(-9deg) translate(-16px,4px);background:#DAD7CC;color:transparent}
+.art-sheet--front{transform:rotate(3deg) translate(10px,-2px)}
+.art-sheet--front::after{
+  content:"+";position:absolute;right:7px;bottom:4px;font-size:16px;color:var(--accent);
+}
+.art-stack{display:flex;flex-direction:column;gap:9px;width:76%}
+.art-server{
+  height:22px;border-radius:7px;background:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;padding:0 9px;
+}
+.art-server::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper)}
+.art-server::after{
+  content:"";width:38%;height:2px;border-radius:2px;
+  background:rgba(242,241,236,.45);
+}
+.art-server--hot{background:var(--accent)}
+.art-server--hot::before{background:var(--on-accent)}
+.art-server--hot::after{background:rgba(28,28,26,.45)}
+.art-cursor{
+  position:absolute;right:20%;top:22%;width:20px;height:20px;color:var(--ink);
+}
+/* ---------- experience ---------- */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin-bottom:clamp(28px,4vw,46px);
+}
+.section-head .head-note{font-size:12px;color:var(--muted);padding-bottom:6px;text-align:right}
+.h2-note{display:flex;flex-direction:column;gap:12px}
+.xp{border-top:1px solid var(--line);--xp-gap:clamp(16px,3vw,36px);position:relative}
+.xp::before{
+  content:"";position:absolute;left:calc(250px + var(--xp-gap) + 20.5px);top:calc(clamp(28px,3.4vw,42px) + 8px);bottom:0;
+  width:1px;background:var(--line-strong);pointer-events:none;
+}
+.xp-row{
+  display:grid;grid-template-columns:250px 42px minmax(0,1fr);
+  gap:var(--xp-gap);padding:clamp(28px,3.4vw,42px) 0;
+  border-bottom:1px solid var(--line);
+}
+.xp-meta{display:flex;flex-direction:column;gap:7px;padding-top:4px;align-items:flex-end;text-align:right}
+.xp-period{
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.xp-co{font-size:13px;color:var(--muted);line-height:1.4;max-width:22ch}
+.xp-rail{position:relative}
+.xp-dot{
+  position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:11px;height:11px;border-radius:50%;background:var(--paper);
+  border:1.5px solid var(--ink);
+}
+.xp-row:first-child .xp-dot{background:var(--accent);border-color:var(--accent)}
+.xp-body h3{max-width:22ch}
+.xp-body h3 span{color:var(--muted);font-weight:500}
+.xp-list{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-width:58ch}
+.xp-list li{
+  position:relative;padding-left:16px;font-size:14px;line-height:1.55;color:var(--muted);
+}
+.xp-list li::before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--ink);
+}
+.edu{
+  margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:24px 28px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:var(--r-lg);
+}
+.edu-label{font-size:11.5px;font-weight:600;color:var(--muted);min-width:82px}
+.edu-main{flex:1}
+.edu-main h3{font-size:19px;letter-spacing:-.02em}
+.edu-main p{font-size:13px;color:var(--muted);margin-top:3px}
+.edu-ipk{text-align:right;font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.edu-ipk small{display:block;font-size:10.5px;font-weight:500;letter-spacing:.02em;color:var(--muted);margin-top:5px}
+.edu-ipk span{font-size:.6em;color:var(--muted);font-weight:500}
+/* ---------- why ---------- */
+.why-grid{
+  display:grid;grid-template-columns:minmax(280px,420px) minmax(0,1fr);
+  gap:clamp(32px,6vw,88px);align-items:center;
+}
+.why-photo{
+  position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;
+  background:var(--accent);overflow:hidden;max-width:420px;width:100%;
+  justify-self:start;box-shadow:var(--shadow);
+}
+.why-photo .portrait-media{inset:7% 0 0;z-index:2;animation:none}
+.why-photo .portrait-media img{object-fit:cover;object-position:center top}
+.why-photo .portrait-shadow{width:76%;height:27%;bottom:0}
+.why-copy .kicker{margin-bottom:16px}
+.why-copy h2{max-width:13ch}
+.why-copy .lead{margin-top:20px;max-width:48ch}
+.why-stats{display:flex;gap:clamp(28px,4vw,56px);margin:30px 0 32px}
+.why-stat .num{
+  display:block;font-size:clamp(40px,4.6vw,58px);font-weight:600;
+  letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;
+}
+.why-stat .lbl{display:block;margin-top:7px;font-size:12px;color:var(--muted);max-width:18ch}
+.why-stat + .why-stat{border-left:1px solid var(--line);padding-left:clamp(28px,4vw,56px)}
+/* ---------- work ---------- */
+.work-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(28px,3vw,40px) clamp(16px,1.8vw,24px);
+  align-items:start;
+}
+.project{min-width:0}
+.project-cover{
+  display:block;position:relative;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--paper-3);border:1px solid rgba(28,28,26,.08);
+  aspect-ratio:16/11;
+}
+.cover-inner{position:absolute;inset:0;transition:transform .8s var(--ease)}
+.project:hover .cover-inner,.project-cover:focus-visible .cover-inner{transform:scale(1.045)}
+.project-arrow{
+  position:absolute;right:16px;top:16px;z-index:4;
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;background:var(--paper);color:var(--ink);
+  border:1px solid rgba(28,28,26,.45);
+  box-shadow:0 8px 24px -14px rgba(28,28,26,.6);
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
+}
+.project-arrow svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.project:hover .project-arrow{background:var(--accent);color:var(--ink)}
+.project:hover .project-arrow svg{transform:translateX(2px)}
+.project:hover a.project-cover .project-arrow svg{transform:rotate(-45deg)}
+.project-cover:focus-visible .project-arrow{background:var(--accent);color:var(--ink)}
+.project-cover:focus-visible .project-arrow svg{transform:rotate(-45deg)}
+.project-cat{
+  margin-top:16px;font-size:11px;font-weight:600;color:var(--muted);
+  letter-spacing:.015em;display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.project-cat::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none}
+.project h3{margin-top:6px;font-size:clamp(23px,2.4vw,31px)}
+.project-line{margin-top:7px;font-size:13.5px;color:var(--muted);max-width:44ch}
+.project:focus{outline:2px solid var(--ink);outline-offset:8px;border-radius:8px}
+.project:focus-visible{outline:2px solid var(--ink);outline-offset:8px;border-radius:8px}
+/* covers, built from CSS only: abstract compositions tied to each project, never fake screenshots */
+.cover{position:absolute;inset:0}
+/* Persona Folio: an editorial document, orange field */
+.cover--persona{background:var(--accent)}
+.cover--persona .doc{
+  position:absolute;left:29%;top:13%;width:34%;height:78%;
+  background:var(--paper);border-radius:7px;transform:rotate(-7deg);
+  box-shadow:18px 24px 0 -6px rgba(28,28,26,.16);
+  padding:13% 8% 8%;
+}
+.cover--persona .doc .doc-title{
+  display:block;height:7px;width:58%;background:var(--ink);border-radius:2px;margin-bottom:10px;
+}
+.cover--persona .doc .doc-line{display:block;height:3px;background:rgba(28,28,26,.28);border-radius:2px;margin-bottom:6px}
+.cover--persona .doc .doc-line:nth-child(2){width:86%}
+.cover--persona .doc .doc-line:nth-child(3){width:70%}
+.cover--persona .doc .doc-line:nth-child(4){width:78%}
+.cover--persona .doc .doc-dot{
+  position:absolute;left:8%;bottom:9%;width:16px;height:16px;border-radius:50%;
+  background:var(--accent);
+}
+.cover--persona .doc .doc-mono{
+  position:absolute;right:10%;bottom:8%;font-size:15px;font-weight:600;letter-spacing:-.05em;
+}
+.cover--persona .disc{
+  position:absolute;right:8%;top:12%;width:20%;aspect-ratio:1;border-radius:50%;
+  background:var(--ink);color:var(--paper);display:grid;place-items:center;
+  font-size:clamp(12px,1.4vw,17px);font-weight:600;letter-spacing:-.04em;
+  transform:rotate(9deg);
+}
+.cover--persona .orbit{
+  position:absolute;left:12%;bottom:10%;width:76%;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(28,28,26,.24);
+}
+/* TAP: a stacked dashboard, dark field */
+.cover--tap{background:var(--surface)}
+.cover--tap .tap-panel{
+  position:absolute;border-radius:8px;border:1px solid rgba(242,241,236,.14);
+  background:#2E2E2B;box-shadow:0 18px 30px -22px rgba(0,0,0,.8);
+}
+.cover--tap .tap-panel--a{left:9%;top:17%;width:55%;height:58%;transform:rotate(-4deg);background:#EFEEE8}
+.cover--tap .tap-panel--a .bar{display:block;height:5px;background:rgba(28,28,26,.22);border-radius:2px;margin:9px 12px}
+.cover--tap .tap-panel--a .bar:first-child{width:38%;background:var(--ink);height:6px;margin-top:16px}
+.cover--tap .tap-panel--a .bar:nth-child(2){width:76%}
+.cover--tap .tap-panel--a .bar:nth-child(3){width:62%}
+.cover--tap .tap-panel--b{right:8%;bottom:14%;width:36%;height:41%;background:var(--accent);transform:rotate(5deg)}
+.cover--tap .tap-panel--b::before{
+  content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border-radius:50%;
+  background:var(--on-accent);
+}
+.cover--tap .tap-panel--b::after{
+  content:"";position:absolute;left:12px;bottom:12px;width:48%;height:4px;border-radius:2px;
+  background:rgba(28,28,26,.5);
+}
+.cover--tap .tap-metric{
+  position:absolute;left:8%;bottom:5%;font-size:clamp(18px,2.1vw,28px);
+  font-weight:600;letter-spacing:-.05em;color:var(--paper);font-variant-numeric:tabular-nums;
+}
+.cover--tap .tap-metric small{display:block;font-size:9px;letter-spacing:.01em;color:var(--muted-dark);font-weight:500;text-align:left}
+/* Jerman Schule: a language plate and a registration slip, orange field */
+.cover--jerman{background:var(--accent)}
+.cover--jerman .de{
+  position:absolute;left:9%;top:15%;font-size:clamp(60px,8vw,104px);line-height:.78;
+  font-weight:600;letter-spacing:-.09em;color:var(--paper);
+}
+.cover--jerman .form{
+  position:absolute;right:8%;top:17%;width:35%;height:64%;
+  background:var(--paper);border-radius:7px;transform:rotate(6deg);
+  box-shadow:0 18px 30px -22px rgba(28,28,26,.6);padding:15px 12px;
+}
+.cover--jerman .form::before{
+  content:"";display:block;width:54%;height:6px;background:var(--ink);border-radius:2px;margin-bottom:11px;
+}
+.cover--jerman .form::after{
+  content:"";display:block;width:78%;height:3px;background:rgba(28,28,26,.26);border-radius:2px;
+  box-shadow:0 9px 0 rgba(28,28,26,.26),0 18px 0 rgba(28,28,26,.26),0 27px 0 rgba(28,28,26,.26);
+}
+.cover--jerman .form-mark{
+  position:absolute;right:11%;bottom:11%;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);
+}
+.cover--jerman .orbit{
+  position:absolute;left:-14%;bottom:-24%;width:54%;aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(242,241,236,.4);
+}
+/* Baca Karya Kita: three book spines, ink field */
+.cover--baca{background:var(--surface)}
+.cover--baca .book{
+  position:absolute;bottom:15%;width:16%;border-radius:4px 4px 2px 2px;
+  background:var(--paper);box-shadow:0 18px 26px -22px rgba(0,0,0,.8);
+}
+.cover--baca .book::after{
+  content:"";position:absolute;left:20%;right:20%;top:10%;height:2px;
+  background:rgba(242,241,236,.4);border-radius:2px;
+}
+.cover--baca .book--a{left:18%;height:53%;transform:rotate(-7deg)}
+.cover--baca .book--b{left:39%;height:64%;background:#E8E6DE;transform:rotate(2deg)}
+.cover--baca .book--b::after{background:rgba(28,28,26,.28)}
+.cover--baca .book--c{left:60%;height:47%;background:var(--accent);transform:rotate(8deg)}
+.cover--baca .book--c::after{background:rgba(28,28,26,.45)}
+.cover--baca .page{
+  position:absolute;right:8%;top:14%;width:22%;height:38%;background:var(--paper);
+  border-radius:3px;transform:rotate(9deg);box-shadow:0 16px 24px -20px rgba(0,0,0,.8);
+}
+.cover--baca .page::before{
+  content:"";position:absolute;left:16%;right:16%;top:18%;height:2px;background:rgba(28,28,26,.3);
+  box-shadow:0 8px 0 rgba(28,28,26,.3),0 16px 0 rgba(28,28,26,.3);
+}
+.cover--baca .baca-star{
+  position:absolute;left:11%;top:12%;width:20px;height:20px;color:var(--accent);
+}
+/* Basindo UGM: a filled campus arch, a bold initial, and a profile card on a paper field */
+.cover--basindo{background:var(--paper-3)}
+.basindo-arch{
+  position:absolute;left:6%;top:12%;width:51%;height:79%;
+  background:var(--ink);border-radius:50% 50% 5px 5px;
+  transform:rotate(-3deg);box-shadow:0 18px 26px -22px rgba(28,28,26,.55);
+}
+.basindo-letter{
+  position:absolute;left:17%;top:37%;font-size:clamp(66px,9.2vw,110px);line-height:.78;
+  font-weight:600;letter-spacing:-.09em;color:var(--paper);
+  z-index:2;transform:rotate(-3deg);
+}
+.basindo-card{
+  position:absolute;right:7%;top:20%;width:33%;height:55%;
+  background:var(--paper);border:1px solid rgba(28,28,26,.2);border-radius:7px;
+  transform:rotate(4deg);padding:9% 8%;
+  box-shadow:0 18px 26px -22px rgba(28,28,26,.55);
+}
+.basindo-bar{display:block;height:6px;width:56%;background:var(--ink);border-radius:2px;margin-bottom:8px}
+.basindo-line{display:block;height:3px;width:100%;background:rgba(28,28,26,.26);border-radius:2px;margin-bottom:6px}
+.basindo-line:nth-child(3){width:82%}
+.basindo-line:nth-child(4){width:64%}
+.basindo-dot{position:absolute;right:10%;bottom:9%;width:13px;height:13px;border-radius:50%;background:var(--accent)}
+.basindo-sun{
+  position:absolute;left:46%;bottom:8%;width:14%;aspect-ratio:1;border-radius:50%;
+  background:var(--accent);z-index:2;
+}
+.basindo-chip{
+  position:absolute;left:6%;bottom:6%;background:var(--paper);color:var(--ink);
+  border:1px solid rgba(28,28,26,.2);border-radius:999px;
+  padding:4px 8px;font-size:9px;font-weight:600;letter-spacing:.01em;z-index:3;
+}
+/* Studio Wellnesia: sun, ring, and a mat line, sand field */
+.cover--wellnesia{background:#E7E4DA}
+.cover--wellnesia .well-sun{
+  position:absolute;left:50%;top:12%;transform:translateX(-50%);
+  width:40%;aspect-ratio:1;border-radius:50%;background:var(--accent);
+}
+.cover--wellnesia .well-ring{
+  position:absolute;left:50%;top:8%;transform:translateX(-50%);
+  width:58%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(28,28,26,.45);
+}
+.cover--wellnesia .well-moon{
+  position:absolute;left:62%;top:11%;width:26%;aspect-ratio:1;border-radius:50%;
+  background:#E7E4DA;
+}
+.cover--wellnesia .well-line{
+  position:absolute;left:13%;right:13%;bottom:22%;height:1px;background:rgba(28,28,26,.55);
+}
+.cover--wellnesia .well-line::after{
+  content:"";position:absolute;left:50%;top:0;width:1px;height:calc(40vw * .12);
+  max-height:56px;background:rgba(28,28,26,.42);
+}
+/* ---------- principles / dark band ---------- */
+.principles-panel{padding-bottom:0}
+.principles-head{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);
+  gap:32px;align-items:end;margin-bottom:clamp(30px,4vw,48px);
+}
+.principles-head h2{max-width:11ch}
+.principles-head .lead{justify-self:end;font-size:14.5px}
+.principles-list{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(18px,2.4vw,34px);
+}
+.principle{
+  border-top:1px solid var(--line-dark);padding-top:20px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.principle:nth-child(2){transform:translateY(clamp(0px,1.4vw,18px))}
+.principle:nth-child(3){transform:translateY(clamp(0px,2.8vw,36px))}
+.principle .num{
+  font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.04em;
+  color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;
+}
+.principle h3{font-size:clamp(18px,1.8vw,22px);color:var(--paper);margin-top:2px}
+.principle p{font-size:13px;line-height:1.6;color:var(--muted-dark);max-width:34ch}
+.skills-band{
+  margin-top:clamp(48px,6vw,78px);
+  border-top:1px solid var(--line-dark);
+  padding:18px 0 22px;
+}
+.skills-top{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin-bottom:10px;
+}
+.skills-label{font-size:11.5px;font-weight:600;color:var(--muted-dark);letter-spacing:.02em}
+.marquee-btn{
+  width:36px;height:36px;min-width:44px;min-height:44px;
+  display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(242,241,236,.42);background:transparent;color:var(--paper);
+  cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease);
+  margin:-4px 0;
+}
+.marquee-btn:hover{background:rgba(242,241,236,.08);border-color:rgba(242,241,236,.34)}
+.marquee-btn svg{width:15px;height:15px}
+.marquee-btn [data-icon="play"]{display:none}
+.marquee-btn[data-paused="true"] [data-icon="pause"]{display:none}
+.marquee-btn[data-paused="true"] [data-icon="play"]{display:block}
+.marquee{
+  --marquee-fade:40px;
+  overflow:hidden;position:relative;padding-inline:clamp(16px,2.5vw,28px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent var(--marquee-fade),#000 calc(var(--marquee-fade) + 24px),#000 calc(100% - var(--marquee-fade) - 24px),transparent calc(100% - var(--marquee-fade)),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,transparent var(--marquee-fade),#000 calc(var(--marquee-fade) + 24px),#000 calc(100% - var(--marquee-fade) - 24px),transparent calc(100% - var(--marquee-fade)),transparent 100%);
+}
+.skills-chips{display:none;flex-wrap:wrap;gap:4px;margin:12px 0 0;padding:0;list-style:none}
+.skills-chips li{
+  border:1px solid var(--line-dark);border-radius:999px;padding:2px 5px;
+  font-size:9px;font-weight:500;line-height:1.2;color:var(--paper);
+  background:rgba(242,241,236,.03);white-space:nowrap;
+}
+@media (max-width:600px){
+  .marquee{display:none}
+  .marquee-btn{display:none}
+  .skills-chips{display:flex}
+}
+.marquee-track{
+  display:flex;width:max-content;
+  animation:marquee 30s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee.is-paused .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:clamp(20px,3vw,34px);padding-right:clamp(20px,3vw,34px)}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:clamp(20px,3vw,34px);
+  font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.03em;
+  color:var(--paper);white-space:nowrap;
+}
+.marquee-item .star{width:14px;height:14px;color:var(--accent);flex:none}
+/* ---------- contact ---------- */
+.contact{padding-top:clamp(40px,5vw,64px)}
+.contact-grid{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(36px,6vw,80px);align-items:start;
+}
+.contact-copy h2{max-width:none;font-size:clamp(31px,4.6vw,62px)}
+.contact-copy .lead{margin-top:20px;max-width:44ch}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.contact-loc{
+  display:flex;align-items:center;gap:8px;margin-top:22px;
+  font-size:12.5px;color:var(--muted);
+}
+.contact-loc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.contact-card{border-top:1px solid var(--line)}
+.contact-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;
+  padding:17px 0;border-bottom:1px solid var(--line);
+  transition:padding .25s var(--ease);
+}
+.contact-row:hover{padding-left:6px}
+.contact-row .label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.contact-row .value{
+  display:block;font-size:15.5px;font-weight:500;letter-spacing:-.01em;
+  overflow-wrap:anywhere;
+}
+.contact-row svg{width:18px;height:18px;color:var(--muted);transition:transform .3s var(--ease),color .3s var(--ease)}
+.contact-row:hover svg{transform:translate(2px,-2px);color:var(--ink)}
+.contact-row:hover .value{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* ---------- footer ---------- */
+.footer{padding:clamp(36px,5vw,56px) 0 26px;border-top:1px solid var(--line);margin-top:clamp(20px,4vw,40px)}
+.footer-main{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  padding-bottom:clamp(36px,5vw,56px);
+}
+.footer-brand{display:flex;align-items:flex-start;gap:12px}
+.footer-brand .nav-avatar{margin:1px 0 0;width:38px;height:38px;font-size:12px}
+.footer-brand strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.footer-role{display:block;font-size:12px;color:var(--muted)}
+.footer-site{
+  display:inline-flex;align-items:center;min-height:32px;margin-top:1px;
+  font-size:12px;color:var(--ink);
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-decoration-color:var(--line-strong);text-underline-offset:4px;
+  transition:color .2s var(--ease),text-decoration-color .2s var(--ease);
+}
+.footer-site:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 22px;max-width:520px}
+.footer-links a{
+  position:relative;display:inline-flex;align-items:center;min-height:32px;
+  font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-decoration-color:var(--line-strong);text-underline-offset:4px;
+  transition:color .2s var(--ease),text-decoration-color .2s var(--ease);
+}
+.footer-links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.footer-bottom{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:18px;border-top:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);
+}
+.footer-bottom .star{display:inline-block;width:11px;height:11px;color:var(--accent);vertical-align:-1px;margin-right:6px}
+/* ---------- dialogs ---------- */
+dialog{border:0;padding:0;color:inherit}
+dialog::backdrop{background:rgba(20,20,18,.62)}
+.menu-sheet{
+  width:100%;max-width:100%;height:100%;max-height:100%;margin:0;
+  background:var(--ink);color:var(--paper);overflow:auto;
+}
+.menu-inner{
+  min-height:100dvh;display:flex;flex-direction:column;
+  padding:22px clamp(20px,5vw,40px) 30px;
+  width:min(760px,100%);margin-inline:auto;
+}
+.menu-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.menu-brand{font-size:20px;font-weight:700;letter-spacing:-.05em;display:flex;align-items:center;min-height:44px}
+.menu-brand .dot{color:var(--accent)}
+.menu-close{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);
+  background:transparent;color:var(--paper);display:grid;place-items:center;cursor:pointer;
+  transition:background .2s var(--ease);
+}
+.menu-close:hover{background:rgba(242,241,236,.08)}
+.menu-close svg{width:17px;height:17px}
+.menu-links{margin-top:clamp(28px,7vh,64px);display:flex;flex-direction:column}
+.menu-link{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:18px 0;min-height:64px;border-bottom:1px solid var(--line-dark);
+  font-size:clamp(34px,8vw,58px);font-weight:600;line-height:1;letter-spacing:-.045em;
+}
+.menu-link svg{width:24px;height:24px;color:var(--accent);flex:none;transition:transform .3s var(--ease)}
+.menu-link:hover svg{transform:translateY(3px)}
+.menu-foot{margin-top:auto;padding-top:36px;font-size:12.5px;color:var(--muted-dark);display:flex;flex-wrap:wrap;gap:0 18px}
+.menu-foot a{display:inline-flex;align-items:center;min-height:44px}
+.menu-foot a:hover{color:var(--paper)}
+.project-index{
+  width:min(560px,calc(100% - 32px));max-height:min(88dvh,760px);
+  background:var(--paper);color:var(--ink);border-radius:var(--r-lg);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.5);overflow:auto;
+}
+.index-inner{padding:clamp(22px,4vw,30px)}
+.index-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.index-top h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.035em}
+.index-top p{margin-top:7px;font-size:13px;color:var(--muted);max-width:34ch}
+.index-close{
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);
+  background:transparent;display:grid;place-items:center;cursor:pointer;flex:none;
+  transition:background .2s var(--ease),color .2s var(--ease);
+}
+.index-close:hover{background:var(--ink);color:var(--paper)}
+.index-close svg{width:16px;height:16px}
+.index-list{margin-top:24px;border-top:1px solid var(--line)}
+.index-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 0;min-height:64px;border-bottom:1px solid var(--line);
+}
+.index-row:hover .index-name{text-decoration:underline;text-underline-offset:3px}
+.index-row .n{font-size:11px;font-weight:600;color:var(--muted);width:22px;flex:none;font-variant-numeric:tabular-nums}
+.index-row .index-name{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.index-row .index-cat{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.index-row svg{width:17px;height:17px;color:var(--muted);flex:none;transition:transform .3s var(--ease)}
+.index-row:hover svg{transform:translateY(2px);color:var(--ink)}
+/* ---------- motion ---------- */
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes lineUp{from{transform:translateY(112%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:scale(.96) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes blobMorph{
+  0%,100%{border-radius:56% 44% 52% 48% / 48% 55% 45% 52%}
+  33%{border-radius:48% 52% 44% 56% / 55% 44% 56% 45%}
+  66%{border-radius:58% 42% 50% 50% / 44% 58% 42% 56%}
+}
+@keyframes floatPortrait{from{translate:0 0}to{translate:0 8px}}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.js .hero-head .line > span{transform:translateY(112%);animation:lineUp 1s var(--ease) forwards}
+.js .hero-head .line:nth-child(2) > span{animation-delay:.09s}
+.js .hero-meta{opacity:0;animation:fadeUp .8s var(--ease) .05s forwards}
+.js .hero-hi{opacity:0;animation:fadeUp .8s var(--ease) .18s forwards}
+.js .hero-sub{opacity:0;animation:fadeUp .8s var(--ease) .4s forwards}
+.js .hero-note{opacity:0;animation:fadeUp .9s var(--ease) .5s forwards}
+.js .hero-portrait{opacity:0;animation:heroIn 1.1s var(--ease) .28s forwards}
+.js .hero-stats{opacity:0;animation:fadeUp .9s var(--ease) .58s forwards}
+.hero-blob{animation:blobMorph 18s ease-in-out infinite}
+.portrait-media{animation:floatPortrait 6.5s ease-in-out infinite alternate}
+body.motion-paused .hero-blob,body.motion-paused .hero-portrait .portrait-media{animation-play-state:paused}
+.js [data-reveal]{
+  opacity:0;translate:0 24px;
+  transition:opacity .75s var(--ease),translate .75s var(--ease);
+  transition-delay:calc(var(--i,0) * 80ms);
+}
+.js [data-reveal].is-in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .js .hero-head .line > span,.js .hero-meta,.js .hero-hi,.js .hero-sub,
+  .js .hero-note,.js .hero-portrait,.js .hero-stats{opacity:1;transform:none}
+  .js [data-reveal]{opacity:1;translate:0 0}
+  .hero-blob,.hero-portrait .portrait-media,.why-photo .portrait-media,.marquee-track{animation:none}
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .marquee-btn{display:none}
+  .motion-toggle{display:none}
+}
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .hero-stage{grid-template-columns:minmax(0,1fr) 40vw minmax(0,1fr);gap:16px}
+  .hero-note{max-width:260px}
+  .hero-portrait .portrait-media{width:min(380px,104%)}
+  .svc{min-height:440px;padding:22px}
+  .svc--main{min-height:480px;padding:26px}
+  .svc-art{height:118px}
+  .svc--main .svc-art{height:130px}
+  .art-braces span{font-size:78px}
+}
+@media (max-width:980px){
+  .hero-stage{grid-template-columns:1fr 1fr;align-items:start;gap:28px;margin-top:40px}
+  .hero-portrait{grid-column:1/-1;grid-row:1;width:min(440px,78vw);margin:0 auto 80px}
+  .hero-note{grid-column:1;grid-row:2;max-width:340px;padding-bottom:0}
+  .hero-stats{grid-column:2;grid-row:2;padding-bottom:0;align-self:start;margin-top:4px}
+  .hero-cta{bottom:-20px}
+  .panel-head,.principles-head{grid-template-columns:1fr;gap:16px}
+  .panel-head .lead,.principles-head .lead{justify-self:start;max-width:52ch}
+  .services{grid-template-columns:1fr;max-width:520px;margin-inline:auto;gap:18px}
+  .svc,.svc:nth-child(1),.svc:nth-child(2),.svc:nth-child(3){
+    grid-column:auto;grid-row:auto;--rot:0deg;--shift:0px;
+    min-height:0;padding:26px;
+  }
+  .svc-art{height:130px}
+  .svc--main{min-height:0;order:-1;padding:30px}
+  .svc:hover,.svc:focus-within{transform:translateY(-6px)}
+  .principles-list{grid-template-columns:1fr;max-width:560px}
+  .principle:nth-child(2),.principle:nth-child(3){transform:none}
+  .principle p{max-width:48ch}
+  .why-grid{grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:36px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .footer-main{gap:28px}
+}
+@media (max-width:900px){
+  .nav-link{display:none}
+  .nav{height:56px;padding:0 8px 0 14px}
+  .nav-avatar{margin:0 10px}
+  .nav-toggle{display:inline-flex}
+  .footer-links a{min-height:44px}
+  .section-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .section-head .head-note{text-align:left;padding:0}
+  .why-grid{grid-template-columns:1fr;gap:36px}
+  .why-photo{max-width:380px;justify-self:center}
+  .why-copy h2,.why-copy .lead{max-width:20ch}
+  .why-copy .lead{max-width:52ch}
+  .work-grid{grid-template-columns:1fr 1fr;gap:36px 24px}
+}
+@media (max-width:820px){
+  .xp::before{left:13px;top:38px}
+  .xp-row{grid-template-columns:26px minmax(0,1fr);gap:8px 18px;padding:30px 0}
+  .xp-rail{grid-column:1;grid-row:1/3}
+  .xp-meta{grid-column:2;grid-row:1;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0;text-align:left;max-width:none}
+  .xp-co{max-width:none}
+  .xp-body{grid-column:2;grid-row:2;margin-top:8px}
+  .edu{flex-wrap:wrap;gap:14px 20px}
+  .edu-label{width:100%;min-width:0}
+  .edu-main{flex-basis:100%}
+  .edu-ipk{text-align:left;font-size:24px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+  html{scroll-padding-top:88px}
+  .hero{padding-top:108px}
+  .hero-meta{padding-bottom:16px;font-size:11px}
+  .portrait-ring{inset:-10px}
+  .hero-head{padding-top:26px}
+  .hero-hi{margin-bottom:10px}
+  .hero-sub{font-size:12px;flex-wrap:wrap;gap:7px}
+  .hero-stage{grid-template-columns:1fr;gap:34px;margin-top:34px}
+  .hero-portrait{grid-column:1;grid-row:1;width:min(340px,86vw);margin-bottom:120px}
+  .hero-note{grid-column:1;grid-row:2;max-width:100%;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+  .hero-note .quote{font-size:44px;height:26px}
+  .hero-note p{margin-top:0;font-size:14px}
+  .hero-stats{
+    grid-column:1;grid-row:3;display:grid;grid-template-columns:1fr 1fr;
+    gap:0 20px;text-align:left;margin-top:0;
+  }
+  .stat{padding:12px 0;min-width:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-top:1px solid var(--line)}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line)}
+  .stat:nth-child(2),.stat:nth-child(4){border-top:1px solid var(--line)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-bottom:0}
+  .stat:nth-child(1){border-bottom:0}
+  .stat-value{font-size:27px}
+  .panel{border-radius:24px}
+  .panel-head{margin-bottom:24px}
+  .svc--main{order:-1}
+  .why-stats{gap:0;margin:26px 0}
+  .why-stat{flex:1}
+  .why-stat + .why-stat{padding-left:22px}
+  .work-grid{grid-template-columns:1fr;gap:38px}
+  .contact-actions .btn{flex:1 1 auto}
+  .index-row{min-height:60px}
+  .menu-inner{padding:18px 20px 26px}
+  .footer-main{align-items:flex-start}
+  .footer-site{min-height:44px}
+  .footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;width:100%;max-width:360px}
+  .footer-links a{min-height:44px}
+  .footer-bottom{font-size:11px}
+}
+@media (max-width:420px){
+  .hero-cta{width:96%;gap:14px;bottom:-18px}
+  .hero-cta .btn{padding:0 10px;font-size:13.5px;min-height:50px;gap:6px}
+  .hero-cta .btn svg{width:14px;height:14px}
+  .hero-meta{font-size:10.5px}
+  .hero-meta .meta-right{gap:6px}
+  .principle p{font-size:12.5px}
+  .art-braces span{font-size:68px}
+  .contact-row .value{font-size:14.5px}
+  .contact-row{padding:15px 0}
+  .xp-body h3{font-size:21px}
+}
+@media (max-width:340px){
+  .hero-meta .meta-right{display:none}
+  .nav-avatar{display:none}
+  .hero-cta .btn{font-size:13px;padding:0 8px}
+  .hero-cta .btn svg{display:none}
+  .stat-value{font-size:25px}
+  .why-stats{flex-direction:column;gap:16px}
+  .why-stat + .why-stat{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Lompat ke konten</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="nav-side">
+      <a class="brand" href="#home" aria-label="Arif Setyaji, kembali ke beranda">arif<span class="dot">.</span></a>
+      <a class="nav-link" href="#layanan">Layanan</a>
+      <a class="nav-link" href="#pengalaman">Pengalaman</a>
+      <a class="nav-link" href="#kenapa">Kenapa saya</a>
+    </div>
+    <span class="nav-avatar" aria-hidden="true">AS</span>
+    <div class="nav-side nav-side--end">
+      <a class="nav-link" href="#karya">Karya</a>
+      <a class="nav-link" href="#cara-kerja">Prinsip kerja</a>
+      <a class="nav-link" href="#kontak">Kontak</a>
+      <button class="nav-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="menu-dialog">
+        <span>Menu</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<dialog class="menu-sheet" id="menu-dialog" aria-label="Menu navigasi">
+  <div class="menu-inner">
+    <div class="menu-top">
+      <a class="menu-brand" href="#home" aria-label="Arif Setyaji, kembali ke beranda">arif<span class="dot">.</span></a>
+      <button class="menu-close" type="button" id="menu-close" aria-label="Tutup menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="menu-links" aria-label="Navigasi seluler">
+      <a class="menu-link" href="#layanan">Layanan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" href="#pengalaman">Pengalaman <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" href="#kenapa">Kenapa saya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" href="#karya">Karya <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" href="#cara-kerja">Prinsip kerja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="menu-link" href="#kontak">Kontak <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </nav>
+    <div class="menu-foot">
+      <a href="https://wa.me/6281329864358">WhatsApp</a>
+      <a href="https://instagram.com/arifsetyaji_">Instagram</a>
+      <a href="mailto:arifsetyaji101@gmail.com">arifsetyaji101@gmail.com</a>
+      <a href="https://linkedin.com/in/arifsetyaji101/">LinkedIn</a>
+    </div>
+  </div>
+</dialog>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>Portofolio</span>
+        <span class="meta-tools">
+          <span class="meta-right">Sleman, Yogyakarta</span>
+          <button class="motion-toggle" id="motion-toggle" type="button" data-paused="false" aria-pressed="false" aria-label="Jeda gerakan latar">
+            <svg data-icon="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>
+            <svg data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l10 7-10 7V5Z"/></svg>
+          </button>
+        </span>
+      </div>
+
+      <div class="hero-head">
+        <span class="hero-hi">
+          <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          Halo, saya
+        </span>
+        <h1 id="hero-title">
+          <span class="line"><span>Arif Setyaji<span class="comma">,</span></span></span>
+          <span class="line"><span>Web Developer</span></span>
+        </h1>
+        <p class="hero-sub">
+          <span>WordPress</span><span class="sep" aria-hidden="true"></span>
+          <span>Laravel</span><span class="sep" aria-hidden="true"></span>
+          <span>Next.js</span>
+        </p>
+      </div>
+
+      <div class="hero-stage">
+        <aside class="hero-note" aria-label="Ringkasan">
+          <span class="quote" aria-hidden="true">“</span>
+          <p>
+            Web developer asal Sleman, lulusan Bahasa dan Sastra Indonesia UGM. Sejak 2021 membangun website dengan WordPress, Laravel, dan Next.js, dari tampilan sampai server. Sudah mengerjakan <strong>20+ proyek</strong> untuk <strong>10+ klien</strong>, plus 2.000+ deployment dan migrasi database.
+          </p>
+        </aside>
+
+        <div class="hero-portrait portrait" id="hero-portrait">
+          <span class="portrait-ring" aria-hidden="true"></span>
+          <svg class="hero-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+          <div class="hero-blob" aria-hidden="true"></div>
+          <span class="portrait-shadow" aria-hidden="true"></span>
+          <div class="portrait-media">
+            <!-- PORTRAIT: portrait.png (370 x 460, transparent cutout). The image is outside the blob clip, so the shoulders break the orange silhouette. Rendered width is capped at 400 px. -->
+            <img id="portrait" src="portrait.png" alt="Arif Setyaji" width="370" height="460" fetchpriority="high">
+          </div>
+          <div class="hero-cta">
+            <a class="btn btn-ink magnetic" href="#karya" data-magnetic>
+              Lihat karya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-paper magnetic" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20ngobrol%20soal%20proyek%20web." target="_blank" rel="noopener noreferrer" data-magnetic>
+              Ngobrol dulu
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Angka dari CV">
+          <div class="stat">
+            <span class="stat-value"><span data-count="20" data-suffix="+">20+</span></span>
+            <span class="stat-label">proyek selesai</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value"><span data-count="10" data-suffix="+">10+</span></span>
+            <span class="stat-label">klien</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value"><span data-count="4">4</span></span>
+            <span class="stat-label">tahun pengalaman</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value"><span data-count="2000" data-suffix="+">2.000+</span></span>
+            <span class="stat-label">deployment dikelola</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="layanan" aria-labelledby="layanan-title">
+    <div class="wrap">
+      <div class="panel panel-dark on-dark" data-reveal>
+        <div class="panel-head">
+          <div>
+            <p class="kicker">
+              <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+              Layanan
+            </p>
+            <h2 id="layanan-title">Dari frontend<br> sampai server.</h2>
+          </div>
+          <p class="lead">WordPress, Laravel, dan Next.js. Saya kerjakan dari tampilan sampai server, termasuk konfigurasi dan troubleshooting.</p>
+        </div>
+
+        <div class="services">
+          <article class="svc svc--main" data-reveal>
+            <div class="svc-top">
+              <span class="svc-tag">Frontend / Backend</span>
+            </div>
+            <div class="svc-art" aria-hidden="true">
+              <div class="art-braces"><span>{</span><span>}</span></div>
+              <span class="art-chip">Next.js</span>
+            </div>
+            <h3>Web Development</h3>
+            <p>Website dan aplikasi dengan WordPress, Laravel, atau Next.js. Dari tampilan, backend, konfigurasi, sampai mencari penyebab masalah.</p>
+            <div class="svc-foot">
+              <span class="svc-meta">WordPress · Laravel · Next.js</span>
+              <a class="round-link" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20tanya%20soal%20Web%20Development." target="_blank" rel="noopener noreferrer" aria-label="Tanya soal Web Development lewat WhatsApp" title="Tanya lewat WhatsApp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="svc" data-reveal style="--i:1">
+            <div class="svc-top">
+              <span class="svc-tag">Tema / Konten</span>
+            </div>
+            <div class="svc-art" aria-hidden="true">
+              <div class="art-sheets">
+                <span class="art-sheet art-sheet--back">W</span>
+                <span class="art-sheet art-sheet--front">W</span>
+              </div>
+            </div>
+            <h3>WordPress Build &amp; Care</h3>
+            <p>Customisasi tema dan fitur WordPress, pengelolaan konten, dan maintenance rutin supaya situs tetap rapi dan jalan.</p>
+            <div class="svc-foot">
+              <span class="svc-meta">Tema · Konten · Maintenance</span>
+              <a class="round-link" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20tanya%20soal%20WordPress%20Build%20%26%20Care." target="_blank" rel="noopener noreferrer" aria-label="Tanya soal WordPress Build and Care lewat WhatsApp" title="Tanya lewat WhatsApp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="svc" data-reveal style="--i:2">
+            <div class="svc-top">
+              <span class="svc-tag">Server / Database</span>
+            </div>
+            <div class="svc-art" aria-hidden="true">
+              <div class="art-stack">
+                <span class="art-server"></span>
+                <span class="art-server art-server--hot"></span>
+                <span class="art-server"></span>
+              </div>
+              <svg class="art-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l7.5 17 2.2-7.3L21 11.5 4 4Z"/></svg>
+            </div>
+            <h3>Deploy &amp; Server</h3>
+            <p>Deploy ke DigitalOcean, pengaturan subdomain, migrasi database, dan provisioning server untuk aplikasi baru.</p>
+            <div class="svc-foot">
+              <span class="svc-meta">DigitalOcean · Subdomain · Database</span>
+              <a class="round-link" href="https://wa.me/6281329864358?text=Halo%20Arif%2C%20saya%20mau%20tanya%20soal%20Deploy%20%26%20Server." target="_blank" rel="noopener noreferrer" aria-label="Tanya soal Deploy and Server lewat WhatsApp" title="Tanya lewat WhatsApp">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="section" id="pengalaman" aria-labelledby="pengalaman-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="h2-note">
+          <p class="kicker">
+            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+            Riwayat
+          </p>
+          <h2 id="pengalaman-title">Pengalaman kerja</h2>
+        </div>
+        <p class="head-note">Terbaru di atas</p>
+      </div>
+
+      <div class="xp">
+        <article class="xp-row" data-reveal>
+          <div class="xp-meta">
+            <span class="xp-period">01/2024 – Sekarang</span>
+            <span class="xp-co">Persona Folio · Self-employed</span>
+          </div>
+          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
+          <div class="xp-body">
+            <h3>Founder, Persona Folio</h3>
+            <ul class="xp-list">
+              <li>Layanan web development untuk CV, portfolio, bisnis, dan organisasi.</li>
+              <li>Membangun Persona Folio dengan Next.js, termasuk alur konten dan publikasi.</li>
+              <li>4 klien, 6 kontrak kerja, plus dokumentasi dan user manual untuk serah-terima.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp-row" data-reveal>
+          <div class="xp-meta">
+            <span class="xp-period">11/2021 – 08/2022</span>
+            <span class="xp-co">PT Troya Digital Mesail (TAP)</span>
+          </div>
+          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
+          <div class="xp-body">
+            <h3>Junior Developer &amp; IT Support Maintenance</h3>
+            <ul class="xp-list">
+              <li>Dashboard Laravel, e-library, dan 2.000+ instance aplikasi sekolah.</li>
+              <li>Subdomain, Google Play, migrasi database, dan server DigitalOcean.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="xp-row" data-reveal>
+          <div class="xp-meta">
+            <span class="xp-period">05/2021 – 10/2021</span>
+            <span class="xp-co">PT Troya Digital Mesail</span>
+          </div>
+          <div class="xp-rail" aria-hidden="true"><span class="xp-dot"></span></div>
+          <div class="xp-body">
+            <h3>Junior Full Stack Developer <span>(Internship)</span></h3>
+            <ul class="xp-list">
+              <li>Website WordPress untuk klien kosmetik, frontend dan backend.</li>
+              <li>Terlibat di platform TAP, functional testing, dan QA tampilan terhadap desain.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="edu" data-reveal>
+        <span class="edu-label">Pendidikan</span>
+        <div class="edu-main">
+          <h3>Universitas Gadjah Mada</h3>
+          <p>Bahasa dan Sastra Indonesia · 08/2022 – 08/2026</p>
+        </div>
+        <div class="edu-ipk">3.72<span>/4.00</span><small>IPK</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="kenapa" aria-labelledby="kenapa-title">
+    <div class="wrap">
+      <div class="why-grid">
+        <div class="why-photo portrait" id="why-portrait" data-reveal>
+          <span class="portrait-shadow" aria-hidden="true"></span>
+          <div class="portrait-media">
+            <!-- PORTRAIT: same portrait.png, cropped tighter here. object-position: center top keeps the face in frame. -->
+            <img id="why-photo" src="portrait.png" alt="Arif Setyaji" width="370" height="460" loading="lazy">
+          </div>
+        </div>
+
+        <div class="why-copy" data-reveal style="--i:1">
+          <p class="kicker">
+            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+            Kenapa saya
+          </p>
+          <h2 id="kenapa-title">Dari build sampai maintenance.</h2>
+          <p class="lead">Saya terbiasa memegang pekerjaan dari sisi teknis sampai operasional: membangun fitur, deploy, lalu merawatnya. Proyek yang saya kerjakan mencakup CV, portfolio, bisnis, organisasi, sekolah, dan studio.</p>
+          <div class="why-stats">
+            <div class="why-stat">
+              <span class="num"><span data-count="20" data-suffix="+">20+</span></span>
+              <span class="lbl">proyek selesai</span>
+            </div>
+            <div class="why-stat">
+              <span class="num"><span data-count="10" data-suffix="+">10+</span></span>
+              <span class="lbl">klien</span>
+            </div>
+          </div>
+          <a class="btn btn-ink" href="#kontak">
+            Ajak kerja sama
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section class="section" id="karya" aria-labelledby="karya-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="h2-note">
+          <p class="kicker">
+            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+            Karya
+          </p>
+          <h2 id="karya-title">Enam proyek,<br> satu pola kerja.</h2>
+        </div>
+        <button class="btn btn-outline" id="open-index" type="button" aria-haspopup="dialog" aria-controls="project-index">
+          Semua proyek
+          <span aria-hidden="true">(6)</span>
+        </button>
+      </div>
+
+      <div class="work-grid">
+        <article class="project" id="project-jerman" tabindex="-1" data-reveal>
+          <a class="project-cover" href="https://jermanschule.co.id" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Jerman Schule (jermanschule.co.id) di tab baru" title="Buka situs Jerman Schule">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--jerman">
+                <span class="de">DE</span>
+                <span class="form"><span class="form-mark"></span></span>
+                <span class="orbit"></span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <p class="project-cat">Client Website · WordPress</p>
+          <h3>Jerman Schule</h3>
+          <p class="project-line">Website pendaftaran kursus bahasa Jerman &amp; program ke Jerman.</p>
+        </article>
+
+        <article class="project" id="project-baca" tabindex="-1" data-reveal style="--i:1">
+          <div class="project-cover">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--baca">
+                <span class="book book--a"></span>
+                <span class="book book--b"></span>
+                <span class="book book--c"></span>
+                <span class="page"></span>
+                <svg class="baca-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <p class="project-cat">Publikasi · WordPress</p>
+          <h3>Baca Karya Kita</h3>
+          <p class="project-line">Publikasi karya sastra mahasiswa Bahasa dan Sastra Indonesia UGM.</p>
+        </article>
+
+        <article class="project" id="project-basindo" tabindex="-1" data-reveal>
+          <a class="project-cover" href="https://basindo.fib.ugm.ac.id" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Basindo UGM (basindo.fib.ugm.ac.id) di tab baru" title="Buka situs Basindo UGM">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--basindo">
+                <span class="basindo-arch"></span>
+                <span class="basindo-letter">B</span>
+                <span class="basindo-card">
+                  <span class="basindo-bar"></span>
+                  <span class="basindo-line"></span>
+                  <span class="basindo-line"></span>
+                  <span class="basindo-line"></span>
+                  <span class="basindo-dot"></span>
+                </span>
+                <span class="basindo-sun"></span>
+                <span class="basindo-chip">FIB UGM</span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <p class="project-cat">Client Website · WordPress</p>
+          <h3>Basindo UGM</h3>
+          <p class="project-line">Website profil Program Studi Bahasa dan Sastra Indonesia UGM.</p>
+        </article>
+
+        <article class="project" id="project-wellnesia" tabindex="-1" data-reveal style="--i:1">
+          <a class="project-cover" href="https://studiowellnesia.com" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Studio Wellnesia (studiowellnesia.com) di tab baru" title="Buka situs Studio Wellnesia">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--wellnesia">
+                <span class="well-ring"></span>
+                <span class="well-sun"></span>
+                <span class="well-moon"></span>
+                <span class="well-line"></span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+          <p class="project-cat">Client Website · WordPress</p>
+          <h3>Studio Wellnesia</h3>
+          <p class="project-line">Website booking dan membership yoga &amp; wellness.</p>
+        </article>
+
+        <article class="project" id="project-tap" tabindex="-1" data-reveal>
+          <div class="project-cover">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--tap">
+                <span class="tap-panel tap-panel--a">
+                  <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+                </span>
+                <span class="tap-panel tap-panel--b"></span>
+                <span class="tap-metric">2.000+<small>instance sekolah</small></span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <p class="project-cat">Dashboard · Laravel</p>
+          <h3>TAP: Troya Academic Platform</h3>
+          <p class="project-line">Dashboard perpustakaan digital dan e-library untuk 2.000+ instance sekolah.</p>
+        </article>
+
+        <article class="project" id="project-persona" tabindex="-1" data-reveal style="--i:1">
+          <div class="project-cover">
+            <div class="cover-inner" aria-hidden="true">
+              <div class="cover cover--persona">
+                <span class="orbit"></span>
+                <span class="doc">
+                  <span class="doc-title"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-line"></span>
+                  <span class="doc-dot"></span>
+                  <span class="doc-mono">AS</span>
+                </span>
+                <span class="disc">PF</span>
+              </div>
+            </div>
+            <span class="project-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </div>
+          <p class="project-cat">Produk · Next.js</p>
+          <h3>Persona Folio</h3>
+          <p class="project-line">Layanan web development independen untuk CV, portfolio, bisnis, dan organisasi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRINCIPLES / SKILLS ================= -->
+  <section class="section" id="cara-kerja" aria-labelledby="cara-kerja-title">
+    <div class="wrap">
+      <div class="panel panel-dark principles-panel on-dark" data-reveal>
+        <div class="principles-head">
+          <div>
+            <p class="kicker">
+              <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+              Prinsip kerja
+            </p>
+            <h2 id="cara-kerja-title">Cara saya bekerja</h2>
+          </div>
+          <p class="lead">Tiga hal yang saya pegang di setiap proyek, dari obrolan awal sampai setelah launch.</p>
+        </div>
+
+        <ol class="principles-list">
+          <li class="principle" data-reveal>
+            <span class="num">01</span>
+            <h3>Komunikasi jelas</h3>
+            <p>Progres dan kendala saya tulis, bukan disimpan sampai akhir. Kalau ada keputusan teknis, saya jelaskan dampaknya dengan bahasa yang bisa dipakai.</p>
+          </li>
+          <li class="principle" data-reveal style="--i:1">
+            <span class="num">02</span>
+            <h3>Dokumentasi serah-terima</h3>
+            <p>Pekerjaan selesai dengan dokumentasi dan user manual. Tim atau pemilik berikutnya bisa lanjut tanpa menebak isi proyek.</p>
+          </li>
+          <li class="principle" data-reveal style="--i:2">
+            <span class="num">03</span>
+            <h3>Maintenance berkelanjutan</h3>
+            <p>Setelah launch, saya masih bisa bantu update konten, perbaikan, dan pengelolaan server. Website tidak berhenti di hari rilis.</p>
+          </li>
+        </ol>
+
+        <div class="skills-band">
+          <div class="skills-top">
+            <span class="skills-label">Keahlian</span>
+            <button class="marquee-btn" id="marquee-pause" type="button" data-paused="false" aria-pressed="false" aria-label="Jeda animasi keahlian" aria-controls="skills-marquee">
+              <svg data-icon="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>
+              <svg data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l10 7-10 7V5Z"/></svg>
+            </button>
+          </div>
+          <div class="marquee" id="skills-marquee" aria-label="Keahlian: Next.js, Laravel, WordPress, PHP, JavaScript, GitHub, HTML/CSS, Figma, Canva, DigitalOcean, Google Sheets">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <span class="marquee-item">Next.js <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Laravel <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">WordPress <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">PHP <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">JavaScript <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">GitHub <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">HTML/CSS <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Figma <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Canva <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">DigitalOcean <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Google Sheets <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Next.js <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Laravel <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">WordPress <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">PHP <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">JavaScript <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">GitHub <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">HTML/CSS <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Figma <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Canva <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">DigitalOcean <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Google Sheets <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Next.js <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Laravel <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">WordPress <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">PHP <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">JavaScript <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">GitHub <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">HTML/CSS <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Figma <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Canva <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">DigitalOcean <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Google Sheets <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span class="marquee-item">Next.js <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Laravel <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">WordPress <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">PHP <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">JavaScript <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">GitHub <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">HTML/CSS <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Figma <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Canva <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">DigitalOcean <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+                <span class="marquee-item">Google Sheets <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <ul class="skills-chips" aria-label="Keahlian">
+            <li>Next.js</li><li>Laravel</li><li>WordPress</li><li>PHP</li><li>JavaScript</li><li>GitHub</li>
+            <li>HTML/CSS</li><li>Figma</li><li>Canva</li><li>DigitalOcean</li><li>Google Sheets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section contact" id="kontak" aria-labelledby="kontak-title">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-copy" data-reveal>
+          <p class="kicker">
+            <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
+            Kontak
+          </p>
+          <h2 id="kontak-title">Punya proyek yang<br> perlu dikerjakan?</h2>
+          <p class="lead">Ceritakan kebutuhanmu lewat WhatsApp atau email. Saya bisa bantu dari rencana, build, sampai maintenance.</p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/6281329864358" target="_blank" rel="noopener noreferrer">
+              Chat di WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+            </a>
+            <a class="btn btn-outline" href="mailto:arifsetyaji101@gmail.com">
+              Kirim email
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+            </a>
+          </div>
+          <p class="contact-loc">Sleman, Yogyakarta, Indonesia · WIB</p>
+        </div>
+
+        <div class="contact-card" data-reveal style="--i:1">
+          <a class="contact-row" href="https://wa.me/6281329864358" target="_blank" rel="noopener noreferrer">
+            <span><span class="label">WhatsApp</span><span class="value">+62 813-2986-4358</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="mailto:arifsetyaji101@gmail.com">
+            <span><span class="label">Email</span><span class="value">arifsetyaji101@gmail.com</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="https://instagram.com/arifsetyaji_" target="_blank" rel="noopener noreferrer">
+            <span><span class="label">Instagram</span><span class="value">@arifsetyaji_</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="https://linkedin.com/in/arifsetyaji101/" target="_blank" rel="noopener noreferrer">
+            <span><span class="label">LinkedIn</span><span class="value">linkedin.com/in/arifsetyaji101/</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+          </a>
+          <a class="contact-row" href="https://personafolio.com" target="_blank" rel="noopener noreferrer">
+            <span><span class="label">Situs</span><span class="value">personafolio.com</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M9 6h9v9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="nav-avatar" aria-hidden="true">AS</span>
+        <div>
+          <strong>Arif Setyaji</strong>
+          <span class="footer-role">Web Developer</span>
+          <a class="footer-site" href="https://personafolio.com" target="_blank" rel="noopener noreferrer">personafolio.com</a>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Tautan footer">
+        <a href="https://wa.me/6281329864358" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:arifsetyaji101@gmail.com">Email</a>
+        <a href="https://instagram.com/arifsetyaji_" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://linkedin.com/in/arifsetyaji101/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <p class="footer-loc">Sleman, Yogyakarta<br>Indonesia</p>
+    </div>
+    <div class="footer-bottom">
+      <span><svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>© 2026 Arif Setyaji</span>
+      <span>Tanpa framework, tanpa build.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="project-index" id="project-index" aria-labelledby="index-title">
+  <div class="index-inner">
+    <div class="index-top">
+      <div>
+        <h2 id="index-title">Semua proyek</h2>
+        <p>Enam pekerjaan yang ada di halaman ini. Pilih satu untuk kembali ke kartunya.</p>
+      </div>
+      <button class="index-close" type="button" id="index-close" aria-label="Tutup daftar proyek">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="index-list">
+      <a class="index-row" href="#project-jerman">
+        <span class="n">01</span>
+        <span style="flex:1"><span class="index-name">Jerman Schule</span><span class="index-cat">Client Website · WordPress</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="index-row" href="#project-baca">
+        <span class="n">02</span>
+        <span style="flex:1"><span class="index-name">Baca Karya Kita</span><span class="index-cat">Publikasi · WordPress</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="index-row" href="#project-basindo">
+        <span class="n">03</span>
+        <span style="flex:1"><span class="index-name">Basindo UGM</span><span class="index-cat">Client Website · WordPress</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="index-row" href="#project-wellnesia">
+        <span class="n">04</span>
+        <span style="flex:1"><span class="index-name">Studio Wellnesia</span><span class="index-cat">Client Website · WordPress</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="index-row" href="#project-tap">
+        <span class="n">05</span>
+        <span style="flex:1"><span class="index-name">TAP: Troya Academic Platform</span><span class="index-cat">Dashboard · Laravel</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+      <a class="index-row" href="#project-persona">
+        <span class="n">06</span>
+        <span style="flex:1"><span class="index-name">Persona Folio</span><span class="index-cat">Produk · Next.js</span></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* scroll reveal */
+  var revealEls = $$("[data-reveal]");
+  if("IntersectionObserver" in window && !reduced){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-in");
+          ro.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* count up on first view */
+  function format(value, decimals){
+    if(decimals) return value.toFixed(decimals);
+    return Math.round(value).toLocaleString("id-ID");
+  }
+  function runCount(el){
+    if(el.dataset.done) return;
+    el.dataset.done = "1";
+    var target = parseFloat(el.dataset.count);
+    var decimals = parseInt(el.dataset.decimals || "0", 10);
+    var suffix = el.dataset.suffix || "";
+    if(reduced){ el.textContent = format(target, decimals) + suffix; return; }
+    var start = null, duration = 1050;
+    function tick(now){
+      if(start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = format(target * eased, decimals) + suffix;
+      if(t < 1) requestAnimationFrame(tick);
+      else el.textContent = format(target, decimals) + suffix;
+    }
+    el.textContent = format(0, decimals) + suffix;
+    requestAnimationFrame(tick);
+  }
+  var countEls = $$("[data-count]");
+  if("IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ runCount(entry.target); co.unobserve(entry.target); }
+      });
+    }, {threshold:.6});
+    countEls.forEach(function(el){ co.observe(el); });
+  } else {
+    countEls.forEach(runCount);
+  }
+
+  /* sticky nav state + current section */
+  var nav = $(".nav");
+  var sectionIds = ["layanan","pengalaman","kenapa","karya","cara-kerja","kontak"];
+  var navLinks = $$(".nav-link");
+  var ticking = false;
+  function updateNav(){
+    nav.classList.toggle("is-scrolled", window.scrollY > 10);
+    var y = window.scrollY + 170;
+    var current = "";
+    sectionIds.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= y) current = id;
+    });
+    navLinks.forEach(function(link){
+      if(current && link.getAttribute("href") === "#" + current){
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    ticking = false;
+  }
+  function onScroll(){
+    if(!ticking){ ticking = true; requestAnimationFrame(updateNav); }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  updateNav();
+
+  /* dialogs */
+  function lock(){ document.body.classList.add("is-locked"); }
+  function unlock(){ document.body.classList.remove("is-locked"); }
+
+  var menu = document.getElementById("menu-dialog");
+  var menuToggle = document.getElementById("menu-toggle");
+  var menuClose = document.getElementById("menu-close");
+  if(menu && menuToggle){
+    menuToggle.addEventListener("click", function(){
+      if(typeof menu.showModal === "function"){ menu.showModal(); lock(); }
+      menuToggle.setAttribute("aria-expanded", "true");
+    });
+    menuClose.addEventListener("click", function(){ menu.close(); });
+    menu.addEventListener("close", function(){
+      unlock();
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+    $$("a", menu).forEach(function(link){
+      link.addEventListener("click", function(e){
+        var href = link.getAttribute("href") || "";
+        if(href.charAt(0) !== "#") return;
+        e.preventDefault();
+        menu.close();
+        var target = document.querySelector(href);
+        if(target){
+          window.setTimeout(function(){
+            target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+          }, 30);
+        }
+      });
+    });
+  }
+
+  var index = document.getElementById("project-index");
+  var openIndex = document.getElementById("open-index");
+  var closeIndex = document.getElementById("index-close");
+  if(index && openIndex){
+    openIndex.addEventListener("click", function(){
+      if(typeof index.showModal === "function"){ index.showModal(); lock(); }
+    });
+    closeIndex.addEventListener("click", function(){ index.close(); });
+    index.addEventListener("close", unlock);
+    $$("a", index).forEach(function(link){
+      link.addEventListener("click", function(e){
+        var href = link.getAttribute("href") || "";
+        if(href.charAt(0) !== "#") return;
+        e.preventDefault();
+        index.close();
+        var target = document.querySelector(href);
+        if(target){
+          window.setTimeout(function(){
+            target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+            var linkInCard = target.querySelector("a.project-cover");
+            (linkInCard || target).focus({preventScroll:true});
+          }, 40);
+        }
+      });
+    });
+  }
+
+  /* marquee pause control */
+  var marquee = document.getElementById("skills-marquee");
+  var pauseBtn = document.getElementById("marquee-pause");
+  if(marquee && pauseBtn){
+    pauseBtn.addEventListener("click", function(){
+      var paused = marquee.classList.toggle("is-paused");
+      pauseBtn.dataset.paused = String(paused);
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.setAttribute("aria-label", paused ? "Lanjutkan animasi keahlian" : "Jeda animasi keahlian");
+    });
+  }
+
+  /* hero ambient motion pause control */
+  var motionBtn = document.getElementById("motion-toggle");
+  if(motionBtn){
+    motionBtn.addEventListener("click", function(){
+      var paused = document.body.classList.toggle("motion-paused");
+      motionBtn.dataset.paused = String(paused);
+      motionBtn.setAttribute("aria-pressed", String(paused));
+      motionBtn.setAttribute("aria-label", paused ? "Lanjutkan gerakan latar" : "Jeda gerakan latar");
+    });
+  }
+
+  /* magnetic primary buttons, pointer-fine only, capped at 5px */
+  if(!reduced && window.matchMedia("(pointer: fine)").matches){
+    $$("[data-magnetic]").forEach(function(btn){
+      btn.addEventListener("pointermove", function(e){
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        btn.style.transform = "translate(" + (x * 5).toFixed(2) + "px," + (y * 4).toFixed(2) + "px)";
+      });
+      btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+      btn.addEventListener("blur", function(){ btn.style.transform = ""; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
