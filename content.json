@@ -158,48 +158,36 @@
     "indexText": "Enam pekerjaan yang ada di halaman ini. Pilih satu untuk kembali ke kartunya.",
     "projects": [
       {
-        "cover": "jerman",
-        "id": "project-jerman",
         "category": "Client Website · WordPress",
         "title": "Jerman Schule",
         "line": "Website pendaftaran kursus bahasa Jerman & program ke Jerman.",
         "href": "https://jermanschule.co.id"
       },
       {
-        "cover": "baca",
-        "id": "project-baca",
         "category": "Publikasi · WordPress",
         "title": "Baca Karya Kita",
         "line": "Publikasi karya sastra mahasiswa Bahasa dan Sastra Indonesia UGM.",
         "href": ""
       },
       {
-        "cover": "basindo",
-        "id": "project-basindo",
         "category": "Client Website · WordPress",
         "title": "Basindo UGM",
         "line": "Website profil Program Studi Bahasa dan Sastra Indonesia UGM.",
         "href": "https://basindo.fib.ugm.ac.id"
       },
       {
-        "cover": "wellnesia",
-        "id": "project-wellnesia",
         "category": "Client Website · WordPress",
         "title": "Studio Wellnesia",
         "line": "Website booking dan membership yoga & wellness.",
         "href": "https://studiowellnesia.com"
       },
       {
-        "cover": "tap",
-        "id": "project-tap",
         "category": "Dashboard · Laravel",
         "title": "TAP: Troya Academic Platform",
         "line": "Dashboard perpustakaan digital dan e-library untuk 2.000+ instance sekolah.",
         "href": ""
       },
       {
-        "cover": "persona",
-        "id": "project-persona",
         "category": "Produk · Next.js",
         "title": "Persona Folio",
         "line": "Layanan web development independen untuk CV, portfolio, bisnis, dan organisasi.",

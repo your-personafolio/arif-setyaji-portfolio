@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor konten · Arif Setyaji</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F1EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2F1EC'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%231C1C1A' stroke-width='2'/%3E%3Crect x='6' y='6' width='20' height='4' fill='%23F4471D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body>
+
+<!-- Gate -->
+<main class="gate" id="gate">
+  <div class="gate-card">
+    <p class="gate-mark">Arif Setyaji<span aria-hidden="true"> / </span><span class="gate-mark-quiet">Editor</span></p>
+    <h1 class="gate-title">Editor konten</h1>
+    <p class="gate-sub">Masuk untuk mengubah isi halaman utama. Setiap perubahan disimpan sebagai commit ke repositori.</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <label class="flabel" for="pass">Kata sandi</label>
+      <input class="input" id="pass" name="pass" type="password" autocomplete="current-password" required aria-describedby="gate-hint gate-error">
+      <p class="hint" id="gate-hint">Disimpan di tab ini saja. Hilang saat tab ditutup.</p>
+      <p class="gate-error" id="gate-error" role="status" aria-live="polite"></p>
+      <button class="btn btn--primary btn--block" type="submit">Masuk</button>
+      <noscript>
+        <p class="hint">Editor ini membutuhkan JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p>
+      </noscript>
+    </form>
+  </div>
+</main>
+
+<!-- Editor -->
+<div class="app" id="app" hidden>
+  <a class="skip" href="#editor-main">Lewati ke formulir</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="../">Arif Setyaji</a>
+        <span class="slash" aria-hidden="true">/</span>
+        <h1 class="topbar-title">Konten situs</h1>
+      </div>
+      <div class="topbar-right">
+        <a class="quiet-link" href="../" target="_blank" rel="noopener">Buka situs</a>
+        <button class="quiet-btn" type="button" id="signout">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="secnav-wrap" id="secnav-wrap">
+      <nav class="secnav" id="secnav" aria-label="Bagian konten" hidden>
+        <div class="nav-group">
+          <p class="nav-label">Halaman</p>
+          <ul>
+            <li><a href="#sec-meta" data-target="sec-meta">Meta</a></li>
+            <li><a href="#sec-images" data-target="sec-images">Foto</a></li>
+            <li><a href="#sec-hero" data-target="sec-hero">Hero</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Isi</p>
+          <ul>
+            <li><a href="#sec-services" data-target="sec-services">Layanan</a></li>
+            <li><a href="#sec-experience" data-target="sec-experience">Pengalaman</a></li>
+            <li><a href="#sec-why" data-target="sec-why">Kenapa saya</a></li>
+            <li><a href="#sec-work" data-target="sec-work">Karya</a></li>
+            <li><a href="#sec-principles" data-target="sec-principles">Prinsip &amp; keahlian</a></li>
+            <li><a href="#sec-contact" data-target="sec-contact">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Penutup</p>
+          <ul>
+            <li><a href="#sec-footer" data-target="sec-footer">Footer</a></li>
+          </ul>
+        </div>
+      </nav>
+      <span class="secnav-fade secnav-fade--start" aria-hidden="true"></span>
+      <span class="secnav-fade secnav-fade--end" aria-hidden="true"></span>
+    </div>
+
+    <main class="editor" id="editor-main">
+      <div class="state" id="view-loading">
+        <p class="state-kicker">Konten</p>
+        <p class="state-title">Memuat content.json…</p>
+        <div class="loadbar" role="progressbar" aria-label="Memuat konten"><span></span></div>
+      </div>
+
+      <div class="state" id="view-error" hidden>
+        <p class="state-kicker">Gagal memuat</p>
+        <p class="state-title">Konten tidak bisa dimuat.</p>
+        <p class="state-text" id="load-error-text"></p>
+        <p class="state-text state-text--quiet">Pastikan <code>content.json</code> ada di folder yang sama dengan halaman utama.</p>
+        <button class="btn" type="button" id="retry">Coba lagi</button>
+      </div>
+
+      <div id="form-root" hidden></div>
+    </main>
+  </div>
+
+  <footer class="bar" id="bar">
+    <div class="bar-inner">
+      <div class="bar-status" id="status" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="bar-row">
+        <p class="state-line" id="state-line">
+          <span class="state-icon" aria-hidden="true">
+            <span class="state-dot"></span>
+            <svg class="state-check" viewBox="0 0 16 16" focusable="false"><path d="M3.4 8.4l3 3 6.2-6.6"/></svg>
+          </span>
+          <span id="state-text">Tidak ada perubahan</span>
+          <span class="state-sep" aria-hidden="true">·</span>
+          <span class="state-saved" id="saved">Belum disimpan di tab ini</span>
+          <span class="state-detail" id="saved-detail" hidden></span>
+        </p>
+        <div class="bar-actions">
+          <button class="btn btn--ghost" type="button" id="reload">Muat ulang</button>
+          <button class="btn btn--primary" type="button" id="save" aria-keyshortcuts="Control+S Meta+S" aria-disabled="true" disabled>Simpan</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

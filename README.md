@@ -1,15 +1,56 @@
 # arif-setyaji-portfolio
 
-Single-page portfolio prototype for Arif Setyaji — plain HTML/CSS/JS, no build step.
+Single-page portfolio for Arif Setyaji — plain HTML/CSS/JS, no framework, no build step.
+All copy and both photos are editable from `/admin`.
+
+## Structure
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Page markup and styles |
+| `content.json` | Source of truth for every editable string, link and photo |
+| `app.js` | Renders `content.json` into the page (`data-cms` hooks) |
+| `admin/` | Password-gated editor |
+| `api/save.js` | Commits `content.json` / photos to GitHub (Vercel function) |
+| `portrait-hero.png` | Photo used in the hero |
+| `portrait-why.png` | Photo used in the "Kenapa saya" section |
+
+## Editing content
+
+1. Open `https://arif-setyaji-portfolio.vercel.app/admin`.
+2. Enter the admin password.
+3. Edit, then **Simpan**. The function commits to `main`, Vercel redeploys, the site
+   is live in about 15 seconds.
+
+Photos upload separately (png/jpeg/webp, max 2 MB) and are stored as
+`portrait-hero.<ext>` / `portrait-why.<ext>`.
+
+Every save is a git commit, so `git log content.json` is the version history and
+`git revert` is the rollback.
+
+## Environment variables (Vercel → Project → Settings → Environment Variables)
+
+| Name | Value |
+| --- | --- |
+| `ADMIN_PASSWORD` | Password used by `/admin` |
+| `GITHUB_TOKEN` | Fine-grained token, repository `your-personafolio/arif-setyaji-portfolio`, permission **Contents: Read and write** |
+
+Optional: `GITHUB_REPO`, `GITHUB_BRANCH` (default `main`).
+
+After changing any of them, redeploy.
 
 ## Local
 
 ```sh
-python3 -m http.server 8080
+vercel dev          # site + /api/save on http://localhost:3000
 ```
 
-Open http://localhost:8080.
+`python3 -m http.server` serves the page but not the save API.
 
-## Deploy
+## Notes
 
-Vercel static deployment, project root is the site root.
+- Fixed counts come from the page markup, not the data: 4 hero stats, 3 services,
+  3 jobs, 6 projects, 3 principles, 5 contact rows. Edit values; adding or removing
+  a block would need markup changes.
+- Values allow simple inline HTML (`<strong>`, `<br>`). `<script>`, inline event
+  handlers and `javascript:` URLs are rejected by the save function.
