@@ -1,9 +1,14 @@
 {
   "redirects": [
     { "source": "/admin", "destination": "/admin/", "permanent": true },
-    { "source": "/admin-fastedit/", "destination": "/admin-fastedit", "permanent": true }
+    { "source": "/admin-fastedit/", "destination": "/admin-fastedit", "permanent": true },
+    { "source": "/work", "destination": "/#karya", "permanent": false }
   ],
-  "rewrites": [{ "source": "/admin-fastedit", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/admin-fastedit/work/:slug", "destination": "/index.html" },
+    { "source": "/work/:slug", "destination": "/index.html" },
+    { "source": "/admin-fastedit", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2)",

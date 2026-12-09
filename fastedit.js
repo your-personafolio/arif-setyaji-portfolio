@@ -2346,7 +2346,7 @@
 
   function boot() {
     var path = window.location.pathname;
-    var isEditRoute = /\/admin-fastedit\/?$/.test(path) || /(?:^|[?&])edit=1(?:&|$)/.test(window.location.search);
+    var isEditRoute = /\/admin-fastedit(?:\/work\/[^/]+)?\/?$/.test(path) || /(?:^|[?&])edit=1(?:&|$)/.test(window.location.search);
     if (!isEditRoute) return;
 
     installListeners();

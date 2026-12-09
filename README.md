@@ -48,6 +48,32 @@ place, links and images get a small popover, and lists accept new items:
 Mobile shows a notice instead of the editor. The field editor at `/admin` stays the
 faster place for editing a lot of text at once.
 
+## Project case studies
+
+Every project card opens `/work/<slug>`, a case-study page rendered from the same
+`content.json` (one document, no second HTML file). The slug is `projects[].slug`,
+falling back to `projects[].cover`.
+
+Each project may carry an optional `case` object:
+
+```json
+"case": {
+  "role": "Desain & pengembangan",
+  "year": "2025",
+  "stack": ["WordPress"],
+  "problem": "…",
+  "approach": "…",
+  "outcome": "…",
+  "metrics": [{ "value": "40%", "label": "pendaftaran naik" }]
+}
+```
+
+Missing fields are skipped, so a project with only `stack` still renders a clean
+page. Edit it in place at `/admin-fastedit/work/<slug>`; the same **Simpan** writes
+it. `vercel.json` rewrites `/work/:slug` (and `/admin-fastedit/work/:slug`) to
+`/index.html`, and `/work` redirects to the work section on the home page.
+`project.href` becomes the "Kunjungi situs" button instead of the card link.
+
 ## Theme customizer
 
 A floating button (bottom right, draggable) opens a panel for accent colour, paper

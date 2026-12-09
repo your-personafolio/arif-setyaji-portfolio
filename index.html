@@ -6,7 +6,6 @@
 <title>Arif Setyaji · Web Developer</title>
 <meta name="description" content="Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server." data-cms-content="meta.description">
 <meta name="theme-color" content="#F2F1EC">
-<link rel="canonical" href="https://arif-setyaji-portfolio.vercel.app/">
 <meta name="author" content="Arif Setyaji">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1207,6 +1206,106 @@ body.motion-paused{--ambient-play:paused}
   .why-stats{flex-direction:column;gap:16px}
   .why-stat + .why-stat{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}
 }
+
+/* ---------- project case study (/work/<slug>) ---------- */
+#case{display:none}
+body.is-case #main{display:none}
+body.is-case #case{display:block}
+.case{padding:clamp(104px,13vw,168px) 0 clamp(56px,7vw,96px)}
+.case-wrap{display:block}
+.case-back{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:calc(12.5px * var(--fs-ui));color:var(--muted);
+  transition:color .2s var(--ease);
+}
+.case-back svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.case-back:hover{color:var(--ink)}
+.case-back:hover svg{transform:translateX(-3px)}
+.case-head{margin-top:clamp(26px,3.5vw,44px);max-width:1000px}
+.case-title{
+  margin-top:14px;
+  font-size:calc(clamp(38px,6.2vw,86px) * var(--fs-display));
+  font-weight:600;line-height:.96;letter-spacing:-.042em;
+  text-wrap:balance;
+}
+.case-lead{
+  margin-top:clamp(16px,2vw,24px);
+  font-size:calc(clamp(16px,1.5vw,19px) * var(--fs-body));
+  line-height:1.62;color:var(--muted);max-width:58ch;
+}
+.case-cover{
+  margin:clamp(30px,4vw,54px) 0 0;
+  width:min(100%,760px);
+  aspect-ratio:16/10;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--paper-3);border:1px solid var(--line);
+  box-shadow:0 24px 60px -46px rgba(28,28,26,.5);
+}
+.case-cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+body.is-case .case-cover img{animation:caseIn .9s var(--ease) both}
+.case-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px 28px;
+  margin:clamp(28px,3.5vw,44px) 0 0;padding-top:22px;border-top:1px solid var(--line);
+}
+.case-meta-item dt{
+  font-size:calc(11.5px * var(--fs-ui));text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+}
+.case-meta-item dd{margin-top:7px;font-size:calc(15px * var(--fs-body));color:var(--ink)}
+.case-stack{display:flex;flex-wrap:wrap;gap:6px}
+.case-stack span{
+  display:inline-flex;align-items:center;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line-strong);
+  font-size:calc(12.5px * var(--fs-ui));color:var(--ink);
+}
+.case-body{margin-top:clamp(18px,2vw,26px)}
+.case-block{
+  display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:clamp(16px,3vw,40px);
+  padding:clamp(22px,3vw,34px) 0;border-top:1px solid var(--line);
+}
+.case-label{
+  font-size:calc(11.5px * var(--fs-ui));text-transform:uppercase;letter-spacing:.1em;
+  color:var(--muted);padding-top:4px;
+}
+.case-copy{min-width:0}
+.case-text{
+  font-size:calc(clamp(16px,1.5vw,18px) * var(--fs-body));
+  line-height:1.72;max-width:64ch;color:var(--ink);
+}
+.case-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 28px}
+.case-metric{display:flex;flex-direction:column;gap:6px}
+.case-metric strong{
+  font-size:calc(clamp(30px,3.6vw,44px) * var(--fs-num));
+  font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+}
+.case-metric span{font-size:calc(12.5px * var(--fs-ui));color:var(--muted)}
+.case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(30px,4vw,46px)}
+.case-next{
+  display:flex;align-items:center;gap:16px;
+  margin-top:clamp(44px,6vw,76px);padding:clamp(20px,2.6vw,30px) clamp(20px,3vw,34px);
+  border-radius:var(--r-lg);background:var(--ink);color:var(--paper);
+  transition:background .25s var(--ease),transform .35s var(--ease);
+}
+.case-next:hover{background:#151513;transform:translateY(-2px)}
+.case-next-label{
+  font-size:calc(11.5px * var(--fs-ui));text-transform:uppercase;letter-spacing:.1em;color:var(--muted-dark);
+}
+.case-next-title{
+  margin-left:auto;text-align:right;font-size:calc(clamp(16px,2vw,22px) * var(--fs-h3));
+  font-weight:600;letter-spacing:-.02em;
+}
+.case-next svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.case-next:hover svg{transform:translateX(3px)}
+@keyframes caseIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .case-meta{gap:18px}
+  .case-block{grid-template-columns:1fr;gap:10px;padding:22px 0}
+  .case-label{padding-top:0}
+  .case-next{flex-wrap:wrap}
+  .case-next-title{margin-left:0;text-align:left;flex-basis:100%;order:3}
+  .case-next svg{order:2;margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  body.is-case .case-cover img{animation:none}
+}
 </style>
 </head>
 <body id="top">
@@ -1500,7 +1599,7 @@ body.motion-paused{--ambient-play:paused}
       <div class="work-grid"></div>
       <template id="tpl-project">
         <article class="project" id="project-jerman" tabindex="-1" data-reveal>
-          <a class="project-cover" href="https://jermanschule.co.id" target="_blank" rel="noopener noreferrer" aria-label="Buka situs Jerman Schule (jermanschule.co.id) di tab baru" title="Buka situs Jerman Schule" data-cms-href="work.projects.0.href">
+          <a class="project-cover" href="/work/jerman" aria-label="Buka studi kasus Jerman Schule" title="Buka studi kasus Jerman Schule">
             <div class="cover-inner" aria-hidden="true">
               <div class="cover cover--jerman">
                 <span class="de">DE</span>
@@ -1656,6 +1755,8 @@ body.motion-paused{--ambient-play:paused}
     </div>
   </section>
 </main>
+
+<section class="case" id="case" aria-labelledby="case-title" hidden></section>
 
 <footer class="footer">
   <div class="wrap">

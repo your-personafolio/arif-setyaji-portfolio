@@ -468,6 +468,19 @@
       node.id = ids[i];
       stampItem(node, "work.projects", i);
 
+      var slug = projectSlug(project);
+      var coverLink = node.querySelector(".project-cover");
+      if (coverLink && slug) {
+        var label = typeof project.title === "string"
+          ? project.title.replace(/<[^>]+>/g, " ").trim()
+          : "proyek ini";
+        coverLink.setAttribute("href", "/work/" + slug);
+        coverLink.setAttribute("aria-label", "Buka studi kasus " + label);
+        coverLink.setAttribute("title", "Buka studi kasus " + label);
+        coverLink.removeAttribute("target");
+        coverLink.removeAttribute("rel");
+      }
+
       var inner = node.querySelector(".cover-inner");
       if (!inner) return;
       inner.innerHTML = "";
@@ -491,7 +504,7 @@
     });
 
     mountList(".index-list", "tpl-index-row", projects, function (node, project, i) {
-      node.setAttribute("href", "#" + ids[i]);
+      node.setAttribute("href", "/work/" + projectSlug(project));
       var number = node.querySelector(".n");
       if (number) number.textContent = zeroPad(i + 1);
       stampItem(node, "work.projects", i);
@@ -566,6 +579,189 @@
     if (marquee) marquee.setAttribute("aria-label", "Keahlian: " + names.join(", "));
   }
 
+  /* ---------- project case study view (/work/<slug>) ---------- */
+
+  function slugify(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function projectSlug(project) {
+    if (!project) return "";
+    return slugify(project.slug || project.cover || project.title);
+  }
+
+  function caseRoute() {
+    var path = location.pathname.replace(/^\/admin-fastedit/, "");
+    var match = /^\/work\/([^/]+)\/?$/.exec(path);
+    return match ? decodeURIComponent(match[1]).toLowerCase() : "";
+  }
+
+  function absoluteUrl(value) {
+    try {
+      return new URL(String(value || ""), location.origin + "/").href;
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function caseMeta(name, value, attr) {
+    var selector = attr === "property"
+      ? 'meta[property="' + name + '"]'
+      : 'meta[name="' + name + '"]';
+    var node = document.querySelector(selector);
+    if (!node) return;
+    if (value) node.setAttribute("content", value);
+  }
+
+  function setCanonical(href) {
+    var node = document.querySelector('link[rel="canonical"]');
+    if (!node) {
+      node = document.createElement("link");
+      node.setAttribute("rel", "canonical");
+      document.head.appendChild(node);
+    }
+    node.setAttribute("href", href);
+  }
+
+  function renderCase(data) {
+    var host = document.getElementById("case");
+    if (!host) return;
+
+    var route = caseRoute();
+    if (!route) {
+      document.body.classList.remove("is-case");
+      host.hidden = true;
+      host.innerHTML = "";
+      setCanonical(location.origin + "/");
+      return;
+    }
+
+    var projects = asArray(getPath(data, "work.projects"));
+    var index = -1;
+    for (var i = 0; i < projects.length; i += 1) {
+      if (projectSlug(projects[i]) === route) { index = i; break; }
+    }
+    if (index === -1) {
+      location.replace("/#karya");
+      return;
+    }
+
+    var project = projects[index] || {};
+    var info = project.case && typeof project.case === "object" ? project.case : {};
+    var base = "work.projects." + index + ".case.";
+    var item = "work.projects." + index + ".";
+    var next = projects[(index + 1) % projects.length] || {};
+    var star = '<svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>';
+
+    var metaRows = [];
+    if (info.role) {
+      metaRows.push('<div class="case-meta-item"><dt>Peran</dt><dd data-cms="' + base + 'role">' + info.role + "</dd></div>");
+    }
+    if (info.year) {
+      metaRows.push('<div class="case-meta-item"><dt>Tahun</dt><dd data-cms="' + base + 'year">' + info.year + "</dd></div>");
+    }
+    var stack = asArray(info.stack).filter(function (s) { return typeof s === "string" && s; });
+    if (stack.length) {
+      metaRows.push('<div class="case-meta-item"><dt>Stack</dt><dd class="case-stack">' +
+        stack.map(function (name, si) {
+          return '<span data-cms="' + base + "stack." + si + '">' + name + "</span>";
+        }).join("") + "</dd></div>");
+    }
+
+    function block(label, key) {
+      var value = typeof info[key] === "string" ? info[key] : "";
+      if (!value) return "";
+      return '<section class="case-block"><p class="case-label">' + label + '</p>' +
+        '<div class="case-copy"><p class="case-text" data-cms="' + base + key + '">' + value + "</p></div></section>";
+    }
+
+    var metrics = asArray(info.metrics).filter(function (m) {
+      return m && typeof m === "object" && (m.value || m.label);
+    });
+    var metricsHtml = "";
+    if (metrics.length) {
+      metricsHtml = '<section class="case-block case-block--metrics"><p class="case-label">Hasil</p>' +
+        '<div class="case-metrics">' + metrics.map(function (m, mi) {
+          return '<div class="case-metric"><strong data-cms="' + base + "metrics." + mi + '.value">' +
+            (m.value || "") + '</strong><span data-cms="' + base + "metrics." + mi + '.label">' +
+            (m.label || "") + "</span></div>";
+        }).join("") + "</div></section>";
+    }
+
+    var image = typeof project.image === "string" ? project.image : "";
+    var cover = image
+      ? '<div class="case-cover"><img src="' + absoluteUrl(image) + '" alt="" width="1600" height="900" decoding="async"></div>'
+      : "";
+
+    var external = typeof project.href === "string" && project.href
+      ? '<a class="btn btn-ink" href="' + project.href + '" target="_blank" rel="noopener noreferrer" data-cms-href="' + item + 'href">Kunjungi situs</a>'
+      : "";
+
+    var nextSlug = projectSlug(next);
+    var nextTitle = next && typeof next.title === "string" ? next.title : "";
+    var nextHtml = nextSlug && nextTitle
+      ? '<a class="case-next" href="/work/' + nextSlug + '"><span class="case-next-label">Proyek berikutnya</span>' +
+        '<span class="case-next-title">' + nextTitle + "</span>" +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'
+      : "";
+
+    host.innerHTML =
+      '<div class="wrap case-wrap">' +
+        '<a class="case-back" href="/#karya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Semua karya</span></a>' +
+        '<div class="case-head">' +
+          '<p class="kicker">' + star + '<span data-cms="' + item + 'category">' + (project.category || "") + "</span></p>" +
+          '<h1 class="case-title" id="case-title" data-cms="' + item + 'title">' + (project.title || "") + "</h1>" +
+          '<p class="case-lead" data-cms="' + item + 'line">' + (project.line || "") + "</p>" +
+        "</div>" +
+        cover +
+        (metaRows.length ? '<dl class="case-meta">' + metaRows.join("") + "</dl>" : "") +
+        '<div class="case-body">' +
+          block("Masalah", "problem") +
+          block("Pendekatan", "approach") +
+          block("Hasil", "outcome") +
+          metricsHtml +
+        "</div>" +
+        '<div class="case-cta">' + external + '<a class="btn btn-outline" href="/#kontak">Diskusikan proyek serupa</a></div>' +
+        nextHtml +
+      "</div>";
+
+    host.hidden = false;
+    document.body.classList.add("is-case");
+
+    each('.site-header a[href^="#"], .menu-sheet a[href^="#"], .footer a[href^="#"]', function (a) {
+      a.setAttribute("href", "/" + a.getAttribute("href"));
+    });
+    each('.skip[href="#main"]', function (a) {
+      a.setAttribute("href", "#case");
+    });
+
+    var title = (project.title || "Proyek") + " · Arif Setyaji";
+    var summary = typeof project.line === "string" && project.line
+      ? project.line.replace(/<[^>]+>/g, " ")
+      : "Studi kasus proyek dari portofolio Arif Setyaji.";
+    var coverUrl = image ? absoluteUrl(image) : "";
+
+    document.title = title;
+    setCanonical(location.origin + "/work/" + route);
+    caseMeta("description", summary);
+    caseMeta("og:title", title, "property");
+    caseMeta("twitter:title", title);
+    caseMeta("og:description", summary, "property");
+    caseMeta("twitter:description", summary);
+    if (coverUrl) {
+      caseMeta("og:image", coverUrl, "property");
+      caseMeta("twitter:image", coverUrl);
+      caseMeta("og:image:alt", summary);
+      ["og:image:width", "og:image:height"].forEach(function (name) {
+        var node = document.querySelector('meta[property="' + name + '"]');
+        if (node && node.parentNode) node.parentNode.removeChild(node);
+      });
+    }
+  }
+
   function applyTypography(data) {
     var source = data && data.typography;
     TYPE_TOKENS.forEach(function (key) {
@@ -591,6 +787,7 @@
     renderWork(currentContent);
     renderPrinciples(currentContent);
     renderContact(currentContent);
+    renderCase(currentContent);
 
     var skills = getPath(currentContent, "principles.skills");
     renderSkills(Array.isArray(skills) && skills.length ? skills : FALLBACK_SKILLS);

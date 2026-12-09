@@ -194,7 +194,17 @@
         "category": "Client Website · WordPress",
         "title": "Jerman Schule",
         "line": "Website pendaftaran kursus bahasa Jerman & program ke Jerman.",
-        "href": "https://jermanschule.co.id"
+        "href": "https://jermanschule.co.id",
+        "slug": "jerman",
+        "case": {
+          "role": "Desain & pengembangan",
+          "stack": [
+            "WordPress"
+          ],
+          "problem": "Calon peserta butuh satu tempat untuk melihat kelas, jadwal, dan jalur program ke Jerman, lalu mendaftar tanpa berpindah kanal.",
+          "approach": "Informasi disusun per program dengan halaman pendaftaran yang mengumpulkan data peserta langsung di situs. Struktur halaman dibuat sederhana supaya tim pengelola bisa memperbarui isinya sendiri.",
+          "outcome": "Pendaftaran berjalan lewat satu formulir di situs, dan perubahan informasi program tidak lagi menunggu proses development."
+        }
       },
       {
         "cover": "baca",
@@ -202,7 +212,13 @@
         "category": "Publikasi · WordPress",
         "title": "Baca Karya Kita",
         "line": "Publikasi karya sastra mahasiswa Bahasa dan Sastra Indonesia UGM.",
-        "href": ""
+        "href": "",
+        "slug": "baca",
+        "case": {
+          "stack": [
+            "WordPress"
+          ]
+        }
       },
       {
         "cover": "basindo",
@@ -210,7 +226,13 @@
         "category": "Client Website · WordPress",
         "title": "Basindo UGM",
         "line": "Website profil Program Studi Bahasa dan Sastra Indonesia UGM.",
-        "href": "https://basindo.fib.ugm.ac.id"
+        "href": "https://basindo.fib.ugm.ac.id",
+        "slug": "basindo",
+        "case": {
+          "stack": [
+            "WordPress"
+          ]
+        }
       },
       {
         "cover": "wellnesia",
@@ -218,7 +240,13 @@
         "category": "Client Website · WordPress",
         "title": "Studio Wellnesia",
         "line": "Website booking dan membership yoga & wellness.",
-        "href": "https://studiowellnesia.com"
+        "href": "https://studiowellnesia.com",
+        "slug": "wellnesia",
+        "case": {
+          "stack": [
+            "WordPress"
+          ]
+        }
       },
       {
         "cover": "tap",
@@ -226,7 +254,13 @@
         "category": "Dashboard · Laravel",
         "title": "TAP: Troya Academic Platform",
         "line": "Dashboard perpustakaan digital dan e-library untuk 2.000+ instance sekolah.",
-        "href": ""
+        "href": "",
+        "slug": "tap",
+        "case": {
+          "stack": [
+            "Laravel"
+          ]
+        }
       },
       {
         "cover": "persona",
@@ -234,7 +268,13 @@
         "category": "Produk · Next.js",
         "title": "Persona Folio",
         "line": "Layanan web development independen untuk CV, portfolio, bisnis, dan organisasi.",
-        "href": ""
+        "href": "",
+        "slug": "persona",
+        "case": {
+          "stack": [
+            "Next.js"
+          ]
+        }
       }
     ]
   },
