@@ -743,24 +743,22 @@
     var summary = typeof project.line === "string" && project.line
       ? project.line.replace(/<[^>]+>/g, " ")
       : "Studi kasus proyek dari portofolio Arif Setyaji.";
-    var coverUrl = image ? absoluteUrl(image) : "";
+    var pageUrl = location.origin + "/work/" + route;
+    var ogImage = location.origin + "/og/work/" + route + ".jpg";
 
     document.title = title;
-    setCanonical(location.origin + "/work/" + route);
+    setCanonical(pageUrl);
     caseMeta("description", summary);
     caseMeta("og:title", title, "property");
+    caseMeta("og:url", pageUrl, "property");
     caseMeta("twitter:title", title);
     caseMeta("og:description", summary, "property");
     caseMeta("twitter:description", summary);
-    if (coverUrl) {
-      caseMeta("og:image", coverUrl, "property");
-      caseMeta("twitter:image", coverUrl);
-      caseMeta("og:image:alt", summary);
-      ["og:image:width", "og:image:height"].forEach(function (name) {
-        var node = document.querySelector('meta[property="' + name + '"]');
-        if (node && node.parentNode) node.parentNode.removeChild(node);
-      });
-    }
+    caseMeta("og:image", ogImage, "property");
+    caseMeta("twitter:image", ogImage);
+    caseMeta("og:image:alt", summary);
+    caseMeta("og:image:width", "1200", "property");
+    caseMeta("og:image:height", "630", "property");
   }
 
   function applyTypography(data) {

@@ -14,15 +14,24 @@ All copy and both photos are editable from `/admin`.
 | `admin/` | Password-gated field editor |
 | `fastedit.js` / `fastedit.css` | In-place editor on the real page (`/admin-fastedit`, desktop only) |
 | `api/save.js` | Commits `content.json` / photos to GitHub (Vercel function) |
-| `portrait-hero.png` | Photo used in the hero |
-| `portrait-why.png` | Photo used in the "Kenapa saya" section |
+| `api/case.js` | Serves `/work/<slug>` with server-rendered title, meta, canonical and JSON-LD |
+| `og/work/` | 1200×630 share card per project (`scripts/make-og.py`) |
+| `scripts/` | OG card generator, sitemap sync, smoke checks |
+| `portrait-hero.webp` | Photo used in the hero |
+| `portrait-why.webp` | Photo used in the "Kenapa saya" section |
 
 ## Editing content
 
 1. Open `https://arif-setyaji-portfolio.vercel.app/admin`.
 2. Enter the admin password.
-3. Edit, then **Simpan**. The function commits to `main`, Vercel redeploys, the site
-   is live in about 15 seconds.
+3. Edit, then **Simpan**. The function commits `content.json` and refreshes
+   `sitemap.xml`, Vercel redeploys, the site is live in about 15 seconds.
+
+To regenerate the sitemap without saving content:
+
+```sh
+node scripts/sync-sitemap.js
+```
 
 Photos upload separately (png/jpeg/webp, max 2 MB) and are stored as
 `portrait-hero.<ext>` / `portrait-why.<ext>`.
@@ -70,9 +79,20 @@ Each project may carry an optional `case` object:
 
 Missing fields are skipped, so a project with only `stack` still renders a clean
 page. Edit it in place at `/admin-fastedit/work/<slug>`; the same **Simpan** writes
-it. `vercel.json` rewrites `/work/:slug` (and `/admin-fastedit/work/:slug`) to
-`/index.html`, and `/work` redirects to the work section on the home page.
-`project.href` becomes the "Kunjungi situs" button instead of the card link.
+it. `project.href` becomes the "Kunjungi situs" button instead of the card link.
+
+`/work/:slug` is served by `api/case.js`, which injects the project title,
+description, canonical URL, Open Graph/Twitter tags and `CreativeWork` JSON-LD into
+the HTML before JavaScript runs. Share cards live in `og/work/<slug>.jpg`; after
+changing a title or summary, regenerate them:
+
+```sh
+python3 scripts/make-og.py
+```
+
+The editor still runs on the same `/index.html` shell via
+`/admin-fastedit/work/:slug`, and `/work` redirects to the work section on the home
+page.
 
 ## Theme customizer
 
@@ -96,7 +116,8 @@ fast-edit **Tipografi** panel.
 | `ADMIN_PASSWORD` | Password used by `/admin` |
 | `GITHUB_TOKEN` | Fine-grained token, repository `your-personafolio/arif-setyaji-portfolio`, permission **Contents: Read and write** |
 
-Optional: `GITHUB_REPO`, `GITHUB_BRANCH` (default `main`).
+Optional: `GITHUB_REPO`, `GITHUB_BRANCH` (default `main`), `SITE_URL` (canonical
+and share-card base URL, default `https://arif-setyaji-portfolio.vercel.app`).
 
 After changing any of them, redeploy.
 
@@ -106,17 +127,28 @@ After changing any of them, redeploy.
 vercel dev          # site + /api/save on http://localhost:3000
 ```
 
-`python3 -m http.server` serves the page but not the save API.
+`python3 -m http.server` serves the page but not the save API or `/work` meta.
+
+## Checks
+
+```sh
+node scripts/check.js
+```
+
+Validates `content.json`, every case study's server-rendered meta, the share cards,
+sitemap entries and the `/work/:slug` rewrite. No dependencies, no build step.
 
 ## Sharing, SEO and analytics
 
 - `og-card.jpg` (1200×630) is the link preview card. Re-export it if the name,
   role, or portrait changes; `og:image` points at the deployed URL.
 - `favicon.svg` and `apple-touch-icon.png` are the 8-point asterisk brand mark.
-- `sitemap.xml` and `robots.txt` are static. Update `lastmod` when the page
-  meaningfully changes; `/admin`, `/admin-fastedit` and `/api/` stay disallowed.
+- `sitemap.xml` is regenerated from `content.json` on every admin save (or with
+  `node scripts/sync-sitemap.js`); `robots.txt` stays static. `/admin`,
+  `/admin-fastedit` and `/api/` stay disallowed.
 - `vercel.json` sets long-lived caching for images/fonts and revalidate for the
-  app's JS/CSS, plus `nosniff`/`Referrer-Policy`/`X-Frame-Options`.
+  app's JS/CSS, plus `nosniff`, `Referrer-Policy`, `X-Frame-Options`, HSTS,
+  `Permissions-Policy` and `noindex` headers for admin/API routes.
 - Analytics uses Vercel Web Analytics (`/_vercel/insights/script.js`). Enable
   **Web Analytics** once in Vercel → Project → Analytics; the snippet queues
   events harmlessly until then. Contact clicks are sent as the custom events

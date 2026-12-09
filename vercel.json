@@ -2,13 +2,19 @@
   "redirects": [
     { "source": "/admin", "destination": "/admin/", "permanent": true },
     { "source": "/admin-fastedit/", "destination": "/admin-fastedit", "permanent": true },
-    { "source": "/work", "destination": "/#karya", "permanent": false }
+    { "source": "/work", "destination": "/#karya", "permanent": false },
+    { "source": "/work/:slug/", "destination": "/work/:slug", "permanent": true }
   ],
   "rewrites": [
     { "source": "/admin-fastedit/work/:slug", "destination": "/index.html" },
-    { "source": "/work/:slug", "destination": "/index.html" },
+    { "source": "/work/:slug", "destination": "/api/case?slug=:slug" },
     { "source": "/admin-fastedit", "destination": "/index.html" }
   ],
+  "functions": {
+    "api/case.js": {
+      "includeFiles": "{index.html,content.json}"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2)",
@@ -19,11 +25,33 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {
+      "source": "/admin",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/admin-fastedit",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/admin-fastedit/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/api/save",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ]

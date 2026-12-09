@@ -4,6 +4,7 @@ const crypto = require("node:crypto");
 
 const REPO = process.env.GITHUB_REPO || "your-personafolio/arif-setyaji-portfolio";
 const BRANCH = process.env.GITHUB_BRANCH || "main";
+const SITE_URL = (process.env.SITE_URL || "https://arif-setyaji-portfolio.vercel.app").replace(/\/+$/, "");
 const API = "https://api.github.com";
 const MAX_TEXT = 200 * 1024;
 const MAX_IMAGE = 2 * 1024 * 1024;
@@ -42,6 +43,59 @@ function assertSafeContent(value, path) {
   if (value !== null && typeof value !== "boolean" && typeof value !== "number") {
     throw new Error(`${path} is not a supported value`);
   }
+}
+
+function xmlEscape(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function slugify(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function sitemapFor(content, siteUrl) {
+  const base = (siteUrl || SITE_URL).replace(/\/+$/, "");
+  const today = new Date().toISOString().slice(0, 10);
+  const projects = content && content.work && Array.isArray(content.work.projects)
+    ? content.work.projects
+    : [];
+  const seen = new Set();
+  const rows = [{ loc: `${base}/`, changefreq: "monthly", priority: "1.0" }];
+
+  projects.forEach((project) => {
+    const slug = slugify(project && (project.slug || project.cover || project.title));
+    if (!slug || seen.has(slug)) return;
+    seen.add(slug);
+    rows.push({
+      loc: `${base}/work/${slug}`,
+      changefreq: "yearly",
+      priority: seen.size === 1 ? "0.8" : "0.7",
+    });
+  });
+
+  const urls = rows.map((row) => [
+    "  <url>",
+    `    <loc>${xmlEscape(row.loc)}</loc>`,
+    `    <lastmod>${today}</lastmod>`,
+    `    <changefreq>${row.changefreq}</changefreq>`,
+    `    <priority>${row.priority}</priority>`,
+    "  </url>",
+  ].join("\n")).join("\n");
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    urls,
+    "</urlset>",
+    "",
+  ].join("\n");
 }
 
 async function github(path, init) {
@@ -98,7 +152,16 @@ async function saveContent(content) {
   assertSafeContent(content, "content");
   const buffer = Buffer.from(`${JSON.stringify(content, null, 2)}\n`, "utf8");
   if (buffer.length > MAX_TEXT) throw Object.assign(new Error("content is too large"), { status: 413 });
-  return putFile("content.json", buffer, "Update site content via admin");
+
+  const commit = await putFile("content.json", buffer, "Update site content via admin");
+  let sitemap = null;
+  try {
+    const xml = Buffer.from(sitemapFor(content), "utf8");
+    sitemap = await putFile("sitemap.xml", xml, "Update sitemap via admin");
+  } catch (error) {
+    sitemap = { error: String(error.message || error) };
+  }
+  return { commit, sitemap };
 }
 
 function imageName(body) {
@@ -160,8 +223,13 @@ module.exports = async function handler(req, res) {
 
   try {
     if (body.type === "content") {
-      const commit = await saveContent(body.content);
-      return json(res, 200, { ok: true, path: "content.json", commit });
+      const saved = await saveContent(body.content);
+      return json(res, 200, {
+        ok: true,
+        path: "content.json",
+        commit: saved.commit,
+        sitemap: saved.sitemap,
+      });
     }
     if (body.type === "image") {
       const result = await saveImage(body);
@@ -173,3 +241,7 @@ module.exports = async function handler(req, res) {
     return json(res, status, { ok: false, error: "save_failed", message: String(error.message || error) });
   }
 };
+
+module.exports.sitemapFor = sitemapFor;
+module.exports.slugify = slugify;
+module.exports.SITE_URL = SITE_URL;
