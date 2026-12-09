@@ -6,6 +6,30 @@
 <title>Arif Setyaji · Web Developer</title>
 <meta name="description" content="Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server." data-cms-content="meta.description">
 <meta name="theme-color" content="#F2F1EC">
+<link rel="canonical" href="https://arif-setyaji-portfolio.vercel.app/">
+<meta name="author" content="Arif Setyaji">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arif Setyaji">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://arif-setyaji-portfolio.vercel.app/">
+<meta property="og:title" content="Arif Setyaji · Web Developer">
+<meta property="og:description" content="Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server." data-cms-content="meta.description">
+<meta property="og:image" content="https://arif-setyaji-portfolio.vercel.app/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arif Setyaji, web developer di Sleman, Yogyakarta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arif Setyaji · Web Developer">
+<meta name="twitter:description" content="Portofolio Arif Setyaji, web developer di Sleman, Yogyakarta. WordPress, Laravel, dan Next.js, dari frontend sampai server." data-cms-content="meta.description">
+<meta name="twitter:image" content="https://arif-setyaji-portfolio.vercel.app/og-card.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Arif Setyaji","jobTitle":"Web Developer","url":"https://arif-setyaji-portfolio.vercel.app/","image":"https://arif-setyaji-portfolio.vercel.app/og-card.jpg","email":"mailto:arifsetyaji101@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Sleman","addressRegion":"Yogyakarta","addressCountry":"ID"},"knowsAbout":["WordPress","Laravel","Next.js","Web Development"],"sameAs":["https://instagram.com/arifsetyaji_","https://linkedin.com/in/arifsetyaji101/"]}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
@@ -1280,8 +1304,8 @@ body.motion-paused{--ambient-play:paused}
           <div class="hero-blob" aria-hidden="true"></div>
           <span class="portrait-shadow" aria-hidden="true"></span>
           <div class="portrait-media">
-            <!-- PORTRAIT: portrait-hero.png (370 x 460, transparent cutout). The image is outside the blob clip, so the shoulders break the orange silhouette. Rendered width is capped at 400 px. -->
-            <img id="portrait" src="/portrait-hero.png" alt="Arif Setyaji" width="370" height="460" fetchpriority="high" data-cms-src="images.hero.src" data-cms-alt="images.hero.alt">
+            <!-- PORTRAIT: portrait-hero.webp (370 x 460, transparent cutout). The image is outside the blob clip, so the shoulders break the orange silhouette. Rendered width is capped at 400 px. -->
+            <img id="portrait" src="/portrait-hero.webp" alt="Arif Setyaji" width="370" height="460" fetchpriority="high" decoding="async" data-cms-src="images.hero.src" data-cms-alt="images.hero.alt">
           </div>
           <div class="hero-cta">
             <a class="btn btn-ink magnetic" href="#karya" data-cms-href="hero.primaryCta.href" data-magnetic>
@@ -1428,8 +1452,8 @@ body.motion-paused{--ambient-play:paused}
         <div class="why-photo portrait" id="why-portrait" data-reveal>
           <span class="portrait-shadow" aria-hidden="true"></span>
           <div class="portrait-media">
-            <!-- PORTRAIT: portrait-why.png, cropped tighter here. object-position: center top keeps the face in frame. -->
-            <img id="why-photo" src="/portrait-why.png" alt="Arif Setyaji" width="370" height="460" loading="lazy" data-cms-src="images.why.src" data-cms-alt="images.why.alt">
+            <!-- PORTRAIT: portrait-why.webp, cropped tighter here. object-position: center top keeps the face in frame. -->
+            <img id="why-photo" src="/portrait-why.webp" alt="Arif Setyaji" width="370" height="460" loading="lazy" decoding="async" data-cms-src="images.why.src" data-cms-alt="images.why.alt">
           </div>
         </div>
 
@@ -1891,6 +1915,18 @@ window.__cmsReady.then(function(){
       btn.addEventListener("blur", function(){ btn.style.transform = ""; });
     });
   }
+})();
+
+/* contact intent: one custom event per WhatsApp / email click (Vercel Web Analytics) */
+(function(){
+  if(!window.va) return;
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if(!a) return;
+    var href = a.getAttribute("href") || "";
+    if(href.indexOf("wa.me") > -1) window.va("event", { name: "contact_whatsapp" });
+    else if(href.indexOf("mailto:") === 0) window.va("event", { name: "contact_email" });
+  }, true);
 })();
 });
 </script>

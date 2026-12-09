@@ -387,6 +387,8 @@
         var img = document.createElement("img");
         img.setAttribute("src", image);
         img.setAttribute("alt", "");
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("decoding", "async");
         img.setAttribute("data-cms-src", "services.items." + i + ".image");
         art.appendChild(img);
         return;
@@ -475,6 +477,8 @@
         var img = document.createElement("img");
         img.setAttribute("src", image);
         img.setAttribute("alt", "");
+        img.setAttribute("loading", "lazy");
+        img.setAttribute("decoding", "async");
         img.setAttribute("data-cms-src", "work.projects." + i + ".image");
         inner.appendChild(img);
         return;

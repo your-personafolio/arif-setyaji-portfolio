@@ -3,5 +3,23 @@
     { "source": "/admin", "destination": "/admin/", "permanent": true },
     { "source": "/admin-fastedit/", "destination": "/admin-fastedit", "permanent": true }
   ],
-  "rewrites": [{ "source": "/admin-fastedit", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/admin-fastedit", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)\\.(png|jpg|jpeg|webp|svg|ico|woff2)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(app|theme|fastedit)\\.(js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
 }

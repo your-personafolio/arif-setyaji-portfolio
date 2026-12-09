@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-fastedit
+Disallow: /api/
+
+Sitemap: https://arif-setyaji-portfolio.vercel.app/sitemap.xml

@@ -82,6 +82,20 @@ vercel dev          # site + /api/save on http://localhost:3000
 
 `python3 -m http.server` serves the page but not the save API.
 
+## Sharing, SEO and analytics
+
+- `og-card.jpg` (1200×630) is the link preview card. Re-export it if the name,
+  role, or portrait changes; `og:image` points at the deployed URL.
+- `favicon.svg` and `apple-touch-icon.png` are the 8-point asterisk brand mark.
+- `sitemap.xml` and `robots.txt` are static. Update `lastmod` when the page
+  meaningfully changes; `/admin`, `/admin-fastedit` and `/api/` stay disallowed.
+- `vercel.json` sets long-lived caching for images/fonts and revalidate for the
+  app's JS/CSS, plus `nosniff`/`Referrer-Policy`/`X-Frame-Options`.
+- Analytics uses Vercel Web Analytics (`/_vercel/insights/script.js`). Enable
+  **Web Analytics** once in Vercel → Project → Analytics; the snippet queues
+  events harmlessly until then. Contact clicks are sent as the custom events
+  `contact_whatsapp` and `contact_email`.
+
 ## Notes
 
 - Lists are data-driven now: items are added and removed from either editor, and

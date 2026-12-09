@@ -35,11 +35,11 @@
   },
   "images": {
     "hero": {
-      "src": "portrait-hero.png",
+      "src": "portrait-hero.webp",
       "alt": "Arif Setyaji"
     },
     "why": {
-      "src": "portrait-why.png?v=1796053661500",
+      "src": "portrait-why.webp?v=1796791887786",
       "alt": "Arif Setyaji"
     }
   },
