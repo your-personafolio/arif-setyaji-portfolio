@@ -653,15 +653,16 @@
     var info = project.case && typeof project.case === "object" ? project.case : {};
     var base = "work.projects." + index + ".case.";
     var item = "work.projects." + index + ".";
+    var editMode = location.pathname.indexOf("/admin-fastedit") === 0;
     var next = projects[(index + 1) % projects.length] || {};
     var star = '<svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>';
 
     var metaRows = [];
-    if (info.role) {
-      metaRows.push('<div class="case-meta-item"><dt>Peran</dt><dd data-cms="' + base + 'role">' + info.role + "</dd></div>");
+    if (info.role || editMode) {
+      metaRows.push('<div class="case-meta-item"><dt>Peran</dt><dd data-cms="' + base + 'role">' + (info.role || "") + "</dd></div>");
     }
-    if (info.year) {
-      metaRows.push('<div class="case-meta-item"><dt>Tahun</dt><dd data-cms="' + base + 'year">' + info.year + "</dd></div>");
+    if (info.year || editMode) {
+      metaRows.push('<div class="case-meta-item"><dt>Tahun</dt><dd data-cms="' + base + 'year">' + (info.year || "") + "</dd></div>");
     }
     var stack = asArray(info.stack).filter(function (s) { return typeof s === "string" && s; });
     if (stack.length) {
@@ -673,9 +674,9 @@
 
     function block(label, key) {
       var value = typeof info[key] === "string" ? info[key] : "";
-      if (!value) return "";
+      if (!value && !editMode) return "";
       return '<section class="case-block"><p class="case-label">' + label + '</p>' +
-        '<div class="case-copy"><p class="case-text" data-cms="' + base + key + '">' + value + "</p></div></section>";
+        '<div class="case-copy"><p class="case-text" data-cms="' + base + key + '">' + (value || "") + "</p></div></section>";
     }
 
     var metrics = asArray(info.metrics).filter(function (m) {

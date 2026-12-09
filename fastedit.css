@@ -1307,3 +1307,23 @@ body.fe-editing :is(.on-dark, .panel-dark) img.fe-media-focus:focus {
     transition: none;
   }
 }
+
+/* ---------- case study page: empty fields in edit mode ---------- */
+body.fe-editing .case-text[contenteditable="true"]:empty {
+  display: block;
+  min-height: 1.7em;
+}
+body.fe-editing .case-text[contenteditable="true"]:empty::before {
+  content: "Tulis di sini…";
+  color: var(--fe-muted);
+  opacity: 0.7;
+}
+body.fe-editing .case-meta-item dd[contenteditable="true"]:empty {
+  display: block;
+  min-height: 1.3em;
+}
+body.fe-editing .case-meta-item dd[contenteditable="true"]:empty::before {
+  content: "—";
+  color: var(--fe-muted);
+  opacity: 0.7;
+}
