@@ -17,7 +17,7 @@
       "label": "Services"
     },
     "experience": {
-      "label": "My Experiences",
+      "label": "My Experences",
       "kicker": "My Experiences"
     },
     "why": {
@@ -45,7 +45,7 @@
   },
   "hero": {
     "eyebrow": "Hello, I'am",
-    "name": "Arif Setyaji",
+    "name": "Arif ",
     "role": "Web Developer",
     "stack": [
       "WordPress",
